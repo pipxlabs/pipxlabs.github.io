@@ -8,7 +8,15 @@
           {
             "/": "/lonk",
             "comment": "Matches /lonk"
-          }
+          },
+          {
+            "/en": "/en/lonk",
+            "comment": "Matches any subpath of /lonk"
+          },
+          {
+            "/en": "/en/lonk/*",
+            "comment": "Matches any subpath of /lonk"
+          }          
         ]
       }
     ]
