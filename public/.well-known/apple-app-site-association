@@ -1,0 +1,16 @@
+{
+  "applinks": {
+    "apps": [],
+    "details": [
+      {
+        "appIDs": [ "38Y4FAZZQQ.com.pipxlabs.lonk" ],
+        "components": [
+          {
+            "/": "/lonk",
+            "comment": "Matches /lonk"
+          }
+        ]
+      }
+    ]
+  }
+}
