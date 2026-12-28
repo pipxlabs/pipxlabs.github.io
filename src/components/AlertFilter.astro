@@ -1,0 +1,48 @@
+---
+/* A report full of alerts goes in, a handful of fixes come out. */
+import { t, type Lang } from '../i18n';
+import Gate from './Gate.astro';
+import Chip from './Chip.astro';
+interface Props { lang: Lang }
+const c = t(Astro.props.lang).why.filter;
+const cols = 16, rows = 12;
+/* where the four that matter sit in the noise */
+const real: Record<number, string> = { 37: 'crit', 90: 'high', 123: 'high', 166: 'med' };
+type Sev = 'crit' | 'high' | 'med';
+---
+
+<div class="filter">
+  <p class="h3 in">{c.in} <span class="caption">{c.note}</span></p>
+  <svg class="field" viewBox={`0 0 ${cols * 34 - 12} ${rows * 16 - 4}`} aria-hidden="true">
+    {Array.from({ length: cols * rows }, (_, i) => {
+      const x = (i % cols) * 34, y = Math.floor(i / cols) * 16;
+      const w = [26, 14, 22, 8, 28, 18, 11][(i * i * 3 + i * 5 + Math.floor(i / 9)) % 7];
+      const at = `translate(${x} ${y - 4})`;
+      if (real[i] === 'crit') return <path class="crit" transform={at} d="M8 0 16 14H0Z" />;
+      if (real[i] === 'high') return <path class="high" transform={at} d="M1 0h13v13H1Z" />;
+      if (real[i] === 'med') return <circle class="med" cx={x + 7} cy={y + 3} r="7" />;
+      return <rect x={x} y={y + 1} width={w} height="4" rx="2" />;
+    })}
+  </svg>
+  <div class="neck" aria-hidden="true"><i></i><Gate size={64} /></div>
+  <p class="h3">{c.out}</p>
+  <ul>
+    {c.prs.map(([sev, text]) => <li><Chip sev={sev as Sev} /><span>{text}</span></li>)}
+  </ul>
+  <span class="start" data-line="start" aria-hidden="true"></span>
+</div>
+
+<style>
+  .filter { position: relative; display: grid; gap: var(--sp-4); }
+  .in { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 var(--sp-4); }
+  .in span { font-weight: 400; }
+  .field { width: 100%; overflow: visible; }
+  rect { fill: var(--line-2); }
+  .crit { fill: var(--sev-crit); } .high { fill: var(--sev-high); } .med { fill: var(--sev-med); }
+  .neck { position: relative; display: grid; justify-items: center; padding-block: var(--sp-6); }
+  .neck i { position: absolute; left: calc(50% - 1px); top: 0; bottom: 0; width: 2px; background: var(--acc); }
+  .neck :global(svg) { position: relative; }
+  ul { border-top: 1px solid var(--line); }
+  li { display: grid; grid-template-columns: 96px 1fr; align-items: center; gap: var(--sp-4); padding-block: var(--sp-3); border-bottom: 1px solid var(--line); color: var(--ink); }
+  .start { position: absolute; left: 50%; bottom: 0; }
+</style>

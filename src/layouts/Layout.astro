@@ -1,26 +1,55 @@
 ---
-import '..styles/global.css'
+import '../styles/global.css';
+import { t, url, langs, type Lang, type Page } from '../i18n';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+interface Props { lang: Lang; page: Page }
+const { lang, page } = Astro.props;
+const { title, description } = t(lang).meta[page];
+const abs = (p: string) => new URL(p, Astro.site).href;
 ---
 
 <!doctype html>
-<html lang="en">
-	<head>
-		<meta charset="UTF-8" />
-		<meta name="viewport" content="width=device-width" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro Basics</title>
-	</head>
-	<body>
-		<slot />
-	</body>
+<html lang={lang}>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={abs(url(lang, page))} />
+    {langs.map((l) => <link rel="alternate" hreflang={l} href={abs(url(l, page))} />)}
+    <link rel="alternate" hreflang="x-default" href={abs(url('en', page))} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="PipxLabs" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={abs(url(lang, page))} />
+    <meta property="og:image" content={abs('/og.png')} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      try {
+        const saved = localStorage.getItem('pipx-theme');
+        if (saved) document.documentElement.dataset.theme = saved;
+      } catch {}
+    </script>
+  </head>
+  <body>
+    <a class="skip btn btn-secondary" href="#main">{t(lang).nav.skip}</a>
+    <Header lang={lang} page={page} />
+    <main id="main"><slot /></main>
+    <Footer lang={lang} page={page} />
+    <script>
+      import { init } from '../scripts/site';
+      init();
+    </script>
+  </body>
 </html>
 
 <style>
-	html,
-	body {
-		margin: 0;
-		width: 100%;
-		height: 100%;
-	}
+  .skip { position: fixed; top: var(--sp-3); left: var(--sp-3); z-index: 20; background: var(--bg); transform: translateY(-200%); }
+  .skip:focus { transform: none; }
 </style>

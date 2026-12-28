@@ -1,0 +1,89 @@
+---
+import { t, type Lang } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import AlertFilter from '../components/AlertFilter.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+import Gate from '../components/Gate.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).why;
+---
+
+<Layout lang={lang} page="why">
+  <section class="hero">
+    <div class="wrap">
+      <div class="text">
+        <p class="eyebrow">{c.eyebrow}</p>
+        <h1 class="display-xl">{c.title}</h1>
+        <p class="lede">{c.intro}</p>
+      </div>
+      <AlertFilter lang={lang} />
+    </div>
+    <div class="wrap foot"><span class="turn" data-line="turn" aria-hidden="true"></span></div>
+  </section>
+
+  <section class="section on-surface">
+    <div class="wrap railed">
+      <span class="station" data-line="rail" data-gate><Gate size={64} /></span>
+      <h2 class="display-l">{c.reasons.title}</h2>
+      <ul class="reasons">
+        {c.reasons.items.map(([a, b]) => <li><h3 class="display-m">{a}</h3><p class="lede">{b}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap railed">
+      <span class="station" data-line="rail" data-gate><Gate size={64} /></span>
+      <h2 class="display-l">{c.compare.title}</h2>
+      <table>
+        <thead><tr>{c.compare.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+        <tbody>
+          {c.compare.rows.map(([a, b, d]) => (
+            <tr><th scope="row">{a}</th><td data-l={c.compare.head[1]}>{b}</td><td class="ours" data-l={c.compare.head[2]}>{d}</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <ClosingCta lang={lang} page="why" {...c.cta} />
+</Layout>
+
+<style>
+  .hero { background: linear-gradient(168deg, var(--raised), var(--bg) 60%); padding-block: var(--sp-12) var(--sp-16); }
+  .hero > .wrap:first-child { display: grid; gap: var(--sp-16); }
+  .text { display: grid; gap: var(--sp-6); align-content: start; }
+  .text .lede { max-width: 54ch; }
+  .station { width: fit-content; display: block; margin-bottom: var(--sp-6); }
+  .reasons { display: grid; gap: var(--sp-12); margin-top: var(--sp-12); }
+  .reasons li { display: grid; gap: var(--sp-4); align-content: start; }
+  .turn { display: none; }
+
+  table { width: 100%; border-collapse: collapse; margin-top: var(--sp-10); font-size: 17px; text-align: left; }
+  thead th { font: 700 15px/1.4 var(--font-text); color: var(--ink-3); padding: 0 var(--sp-6) var(--sp-4) 0; }
+  thead th:last-child { color: var(--ink); }
+  tbody tr { border-top: 1px solid var(--line-2); }
+  tbody th { font-weight: 700; color: var(--ink); }
+  tbody th, td { padding: var(--sp-6) var(--sp-6) var(--sp-6) 0; vertical-align: top; }
+  td { color: var(--ink-3); }
+  .ours { color: var(--ink); }
+  @media (max-width: 767.98px) {
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+    table, tbody { display: block; }
+    tbody tr { display: grid; gap: var(--sp-3); padding-block: var(--sp-6); }
+    tbody th, td { padding: 0; }
+    td::before { content: attr(data-l); display: block; font-weight: 700; font-size: 13px; color: var(--ink-3); }
+  }
+  @media (min-width: 768px) {
+    thead th:first-child { width: 24%; } thead th:nth-child(2) { width: 36%; }
+    .reasons { grid-template-columns: repeat(2, 1fr); gap: var(--sp-16) var(--sp-12); }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-block: var(--sp-20) 0; }
+    .hero > .wrap:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+    .foot { height: var(--sp-20); }
+    .turn { display: block; position: absolute; top: 40px; left: 0; }
+    .station { position: absolute; left: 28px; top: 0; transform: translateX(-50%); }
+  }
+</style>

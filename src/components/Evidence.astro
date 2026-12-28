@@ -1,0 +1,63 @@
+---
+/* One fragment per service. Real syntax, real advisory, example names. */
+import { t, type Lang } from '../i18n';
+import Chip from './Chip.astro';
+import Code from './Code.astro';
+interface Props { lang: Lang; index: number }
+const { lang, index } = Astro.props;
+const e = t(lang).home.services.blocks[index].evidence as any;
+const lines = [
+  [
+    ' permissions:',
+    '-  write-all',
+    '+  contents: read',
+    '+  id-token: write',
+    ' steps:',
+    '-  - uses: actions/checkout@v4',
+    '+  - uses: actions/checkout@11bd71901bbe5b16…',
+    '   - uses: aws-actions/configure-aws-credentials@…',
+    '     with:',
+    '-      aws-secret-access-key: ${{ secrets.AWS_KEY }}',
+    '+      role-to-assume: arn:aws:iam::…:role/release',
+  ],
+  [' checkout-web', ' └─ express 4.19.2', '-   └─ path-to-regexp 0.1.7', '+   └─ path-to-regexp 0.1.13'],
+  [' GET /v1/orders/1042', ` Authorization: Bearer <${e.who}>`, `-${e.del}`, `+${e.add}`],
+][index];
+---
+
+<figure>
+  <div class="well">
+    <p class="mono file" translate="no">{e.file}</p>
+    {lines && <Code lines={lines} />}
+    {e.steps && (
+      <ol class="trace">
+        {e.steps.map(([k, v]: [string, string]) => <li><span>{k}</span><span class="mono" translate="no">{v}</span></li>)}
+      </ol>
+    )}
+    {index === 1 && (
+      <p class="adv">
+        <Chip sev="high" />
+        <span class="mono">CVSS 7.5</span>
+        <a class="mono" href="https://github.com/advisories/GHSA-9wv6-86v2-598j">CVE-2024-45296</a>
+      </p>
+    )}
+  </div>
+  <figcaption>{e.caption}</figcaption>
+</figure>
+
+<style>
+  figure { display: grid; gap: var(--sp-4); min-width: 0; align-content: start; }
+  @media (min-width: 1024px) { figure { position: sticky; top: 120px; align-self: start; } }
+  .well { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding-block: var(--sp-3) var(--sp-4); overflow: hidden; }
+  .file { padding: 0 var(--sp-5) var(--sp-3); margin-bottom: var(--sp-3); border-bottom: 1px solid var(--line); color: var(--ink-3); }
+  figcaption { max-width: 56ch; }
+  .adv { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-4) var(--sp-5) 0; }
+  .adv a { padding-block: 4px; }
+  .trace { padding: var(--sp-1) var(--sp-5); }
+  .trace li { position: relative; display: grid; gap: 0 var(--sp-4); padding: 0 0 var(--sp-4) var(--sp-8); }
+  .trace li:last-child { padding-bottom: 0; }
+  .trace li > :first-child { color: var(--ink); font-weight: 700; }
+  .trace li::before { content: ''; position: absolute; left: 0; top: 6px; width: 12px; height: 12px; border: 2px solid var(--acc); border-radius: 50%; }
+  .trace li:not(:last-child)::after { content: ''; position: absolute; left: 5px; top: 18px; bottom: -6px; width: 2px; background: var(--line-2); }
+  @media (min-width: 480px) { .trace li { grid-template-columns: 164px 1fr; } }
+</style>

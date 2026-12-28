@@ -1,0 +1,138 @@
+---
+import { t, type Lang } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import PipelineDemo from '../components/PipelineDemo.astro';
+import PillarArt from '../components/PillarArt.astro';
+import Evidence from '../components/Evidence.astro';
+import Gate from '../components/Gate.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).home;
+---
+
+<Layout lang={lang} page="home">
+  <section class="hero">
+    <div class="wrap">
+      <div class="text">
+        <p class="eyebrow">{c.hero.eyebrow}</p>
+        <h1 class="display-xl"><span>{c.hero.title[0]}</span> <span>{c.hero.title[1]}</span></h1>
+        <div class="intro">
+          <p class="lede lead">{c.hero.lede}</p>
+          <p class="lede">{c.hero.body}</p>
+        </div>
+        <p class="actions">
+          <a class="btn btn-primary" href="#contact">{c.hero.primary}</a>
+          <a class="btn btn-ghost" href="#solutions">{c.hero.secondary}</a>
+        </p>
+      </div>
+      <PipelineDemo lang={lang} />
+    </div>
+    <div class="wrap trust">
+      <span class="turn" data-line="turn" aria-hidden="true"></span>
+      <ul>{c.trust.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section on-surface">
+    <div class="wrap railed">
+      <span class="rail" data-line="rail" aria-hidden="true"></span>
+      <div class="value">
+        <h2 class="display-l">{c.value.title}</h2>
+        <p class="lede">{c.value.body}</p>
+      </div>
+      <ul class="pillars">
+        {c.value.pillars.map((p, i) => (
+          <li>
+            <PillarArt index={i} />
+            <h3 class="display-m">{p.title}</h3>
+            <p>{p.body}</p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <section class="services" id="solutions">
+    <div class="wrap railed">
+      <h2 class="display-l head">{c.services.title}</h2>
+      <p class="caption">{c.services.note}</p>
+      {c.services.blocks.map((b, i) => (
+        <article class:list={{ main: i === 0 }}>
+          <span class="station" data-line="rail" data-gate><Gate size={i === 0 ? 64 : 48} /></span>
+          <div class="what">
+            <h3 class="display-m">{b.title}</h3>
+            <p class="lede sub">{b.subtitle}</p>
+            <dl>
+              {b.items.map(([term, text]) => <div><dt class="h3">{term}</dt><dd>{text}</dd></div>)}
+            </dl>
+          </div>
+          <Evidence lang={lang} index={i} />
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <ClosingCta lang={lang} page="home" {...c.cta} />
+</Layout>
+
+<style>
+  .hero { background: linear-gradient(168deg, var(--raised), var(--bg) 60%); padding-top: var(--sp-12); }
+  .hero > .wrap:first-child { display: grid; gap: var(--sp-16); }
+  .text { display: grid; gap: var(--sp-6); align-content: start; }
+  h1 span { display: block; }
+  h1 span + span { margin-top: .16em; }
+  .intro { display: grid; gap: var(--sp-3); max-width: 48ch; }
+  .lead { color: var(--ink); font-weight: 700; }
+  .actions { display: flex; flex-wrap: wrap; gap: var(--sp-3) var(--sp-6); margin-top: var(--sp-2); }
+  .actions .btn-ghost { margin-left: calc(-1 * var(--sp-4)); }
+
+  .trust { padding-block: var(--sp-10); margin-top: var(--sp-10); }
+  .trust ul { display: grid; gap: var(--sp-3) var(--sp-10); }
+  .trust li { color: var(--ink); font-weight: 700; }
+
+  .value { display: grid; gap: var(--sp-6); }
+  .value .lede { max-width: 62ch; }
+  .pillars { display: grid; gap: var(--sp-12); margin-top: var(--sp-16); }
+  .pillars li { display: grid; grid-template-rows: auto auto 1fr; gap: var(--sp-4); align-content: start; }
+
+  .services { padding-block: var(--sp-16) 0; }
+  .head { max-width: 22ch; margin-bottom: var(--sp-4); }
+  article { position: relative; display: grid; gap: var(--sp-8); padding-block: var(--sp-16); }
+  article + article { border-top: 1px solid var(--line); }
+  .what { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
+  .sub { color: var(--ink); }
+  dl { display: grid; gap: var(--sp-5); margin-top: var(--sp-4); }
+  dd { margin: 0; max-width: 58ch; }
+  .station { width: fit-content; }
+  .turn, .rail { display: none; }
+
+  @media (max-width: 479.98px) { .actions .btn { width: 100%; margin-left: 0; } }
+  @media (min-width: 768px) {
+    .trust ul { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+    .pillars { grid-template-columns: repeat(3, 1fr); gap: var(--sp-8); }
+    .pillars li { grid-template-rows: subgrid; grid-row: span 3; }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-top: var(--sp-16); }
+    .hero > .wrap:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+    .text { padding-top: var(--sp-6); }
+    .trust { margin-top: var(--sp-16); }
+    .trust ul { padding-left: 112px; }
+    .turn { display: block; position: absolute; top: 0; left: 0; }
+    .rail { display: block; position: absolute; top: 0; left: 28px; }
+    .value { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+    .services { padding-top: var(--sp-28); }
+    article { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); padding-block: var(--sp-20); }
+    article + article { border-top: 0; }
+    /* The primary service reads across the full width, the rest side by side. */
+    .main { row-gap: var(--sp-4); grid-template-rows: auto auto 1fr auto; }
+    .main .what { display: contents; }
+    .main h3, .main .sub { grid-column: 1; }
+    .main h3 { font-size: clamp(34px, 2.95vw, 42px); font-weight: 300; }
+    .main > :global(figure) { grid-column: 2; grid-row: 1 / 4; position: static; }
+    .main dl { grid-column: 1 / -1; grid-row: 4; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-8); margin-top: var(--sp-8); }
+    .main dl div { border-top: 1px solid var(--line-2); padding-top: var(--sp-4); display: grid; gap: var(--sp-2); align-content: start; }
+    .station { position: absolute; left: -84px; top: var(--sp-20); transform: translateX(-50%); }
+  }
+</style>
