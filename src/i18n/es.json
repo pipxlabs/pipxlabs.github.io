@@ -1,115 +1,639 @@
 {
   "meta": {
-    "home": { "title": "PipxLabs | Seguridad de pipelines y aplicaciones", "description": "PipxLabs SRL blinda pipelines de CI/CD, protege el código fuente y las dependencias de terceros, y fortalece las aplicaciones finales." },
-    "about": { "title": "Nosotros | PipxLabs", "description": "Ingenieros de software antes que cualquier otra cosa. Por qué PipxLabs SRL pasó de proteger la aplicación terminada a blindar cómo se construye." },
-    "why": { "title": "Por qué PipxLabs | PipxLabs", "description": "Más que auditores: los ingenieros que diseñan la arquitectura, automatizan la defensa y ayudan a tu equipo a resolver lo que encuentran." }
+    "home": {
+      "title": "PipxLabs | Desarrollo y seguridad de software",
+      "description": "PipxLabs SRL crea aplicaciones móviles y web, asegura los pipelines que las entregan y las protege cuando ya están en producción."
+    },
+    "about": {
+      "title": "Nosotros | PipxLabs",
+      "description": "Creamos software, y así aprendimos a protegerlo. La historia, la misión y los principios de PipxLabs SRL."
+    },
+    "why": {
+      "title": "Por qué PipxLabs | PipxLabs",
+      "description": "Un solo equipo de ingeniería que crea software, blinda el pipeline y corrige lo que encuentra."
+    }
   },
-  "nav": { "label": "Principal", "home": "PipxLabs, inicio", "solutions": "Soluciones", "why": "Por qué PipxLabs", "about": "Nosotros", "contact": "Contáctanos", "menu": "Menú", "skip": "Saltar al contenido", "theme": "Cambiar entre claro y oscuro", "otherLang": "English" },
+  "nav": {
+    "label": "Principal",
+    "home": "PipxLabs, inicio",
+    "development": "Desarrollo",
+    "pipeline": "Pipelines",
+    "app": "Aplicaciones",
+    "why": "Por qué PipxLabs",
+    "about": "Nosotros",
+    "contact": "Contáctanos",
+    "menu": "Menú",
+    "skip": "Saltar al contenido",
+    "theme": "Cambiar entre claro y oscuro",
+    "otherLang": "English"
+  },
   "home": {
     "hero": {
-      "eyebrow": "Seguridad integral de pipelines y aplicaciones",
-      "title": ["Asegura el pipeline.", "Protege cada lanzamiento."],
-      "lede": "Tu aplicación es tan segura como la línea de producción que la construye.",
-      "body": "PipxLabs SRL blinda tus pipelines de CI/CD, protege el código fuente y las dependencias de terceros, y fortalece tus aplicaciones finales, permitiendo que tus equipos desplieguen más rápido sin dejar puntos ciegos.",
-      "primary": "Agenda una evaluación de seguridad de pipeline",
-      "secondary": "Explora nuestras soluciones"
+      "eyebrow": "Desarrollo y seguridad de software",
+      "title": [
+        "Creamos software.",
+        "Protegemos cómo se entrega."
+      ],
+      "lede": "Un solo equipo de ingeniería escribe tu app, cuida el pipeline que la entrega y la protege cuando ya está en producción.",
+      "body": "Contrátanos para toda la línea o para la parte que necesites.",
+      "primary": "Inicia un proyecto",
+      "secondary": "Mira lo que hacemos"
     },
-    "trust": ["Diseñado para FinTech, Salud, GovTech y SaaS Empresarial", "Alineado con SOC 2, ISO 27001, DORA y NIST SSDF", "Agnóstico a la nube y al stack"],
+    "flow": {
+      "legend": "¿Qué necesitas?",
+      "note": "Elige una opción y mira qué parte asumimos.",
+      "us": "PipxLabs",
+      "you": "Tu equipo",
+      "stages": [
+        "Crear",
+        "Entregar",
+        "Operar"
+      ],
+      "runs": [
+        {
+          "id": "mobile",
+          "label": "Una app móvil",
+          "device": "phone",
+          "service": "development",
+          "stop": 2,
+          "ours": [
+            true,
+            true,
+            true
+          ],
+          "text": [
+            "iOS y Android nativos, o un solo código en React Native o Flutter.",
+            "Cada build se firma y se revisa antes de llegar a las tiendas.",
+            "Buscamos fugas de datos y accesos indebidos, antes y después de lanzar."
+          ]
+        },
+        {
+          "id": "web",
+          "label": "Una app web",
+          "device": "web",
+          "service": "development",
+          "stop": 2,
+          "ours": [
+            true,
+            true,
+            true
+          ],
+          "text": [
+            "React, Vue o Remix al frente. .NET, Go o Python detrás.",
+            "Revisamos dependencias, claves e imágenes en cada lanzamiento.",
+            "Probamos quién puede llegar a cada API, antes y después de lanzar."
+          ]
+        },
+        {
+          "id": "pipeline",
+          "label": "Un pipeline más seguro",
+          "device": "web",
+          "service": "pipeline",
+          "stop": 1,
+          "ours": [
+            false,
+            true,
+            false
+          ],
+          "text": [
+            "Tus desarrolladores siguen escribiendo el código.",
+            "Blindamos tu CI/CD, quitamos claves guardadas y ponemos un control antes de cada lanzamiento.",
+            "Tu app sigue corriendo donde corre hoy."
+          ]
+        },
+        {
+          "id": "app",
+          "label": "Una app más segura",
+          "device": "phone",
+          "service": "app",
+          "stop": 2,
+          "ours": [
+            false,
+            false,
+            true
+          ],
+          "text": [
+            "Tus desarrolladores siguen escribiendo el código.",
+            "Tus lanzamientos salen como salen ahora.",
+            "Probamos la app y corregimos lo que encontramos junto a tu equipo."
+          ]
+        }
+      ]
+    },
+    "trust": [
+      "Diseñado para FinTech, Salud, GovTech y SaaS Empresarial",
+      "Alineado con SOC 2, ISO 27001, DORA y NIST SSDF",
+      "Agnóstico a la nube y al stack"
+    ],
+    "overview": {
+      "title": "Tres servicios. Un solo equipo de ingeniería.",
+      "body": "Quienes aseguran tu software también escriben software. Por eso cada hallazgo llega con su corrección, y cada app nueva empieza con el pipeline ya protegido.",
+      "items": [
+        {
+          "id": "development",
+          "title": "Desarrollo de software",
+          "body": "Aplicaciones móviles y web, desde la primera pantalla hasta el servicio en producción.",
+          "link": "Ver desarrollo"
+        },
+        {
+          "id": "pipeline",
+          "title": "Seguridad de pipelines",
+          "body": "Blinda la infraestructura que construye y despliega tu software, y el código que importas.",
+          "link": "Ver seguridad de pipelines"
+        },
+        {
+          "id": "app",
+          "title": "Seguridad de aplicaciones",
+          "body": "Asegura que el producto final resista amenazas reales.",
+          "link": "Ver seguridad de aplicaciones"
+        }
+      ]
+    },
+    "dev": {
+      "title": "Desarrollo de software",
+      "subtitle": "Aplicaciones móviles y web, desde la primera pantalla hasta el servicio en producción.",
+      "items": [
+        [
+          "Apps móviles",
+          "iOS y Android nativos, o un solo código para ambos en React Native o Flutter."
+        ],
+        [
+          "Web full-stack",
+          "React, Vue o Remix en el frontend. .NET, Go o Python en el backend, con su base de datos."
+        ],
+        [
+          "Despliegue en la nube",
+          "Preparamos los entornos y el proceso de lanzamiento, y tú mantienes el control total de ambos."
+        ]
+      ],
+      "note": "App de ejemplo. Los nombres y pedidos son inventados.",
+      "included": {
+        "title": "Lo que incluye cada app que creamos",
+        "items": [
+          [
+            "Lanzamientos firmados",
+            "Puedes comprobar que lo que corre es lo que se construyó."
+          ],
+          [
+            "Una lista de lo que contiene",
+            "Un registro de las bibliotecas de cada lanzamiento (SBOM)."
+          ],
+          [
+            "Sin claves guardadas",
+            "Los builds usan tokens que vencen, no contraseñas en un archivo."
+          ],
+          [
+            "Pruebas de acceso",
+            "Cada build verifica que un cliente no pueda abrir el pedido de otro."
+          ]
+        ]
+      }
+    },
+    "pipeline": {
+      "title": "Seguridad de pipelines de CI/CD y compilación",
+      "subtitle": "Blinda la infraestructura que construye y despliega tu software.",
+      "items": [
+        [
+          "Endurecimiento de pipelines zero-trust",
+          "Arquitectura de seguridad integral para GitHub Actions, GitLab CI, Jenkins, Azure DevOps y runners personalizados."
+        ],
+        [
+          "Integridad y procedencia de artefactos",
+          "Firma criptográfica de builds, verificación a prueba de manipulaciones y controles de cadena de suministro alineados con SLSA."
+        ],
+        [
+          "Gobierno de secretos e identidades",
+          "Eliminación automatizada de credenciales hardcodeadas mediante tokens efímeros y diseño de runners con privilegios mínimos."
+        ],
+        [
+          "Controles DevSecOps automatizados",
+          "Reglas policy-as-code que bloquean amenazas críticas automáticamente mientras mantienen ágiles los despliegues rutinarios."
+        ]
+      ],
+      "supply": {
+        "title": "Seguridad de código fuente y cadena de suministro",
+        "subtitle": "Controla cada línea de código: tanto la que escribes como la que importas.",
+        "items": [
+          [
+            "Remediación de dependencias transitivas",
+            "Escaneo profundo y parcheo seguro en bibliotecas open-source directas y anidadas (Java, JS/TS, Python, .NET, Go y más)."
+          ],
+          [
+            "Gestión de SBOM en tiempo real",
+            "Generación y seguimiento automatizado de listas de materiales de software (Software Bill of Materials) para cada build y lanzamiento."
+          ],
+          [
+            "Análisis SAST e IaC en pull requests",
+            "Detecta fallos lógicos y errores de configuración en Infraestructura como Código directamente dentro de los pull requests."
+          ],
+          [
+            "Defensa de registros y paquetes",
+            "Barreras activas contra dependency confusion, typosquatting y paquetes upstream comprometidos."
+          ]
+        ]
+      }
+    },
     "demo": {
       "legend": "Envía un cambio por el pipeline",
       "note": "Datos de ejemplo. Elige un cambio y mira dónde se detiene.",
-      "stages": ["Código", "Dependencias", "Build", "Artefacto"],
+      "stages": [
+        "Código",
+        "Dependencias",
+        "Build",
+        "Artefacto"
+      ],
       "release": "Lanzamiento",
       "stopped": "Detenido en",
       "passed": "Publicado",
       "runs": [
-        { "id": "secret", "stop": 1, "sev": "high", "label": "Clave en el código", "title": "Hay una clave de API en texto plano", "file": "config/payments.ts", "code": ["-const key = \"sk_live_51Hx…\"", "+const key = await vault.read(\"pay\")"], "body": "El pull request no se puede fusionar. La clave se revoca y el servicio recibe un token que vence en minutos." },
-        { "id": "package", "stop": 2, "sev": "crit", "label": "Paquete comprometido", "title": "Un paquete anidado ahora ejecuta código al instalarse", "file": "package-lock.json", "code": [" acme-checkout", " └─ acme-http 5.2.0", "-   └─ acme-dates 1.8.3  postinstall", "+   └─ acme-dates 1.8.2  pinned"], "body": "Nunca lo importaste directamente. El control retiene la versión nueva y fija la última que revisó tu equipo." },
-        { "id": "action", "stop": 3, "sev": "high", "label": "Paso de build sin fijar", "title": "Un paso del build puede cambiar sin revisión", "file": ".github/workflows/release.yml", "code": ["-uses: acme/deploy@main", "+uses: acme/deploy@3f9c2e1b…"], "body": "Cualquiera con acceso a ese repositorio puede ejecutar código en tu lanzamiento. El control exige un commit exacto." },
-        { "id": "artifact", "stop": 4, "sev": "high", "label": "Artefacto sin firma", "title": "La imagen no tiene una firma válida", "file": "cosign verify", "code": [" registry.acme.dev/checkout:2.4.1", "-Error: no matching signatures"], "body": "Se construyó fuera del pipeline, así que nada registra qué contiene. No se despliega." },
-        { "id": "routine", "stop": 5, "sev": "ok", "label": "Cambio de rutina", "title": "Cuatro controles superados, sin esperas", "file": "release 2.4.1", "code": ["+source        no secrets found", "+dependencies  no new advisories", "+build         runner token expired", "+artifact      signature verified"], "body": "No hay nada que corregir, así que nada se frena. El cambio sale con su firma y su SBOM adjuntos." }
-      ]
-    },
-    "value": {
-      "title": "Seguridad construida por ingenieros de software, no solo auditada por consultores.",
-      "body": "Los proveedores tradicionales de ciberseguridad te entregan un reporte estático lleno de falsos positivos y dejan que tus desarrolladores resuelvan el resto. Como empresa de ingeniería de software, PipxLabs SRL adopta un enfoque distinto: aseguramos todo el ciclo de vida del software desde adentro hacia afuera. Diseñamos pipelines resilientes, automatizamos la defensa de la cadena de suministro y escribimos las soluciones junto a tu equipo, convirtiendo la seguridad de un cuello de botella final en una ventaja de ingeniería continua.",
-      "pillars": [
-        { "title": "Defensa centrada en el pipeline", "body": "Detecta paquetes comprometidos, secretos expuestos y errores de configuración en la fase de compilación, mucho antes de que el código llegue a producción." },
-        { "title": "Velocidad de desarrollo sin fricción", "body": "Integramos controles de seguridad automatizados directamente en tus flujos de Git y CI/CD existentes, protegiendo cada lanzamiento sin frenar el ritmo de tus sprints." },
-        { "title": "Cobertura de código a aplicación", "body": "Sin herramientas fragmentadas. Obtén protección unificada que cubre tu código fuente, dependencias open-source anidadas, artefactos de compilación y la aplicación desplegada." }
+        {
+          "id": "secret",
+          "stop": 1,
+          "sev": "high",
+          "label": "Clave en el código",
+          "title": "Hay una clave de API en texto plano",
+          "file": "config/payments.ts",
+          "code": [
+            "-const key = \"sk_live_51Hx…\"",
+            "+const key = await vault.read(\"pay\")"
+          ],
+          "body": "El pull request no se puede fusionar. La clave se revoca y el servicio recibe un token que vence en minutos."
+        },
+        {
+          "id": "package",
+          "stop": 2,
+          "sev": "crit",
+          "label": "Paquete comprometido",
+          "title": "Un paquete anidado ahora ejecuta código al instalarse",
+          "file": "package-lock.json",
+          "code": [
+            " acme-checkout",
+            " └─ acme-http 5.2.0",
+            "-  └─ acme-dates 1.8.3 postinstall",
+            "+  └─ acme-dates 1.8.2 pinned"
+          ],
+          "body": "Nunca lo importaste directamente. El control retiene la versión nueva y fija la última que revisó tu equipo."
+        },
+        {
+          "id": "action",
+          "stop": 3,
+          "sev": "high",
+          "label": "Paso de build sin fijar",
+          "title": "Un paso del build puede cambiar sin revisión",
+          "file": ".github/workflows/release.yml",
+          "code": [
+            "-uses: acme/deploy@main",
+            "+uses: acme/deploy@3f9c2e1b…"
+          ],
+          "body": "Cualquiera con acceso a ese repositorio puede ejecutar código en tu lanzamiento. El control exige un commit exacto."
+        },
+        {
+          "id": "artifact",
+          "stop": 4,
+          "sev": "high",
+          "label": "Artefacto sin firma",
+          "title": "La imagen no tiene una firma válida",
+          "file": "cosign verify",
+          "code": [
+            " registry.acme.dev/checkout:2.4.1",
+            "-Error: no matching signatures"
+          ],
+          "body": "Se construyó fuera del pipeline, así que nada registra qué contiene. No se despliega."
+        },
+        {
+          "id": "routine",
+          "stop": 5,
+          "sev": "ok",
+          "label": "Cambio de rutina",
+          "title": "Cuatro controles superados, sin esperas",
+          "file": "release 2.4.1",
+          "code": [
+            "+source        no secrets found",
+            "+dependencies  no new advisories",
+            "+build         runner token expired",
+            "+artifact      signature verified"
+          ],
+          "body": "No hay nada que corregir, así que nada se frena. El cambio sale con su firma y su SBOM adjuntos."
+        }
       ]
     },
     "services": {
-      "title": "Seguridad de ciclo de vida completo, anclada en tu pipeline",
       "note": "El código junto a cada servicio es material de ejemplo, no datos de clientes.",
       "blocks": [
-        {
-          "title": "Seguridad de pipelines de CI/CD y compilación",
-          "subtitle": "Blinda la infraestructura que construye y despliega tu software.",
-          "items": [
-            ["Endurecimiento de pipelines zero-trust", "Arquitectura de seguridad integral para GitHub Actions, GitLab CI, Jenkins, Azure DevOps y runners personalizados."],
-            ["Integridad y procedencia de artefactos", "Firma criptográfica de builds, verificación a prueba de manipulaciones y controles de cadena de suministro alineados con SLSA."],
-            ["Gobierno de secretos e identidades", "Eliminación automatizada de credenciales hardcodeadas mediante tokens efímeros y diseño de runners con privilegios mínimos."],
-            ["Controles DevSecOps automatizados", "Reglas policy-as-code que bloquean amenazas críticas automáticamente mientras mantienen ágiles los despliegues rutinarios."]
-          ],
-          "evidence": { "file": ".github/workflows/release.yml", "caption": "Una etiqueta puede moverse a otro código. El hash de un commit no, así que cada lanzamiento ejecuta los pasos que revisaste, con un token que vence en lugar de una clave guardada." }
-        },
-        {
-          "title": "Seguridad de código fuente y cadena de suministro",
-          "subtitle": "Controla cada línea de código: tanto la que escribes como la que importas.",
-          "items": [
-            ["Remediación de dependencias transitivas", "Escaneo profundo y parcheo seguro en bibliotecas open-source directas y anidadas (Java, JS/TS, Python, .NET, Go y más)."],
-            ["Gestión de SBOM en tiempo real", "Generación y seguimiento automatizado de listas de materiales de software (Software Bill of Materials) para cada build y lanzamiento."],
-            ["Análisis SAST e IaC en pull requests", "Detecta fallos lógicos y errores de configuración en Infraestructura como Código directamente dentro de los pull requests."],
-            ["Defensa de registros y paquetes", "Barreras activas contra dependency confusion, typosquatting y paquetes upstream comprometidos."]
-          ],
-          "evidence": { "file": "package-lock.json", "caption": "Tu equipo eligió express. La falla está un nivel más abajo, en un paquete que nadie eligió: una sola dirección maliciosa puede congelar el servidor. Parcheamos ese nivel y dejamos el resto igual." }
-        },
         {
           "title": "Seguridad e ingeniería de aplicaciones",
           "subtitle": "Asegura que el producto final resista amenazas reales.",
           "items": [
-            ["Arquitectura AppSec y modelado de amenazas", "Revisiones proactivas de diseño, endurecimiento de APIs y estándares de codificación segura."],
-            ["Verificación pre-producción y en tiempo de ejecución", "Pruebas dinámicas automatizadas (DAST) y verificación de postura de contenedores antes y después del despliegue."],
-            ["Ingeniería de remediación práctica", "Nuestros desarrolladores trabajan directamente con los tuyos para resolver vulnerabilidades de forma limpia, eliminando los backlogs de seguridad eternos."]
+            [
+              "Arquitectura AppSec y modelado de amenazas",
+              "Revisiones proactivas de diseño, endurecimiento de APIs y estándares de codificación segura."
+            ],
+            [
+              "Verificación pre-producción y en tiempo de ejecución",
+              "Pruebas dinámicas automatizadas (DAST) y verificación de postura de contenedores antes y después del despliegue."
+            ],
+            [
+              "Ingeniería de remediación práctica",
+              "Nuestros desarrolladores trabajan directamente con los tuyos para resolver vulnerabilidades de forma limpia, eliminando los backlogs de seguridad eternos."
+            ]
           ],
-          "evidence": { "file": "tests/access/orders.http", "del": "200 OK         devuelve el pedido del cliente A", "add": "404 Not Found", "who": "cliente B", "caption": "El cliente B podía leer el pedido del cliente A cambiando un número en la dirección. Tras la corrección, la misma prueba corre en cada build." }
+          "evidence": {
+            "file": "tests/access/orders.http",
+            "del": "200 OK         devuelve el pedido del cliente A",
+            "add": "404 Not Found",
+            "who": "cliente B",
+            "caption": "El cliente B podía leer el pedido del cliente A cambiando un número en la dirección. Tras la corrección, la misma prueba corre en cada build."
+          }
         },
         {
           "title": "Visibilidad e inteligencia de cumplimiento",
           "subtitle": "Convierte los datos de seguridad en evidencia clara y lista para auditorías.",
           "items": [
-            ["Priorización de riesgos sin ruido", "Puntuación de vulnerabilidades basada en contexto que filtra falsos positivos para que los ingenieros se enfoquen solo en riesgos explotables."],
-            ["Trazabilidad de código a la nube", "Vincula cualquier alerta en producción directamente con el commit, la biblioteca y la ejecución del pipeline que la introdujo."],
-            ["Reportes listos para auditoría", "Evidencia de cumplimiento exportable, adaptada para clientes empresariales, gobierno interno y auditores externos."]
+            [
+              "Priorización de riesgos sin ruido",
+              "Puntuación de vulnerabilidades basada en contexto que filtra falsos positivos para que los ingenieros se enfoquen solo en riesgos explotables."
+            ],
+            [
+              "Trazabilidad de código a la nube",
+              "Vincula cualquier alerta en producción directamente con el commit, la biblioteca y la ejecución del pipeline que la introdujo."
+            ],
+            [
+              "Reportes listos para auditoría",
+              "Evidencia de cumplimiento exportable, adaptada para clientes empresariales, gobierno interno y auditores externos."
+            ]
           ],
-          "evidence": { "file": "Trazabilidad", "steps": [["Alerta en producción", "llamada saliente a un host desconocido"], ["Imagen", "sha256:9f2ac1…"], ["Ejecución del pipeline", "4172"], ["Commit", "b7e41d0"], ["Biblioteca", "acme-dates 1.8.3"]], "caption": "Una alerta, seguida hasta el commit y la biblioteca que la introdujeron. Es el mismo rastro que pide ver un auditor." }
+          "evidence": {
+            "file": "Trazabilidad",
+            "steps": [
+              [
+                "Alerta en producción",
+                "llamada saliente a un host desconocido"
+              ],
+              [
+                "Imagen",
+                "sha256:9f2ac1…"
+              ],
+              [
+                "Ejecución del pipeline",
+                "4172"
+              ],
+              [
+                "Commit",
+                "b7e41d0"
+              ],
+              [
+                "Biblioteca",
+                "acme-dates 1.8.3"
+              ]
+            ],
+            "caption": "Una alerta, seguida hasta el commit y la biblioteca que la introdujeron. Es el mismo rastro que pide ver un auditor."
+          }
         }
       ]
     },
-    "cta": { "title": "¿Listo para convertir tu pipeline en tu línea de defensa más fuerte?", "body": "Ya sea que te estés preparando para una auditoría de cumplimiento o escalando un equipo de ingeniería multinube, PipxLabs SRL puede blindar tu ciclo de entrega de software sin interrumpir tu hoja de ruta.", "button": "Agenda una llamada de descubrimiento" }
+    "cta": {
+      "title": "Cuéntanos qué estás creando o qué necesitas proteger",
+      "body": "Una app nueva, un pipeline que blindar antes de una auditoría o un producto que ya está en producción. PipxLabs SRL puede asumir toda la línea o una parte.",
+      "button": "Inicia un proyecto"
+    }
   },
   "about": {
+    "title": "Creamos software. Así aprendimos a protegerlo.",
+    "intro": [
+      "En PipxLabs SRL, somos ingenieros de software antes que cualquier otra cosa. Durante años, hemos ayudado a empresas a desarrollar aplicaciones robustas y a protegerlas frente a amenazas externas. Al trabajar desde adentro de los equipos de ingeniería, descubrimos una verdad incómoda: ",
+      "proteger una aplicación una vez terminada ya no es suficiente."
+    ],
+    "diagram": {
+      "label": "Creábamos software antes y lo creamos hoy. Antes, el único control estaba en la aplicación terminada. Hoy hay un control en cada etapa.",
+      "build": "Desarrollo",
+      "stages": [
+        "Dependencias",
+        "Build",
+        "Artefacto",
+        "Aplicación"
+      ]
+    },
+    "before": {
+      "title": "Antes",
+      "body": "Creábamos aplicaciones y las asegurábamos al final, como última línea de defensa."
+    },
+    "today": {
+      "title": "Hoy",
+      "body": "Seguimos creando aplicaciones. Ahora también blindamos todo lo que las entrega, desde el código fuente y las dependencias hasta el pipeline de compilación, en nuestros proyectos y en los tuyos."
+    },
+    "evolve": {
+      "title": "Por qué sumamos la seguridad de pipelines",
+      "body": [
+        "El desarrollo de software moderno ha cambiado. Hoy, la mayor parte de una aplicación se compone de código de terceros, dependencias anidadas y procesos automatizados de compilación y despliegue. Vimos cómo equipos enteros invertían meses en asegurar su producto final, mientras dejaban expuesta la “fábrica” donde ese software se ensamblaba: sus repositorios, sus dependencias y sus pipelines de CI/CD.",
+        "Por eso ampliamos lo que hacemos. El desarrollo sigue siendo nuestro punto de partida, y ahora la seguridad también empieza ahí:"
+      ]
+    },
+    "mission": {
+      "title": "Nuestra misión",
+      "body": "Crear software en el que la gente pueda confiar, y hacer de la seguridad una parte integrada y automatizada del trabajo diario de cada equipo de ingeniería."
+    },
     "eyebrow": "Nuestra historia y evolución",
-    "title": "Nacimos construyendo software. Evolucionamos para blindar cómo se construye.",
-    "intro": ["En PipxLabs SRL, somos ingenieros de software antes que cualquier otra cosa. Durante años, ayudamos a empresas a desarrollar aplicaciones robustas y a protegerlas frente a amenazas externas. Sin embargo, al trabajar desde adentro de los equipos de ingeniería, descubrimos una verdad incómoda: ", "proteger una aplicación una vez terminada ya no es suficiente."],
-    "diagram": { "label": "Dónde poníamos los controles antes y dónde los ponemos hoy", "stages": ["Código", "Dependencias", "Build", "Artefacto", "Aplicación"] },
-    "before": { "title": "Antes", "body": "Asegurábamos la aplicación final como última línea de defensa." },
-    "today": { "title": "Hoy", "body": "Blindamos todo el ecosistema de entrega —desde el código fuente y las dependencias hasta el pipeline de compilación—, manteniendo la seguridad de la aplicación como una capa integrada que cierra el círculo." },
-    "evolve": { "title": "Por qué evolucionamos hacia la seguridad de pipelines", "body": ["El desarrollo de software moderno ha cambiado. Hoy, la mayor parte de una aplicación se compone de código de terceros, dependencias anidadas y procesos automatizados de compilación y despliegue. Vimos cómo equipos enteros invertían meses en asegurar su producto final, mientras dejaban expuesta la “fábrica” donde ese software se ensamblaba: sus repositorios, sus dependencias y sus pipelines de CI/CD.", "Así nació nuestra evolución. Decidimos dar un paso atrás en el ciclo de vida para ofrecer una protección mucho más profunda y estratégica:"] },
-    "mission": { "title": "Nuestra misión", "body": "Transformar la seguridad de un obstáculo al final del desarrollo en una capacidad integrada, automatizada y natural dentro del flujo de trabajo de cada equipo de ingeniería." },
-    "principles": { "title": "Nuestros principios", "items": [["Ingeniería sobre burocracia", "Creemos en controles automatizados y código limpio, no en reportes interminables que nadie lee."], ["Prevención en origen", "Resolver una vulnerabilidad en el pipeline cuesta una fracción del tiempo y el riesgo que resolverla en producción."], ["Transparencia y autonomía", "Trabajamos con estándares abiertos y arquitecturas agnósticas para que tu empresa siempre mantenga el control total de su infraestructura."]] }
+    "principles": {
+      "title": "Nuestros principios",
+      "items": [
+        [
+          "Ingeniería sobre burocracia",
+          "Creemos en controles automatizados y código limpio, no en reportes interminables que nadie lee."
+        ],
+        [
+          "Prevención en origen",
+          "Resolver una vulnerabilidad en el pipeline cuesta una fracción del tiempo y el riesgo que resolverla en producción."
+        ],
+        [
+          "Transparencia y autonomía",
+          "Trabajamos con estándares abiertos y arquitecturas agnósticas para que tu empresa siempre mantenga el control total de su infraestructura."
+        ]
+      ]
+    }
   },
   "why": {
     "eyebrow": "La diferencia PipxLabs",
-    "title": "Más que auditores: somos los ingenieros que blindan tu entrega de software.",
-    "intro": "El mercado está lleno de consultoras de ciberseguridad que escanean tus sistemas, te entregan un PDF con cientos de alertas y desaparecen. En PipxLabs SRL entendemos la realidad de los equipos de desarrollo porque somos uno de ellos. No solo señalamos el problema: diseñamos la arquitectura, automatizamos la defensa y ayudamos a tu equipo a solucionarlo sin frenar el negocio.",
-    "filter": { "in": "Un reporte de escaneo: 192 alertas", "out": "Lo que recibe tu equipo: 4 pull requests", "note": "Datos de ejemplo", "prs": [["crit", "Reemplazar la clave de despliegue por un token efímero"], ["high", "Parchear path-to-regexp a 0.1.13"], ["high", "Fijar los pasos del release a commits exactos"], ["med", "Limitar el runner de build a solo lectura"]] },
-    "reasons": { "title": "4 razones para elegir a PipxLabs SRL", "items": [["Hablamos el idioma de tus desarrolladores", "Como empresa de desarrollo de software, entendemos la presión de los sprints, los despliegues continuos y la deuda técnica. Nuestras soluciones se integran en Git, CI/CD y los flujos diarios sin generar fricción innecesaria."], ["Enfoque integral: de la línea de código a la aplicación", "En lugar de parchear síntomas aislados, protegemos toda la cadena de suministro de software: código fuente, dependencias directas y transitivas, artefactos de build y la aplicación final en ejecución."], ["Menos ruido, más acción real", "Filtramos los falsos positivos y priorizamos las vulnerabilidades que realmente representan un riesgo explotable, devolviéndole a tus ingenieros horas valiosas de desarrollo."], ["Agnósticos y sin ataduras", "No te obligamos a cambiar de nube ni de herramientas. Adaptamos nuestra arquitectura de seguridad a tu stack actual —ya sea AWS, Azure, GCP o on-premise— utilizando estándares abiertos y auditables."]] },
-    "compare": { "title": "Consultoras tradicionales vs. PipxLabs SRL", "head": ["Aspecto", "Enfoque tradicional", "Enfoque PipxLabs SRL"], "rows": [["Momento de acción", "Al final del ciclo, cuando la app ya está construida.", "Desde el primer commit y en cada etapa del pipeline."], ["Entregable principal", "Reportes estáticos llenos de falsos positivos.", "Pipelines endurecidos, automatización y remediación práctica."], ["Impacto en el equipo", "Cuellos de botella y retrasos en los lanzamientos.", "Controles automatizados que mantienen la velocidad de entrega."], ["Alcance de protección", "Solo la superficie de la aplicación.", "Cobertura 360°: código, dependencias, CI/CD y aplicación."]] },
-    "cta": { "title": "Construyamos un ciclo de software en el que puedas confiar", "body": "Descubre cómo PipxLabs SRL puede ayudar a tu organización a pasar de una seguridad reactiva a una defensa automatizada desde el pipeline.", "button": "Habla con nuestro equipo de ingeniería" }
+    "title": "Más que auditores. Más que una agencia de software.",
+    "intro": "Las consultoras de seguridad escanean tus sistemas, te entregan un PDF con cientos de alertas y desaparecen. Las agencias de software entregan la app y dejan la seguridad para después. En PipxLabs SRL, un solo equipo hace ambos trabajos: diseñamos y escribimos el software, automatizamos su defensa y corregimos lo que encontramos sin frenar el negocio.",
+    "filter": {
+      "in": "Un reporte de escaneo: 192 alertas",
+      "out": "Lo que recibe tu equipo: 4 pull requests",
+      "note": "Datos de ejemplo",
+      "prs": [
+        [
+          "crit",
+          "Reemplazar la clave de despliegue por un token efímero"
+        ],
+        [
+          "high",
+          "Parchear path-to-regexp a 0.1.13"
+        ],
+        [
+          "high",
+          "Fijar los pasos del release a commits exactos"
+        ],
+        [
+          "med",
+          "Limitar el runner de build a solo lectura"
+        ]
+      ]
+    },
+    "reasons": {
+      "title": "5 razones para elegir a PipxLabs SRL",
+      "items": [
+        [
+          "Creamos, por eso podemos corregir",
+          "Desarrollamos nuestras propias aplicaciones móviles y web. Cuando encontramos un problema en la tuya, podemos escribir el cambio, no solo describirlo."
+        ],
+        [
+          "Hablamos el idioma de tus desarrolladores",
+          "Como empresa de desarrollo de software, entendemos la presión de los sprints, los despliegues continuos y la deuda técnica. Nuestras soluciones se integran en Git, CI/CD y los flujos diarios sin generar fricción innecesaria."
+        ],
+        [
+          "Enfoque integral: de la línea de código a la aplicación",
+          "En lugar de parchear síntomas aislados, protegemos toda la cadena de suministro de software: código fuente, dependencias directas y transitivas, artefactos de build y la aplicación final en ejecución."
+        ],
+        [
+          "Menos ruido, más acción real",
+          "Filtramos los falsos positivos y priorizamos las vulnerabilidades que realmente representan un riesgo explotable, devolviéndole a tus ingenieros horas valiosas de desarrollo."
+        ],
+        [
+          "Agnósticos y sin ataduras",
+          "No te obligamos a cambiar de nube ni de herramientas. Adaptamos nuestra arquitectura de seguridad a tu stack actual —ya sea AWS, Azure, GCP o on-premise— utilizando estándares abiertos y auditables."
+        ]
+      ]
+    },
+    "compare": {
+      "title": "Cómo nos comparamos",
+      "head": [
+        "Aspecto",
+        "Consultora de seguridad",
+        "Agencia de software",
+        "PipxLabs SRL"
+      ],
+      "rows": [
+        [
+          "Qué recibes",
+          "Un reporte de hallazgos.",
+          "Una aplicación terminada.",
+          "Una aplicación, un pipeline blindado o ambos."
+        ],
+        [
+          "Cuándo entra la seguridad",
+          "Al final del ciclo, cuando la app ya está construida.",
+          "Muchas veces después del lanzamiento, como otro proyecto.",
+          "Desde el primer commit y en cada etapa del pipeline."
+        ],
+        [
+          "Quién corrige un hallazgo",
+          "Tus desarrolladores.",
+          "La agencia, mientras dure el contrato.",
+          "Nuestros ingenieros, junto a los tuyos."
+        ],
+        [
+          "Alcance de protección",
+          "La superficie de la aplicación.",
+          "Las funciones del encargo.",
+          "Código, dependencias, CI/CD y la aplicación."
+        ]
+      ]
+    },
+    "cta": {
+      "title": "Construyamos un ciclo de software en el que puedas confiar",
+      "body": "Tráenos una idea, un equipo que necesita más manos o un pipeline que necesita un control. Hablarás con los ingenieros que hacen el trabajo.",
+      "button": "Habla con nuestro equipo de ingeniería"
+    }
   },
-  "form": { "label": "Correo de trabajo", "placeholder": "nombre@empresa.com", "reassure": "Consulta gratuita. Respondemos en menos de 24 horas.", "sending": "Enviando…", "ok": "Solicitud enviada. Respondemos en menos de 24 horas para acordar la hora.", "invalid": "La dirección está incompleta. Usa el formato nombre@empresa.com.", "failed": "La solicitud no nos llegó. Revisa tu conexión y envíala de nuevo." },
-  "footer": { "line": "Seguridad de pipelines y aplicaciones, hecha por ingenieros de software.", "nav": "Pie de página", "rights": "Todos los derechos reservados." },
-  "notFound": { "title": "Esta página no existe", "body": "La dirección pudo cambiar con el nuevo sitio. Empieza de nuevo desde el inicio.", "button": "Ir al inicio" }
+  "form": {
+    "need": "¿Qué necesitas?",
+    "options": [
+      [
+        "development",
+        "Desarrollo de software"
+      ],
+      [
+        "pipeline",
+        "Seguridad de pipelines"
+      ],
+      [
+        "app",
+        "Seguridad de aplicaciones"
+      ]
+    ],
+    "label": "Correo de trabajo",
+    "placeholder": "nombre@empresa.com",
+    "reassure": "Consulta gratuita. Respondemos en menos de 24 horas.",
+    "sending": "Enviando…",
+    "ok": "Solicitud enviada. Respondemos en menos de 24 horas para acordar la hora.",
+    "invalid": "La dirección está incompleta. Usa el formato nombre@empresa.com.",
+    "failed": "La solicitud no nos llegó. Revisa tu conexión y envíala de nuevo."
+  },
+  "footer": {
+    "line": "Desarrollo y seguridad de software, en un solo equipo de ingeniería.",
+    "nav": "Pie de página",
+    "rights": "Todos los derechos reservados."
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "body": "La dirección pudo cambiar con el nuevo sitio. Empieza de nuevo desde el inicio.",
+    "button": "Ir al inicio"
+  },
+  "shot": {
+    "title": "Tu pedido",
+    "number": "Pedido 1042",
+    "steps": [
+      [
+        "Recibido",
+        "14:02"
+      ],
+      [
+        "Empacado",
+        "14:20"
+      ],
+      [
+        "En camino",
+        "14:31"
+      ]
+    ],
+    "action": "Llamar al mensajero",
+    "web": "Pedidos de hoy",
+    "cols": [
+      "Pedido",
+      "Cliente",
+      "Estado"
+    ],
+    "rows": [
+      [
+        "1042",
+        "L. Peña",
+        "En camino"
+      ],
+      [
+        "1041",
+        "M. Ortiz",
+        "Entregado"
+      ],
+      [
+        "1040",
+        "R. Santos",
+        "Entregado"
+      ],
+      [
+        "1039",
+        "C. Marte",
+        "Empacado"
+      ],
+      [
+        "1038",
+        "A. Núñez",
+        "Entregado"
+      ]
+    ],
+    "nav": [
+      "Pedidos",
+      "Mensajeros",
+      "Productos",
+      "Reportes"
+    ]
+  }
 }

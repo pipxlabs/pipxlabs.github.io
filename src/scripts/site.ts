@@ -1,4 +1,5 @@
 import { demo } from './demo';
+import { flow } from './flow';
 import { line } from './line';
 import { contact } from './contact';
 
@@ -31,6 +32,7 @@ function menu() {
 export function init() {
   theme();
   menu();
+  flow();
   demo();
   line();
   contact();

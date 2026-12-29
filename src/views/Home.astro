@@ -1,9 +1,11 @@
 ---
 import { t, type Lang } from '../i18n';
 import Layout from '../layouts/Layout.astro';
+import BuildFlow from '../components/BuildFlow.astro';
+import AppShot from '../components/AppShot.astro';
 import PipelineDemo from '../components/PipelineDemo.astro';
-import PillarArt from '../components/PillarArt.astro';
 import Evidence from '../components/Evidence.astro';
+import CodeMark from '../components/CodeMark.astro';
 import Gate from '../components/Gate.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 interface Props { lang: Lang }
@@ -23,10 +25,10 @@ const c = t(lang).home;
         </div>
         <p class="actions">
           <a class="btn btn-primary" href="#contact">{c.hero.primary}</a>
-          <a class="btn btn-ghost" href="#solutions">{c.hero.secondary}</a>
+          <a class="btn btn-ghost" href="#services">{c.hero.secondary}</a>
         </p>
       </div>
-      <PipelineDemo lang={lang} />
+      <BuildFlow lang={lang} />
     </div>
     <div class="wrap trust">
       <span class="turn" data-line="turn" aria-hidden="true"></span>
@@ -34,34 +36,83 @@ const c = t(lang).home;
     </div>
   </section>
 
-  <section class="section on-surface">
+  <section class="section on-surface" id="services">
     <div class="wrap railed">
       <span class="rail" data-line="rail" aria-hidden="true"></span>
-      <div class="value">
-        <h2 class="display-l">{c.value.title}</h2>
-        <p class="lede">{c.value.body}</p>
+      <div class="split">
+        <h2 class="display-l">{c.overview.title}</h2>
+        <p class="lede">{c.overview.body}</p>
       </div>
-      <ul class="pillars">
-        {c.value.pillars.map((p, i) => (
+      <ul class="three">
+        {c.overview.items.map((x, i) => (
           <li>
-            <PillarArt index={i} />
-            <h3 class="display-m">{p.title}</h3>
-            <p>{p.body}</p>
+            <span class:list={['glyph', { x: i === 1 }]} aria-hidden="true">
+              {i !== 1 && <CodeMark size={88} />}
+              {i !== 0 && <Gate size={i === 1 ? 88 : 40} closed />}
+            </span>
+            <h3 class="display-m">{x.title}</h3>
+            <p>{x.body}</p>
+            <a href={`#${x.id}`}>{x.link}</a>
           </li>
         ))}
       </ul>
     </div>
   </section>
 
-  <section class="services" id="solutions">
+  <section class="section" id="development">
     <div class="wrap railed">
-      <h2 class="display-l head">{c.services.title}</h2>
-      <p class="caption">{c.services.note}</p>
+      <span class="station" data-line="rail" data-gate><CodeMark size={64} /></span>
+      <div class="dev">
+        <div class="what">
+          <h2 class="display-l">{c.dev.title}</h2>
+          <p class="lede sub">{c.dev.subtitle}</p>
+          <dl>
+            {c.dev.items.map(([term, text]) => <div><dt class="h3">{term}</dt><dd>{text}</dd></div>)}
+          </dl>
+        </div>
+        <figure>
+          <div class="devices">
+            <AppShot lang={lang} device="web" class="web-big" />
+            <AppShot lang={lang} device="phone" class="phone-big" />
+          </div>
+          <figcaption class="caption">{c.dev.note}</figcaption>
+        </figure>
+      </div>
+      <h3 class="display-m row-title">{c.dev.included.title}</h3>
+      <dl class="four">
+        {c.dev.included.items.map(([term, text]) => <div><dt class="h3">{term}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="section on-surface" id="pipeline">
+    <div class="wrap railed">
+      <span class="station" data-line="rail" data-gate><Gate size={64} /></span>
+      <div class="pipe">
+        <div class="what">
+          <h2 class="display-l">{c.pipeline.title}</h2>
+          <p class="lede sub">{c.pipeline.subtitle}</p>
+          <dl>
+            {c.pipeline.items.map(([term, text]) => <div><dt class="h3">{term}</dt><dd>{text}</dd></div>)}
+          </dl>
+        </div>
+        <PipelineDemo lang={lang} />
+      </div>
+      <h3 class="display-m row-title">{c.pipeline.supply.title}</h3>
+      <p class="lede sub">{c.pipeline.supply.subtitle}</p>
+      <dl class="four">
+        {c.pipeline.supply.items.map(([term, text]) => <div><dt class="h3">{term}</dt><dd>{text}</dd></div>)}
+      </dl>
+    </div>
+  </section>
+
+  <section class="services" id="app">
+    <div class="wrap railed">
       {c.services.blocks.map((b, i) => (
-        <article class:list={{ main: i === 0 }}>
+        <article>
           <span class="station" data-line="rail" data-gate><Gate size={i === 0 ? 64 : 48} /></span>
           <div class="what">
-            <h3 class="display-m">{b.title}</h3>
+            <h2 class={i === 0 ? 'display-l' : 'display-m'}>{b.title}</h2>
             <p class="lede sub">{b.subtitle}</p>
             <dl>
               {b.items.map(([term, text]) => <div><dt class="h3">{term}</dt><dd>{text}</dd></div>)}
@@ -91,48 +142,61 @@ const c = t(lang).home;
   .trust ul { display: grid; gap: var(--sp-3) var(--sp-10); }
   .trust li { color: var(--ink); font-weight: 700; }
 
-  .value { display: grid; gap: var(--sp-6); }
-  .value .lede { max-width: 62ch; }
-  .pillars { display: grid; gap: var(--sp-12); margin-top: var(--sp-16); }
-  .pillars li { display: grid; grid-template-rows: auto auto 1fr; gap: var(--sp-4); align-content: start; }
+  .split { display: grid; gap: var(--sp-6); }
+  .split .lede { max-width: 54ch; }
+  .three { display: grid; gap: var(--sp-12); margin-top: var(--sp-16); }
+  .three li { display: grid; gap: var(--sp-4); align-content: start; justify-items: start; }
+  .glyph { display: grid; place-items: center; width: 141px; height: 96px; }
+  .glyph > :global(svg) { grid-area: 1 / 1; }
+  .glyph.x { transform: translateX(-30px); }
+  .three a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
-  .services { padding-block: var(--sp-16) 0; }
-  .head { max-width: 22ch; margin-bottom: var(--sp-4); }
-  article { position: relative; display: grid; gap: var(--sp-8); padding-block: var(--sp-16); }
-  article + article { border-top: 1px solid var(--line); }
+  .dev, .pipe { display: grid; gap: var(--sp-16); }
   .what { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
   .sub { color: var(--ink); }
   dl { display: grid; gap: var(--sp-5); margin-top: var(--sp-4); }
   dd { margin: 0; max-width: 58ch; }
-  .station { width: fit-content; }
+  .row-title { margin-top: var(--sp-20); }
+  .row-title + .sub { margin-top: var(--sp-3); }
+  .four { gap: var(--sp-8); margin-top: var(--sp-8); }
+  .four div { border-top: 1px solid var(--line-2); padding-top: var(--sp-4); display: grid; gap: var(--sp-2); align-content: start; }
+
+  figure { min-width: 0; display: grid; gap: var(--sp-5); align-content: start; }
+  .devices { position: relative; padding-bottom: 5em; font-size: clamp(8px, 2.45vw, 14px); }
+  .devices :global(.web-big) { width: 100%; max-width: 40em; }
+  .devices :global(.phone-big) { position: absolute; right: 0; bottom: 0; box-shadow: var(--shadow); font-size: .82em; }
+  .devices :global(.web-big .body) { padding-bottom: 5em; }
+
+  .services { padding-block: 0; }
+  article { position: relative; display: grid; gap: var(--sp-8); padding-block: var(--sp-16); }
+  article + article { border-top: 1px solid var(--line); }
+  .station { display: block; width: fit-content; margin-bottom: var(--sp-6); }
+  article .station { margin-bottom: 0; }
   .turn, .rail { display: none; }
 
   @media (max-width: 479.98px) { .actions .btn { width: 100%; margin-left: 0; } }
   @media (min-width: 768px) {
     .trust ul { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-    .pillars { grid-template-columns: repeat(3, 1fr); gap: var(--sp-8); }
-    .pillars li { grid-template-rows: subgrid; grid-row: span 3; }
+    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--sp-8); }
+    .three li { grid-template-rows: subgrid; grid-row: span 4; row-gap: var(--sp-4); }
+    .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 1024px) {
     .hero { padding-top: var(--sp-16); }
     .hero > .wrap:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
     .text { padding-top: var(--sp-6); }
-    .trust { margin-top: var(--sp-16); }
+    .trust { margin-top: var(--sp-10); }
     .trust ul { padding-left: 112px; }
     .turn { display: block; position: absolute; top: 0; left: 0; }
     .rail { display: block; position: absolute; top: 0; left: 28px; }
-    .value { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
-    .services { padding-top: var(--sp-28); }
-    article { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); padding-block: var(--sp-20); }
-    article + article { border-top: 0; }
-    /* The primary service reads across the full width, the rest side by side. */
-    .main { row-gap: var(--sp-4); grid-template-rows: auto auto 1fr auto; }
-    .main .what { display: contents; }
-    .main h3, .main .sub { grid-column: 1; }
-    .main h3 { font-size: clamp(34px, 2.95vw, 42px); font-weight: 300; }
-    .main > :global(figure) { grid-column: 2; grid-row: 1 / 4; position: static; }
-    .main dl { grid-column: 1 / -1; grid-row: 4; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--sp-8); margin-top: var(--sp-8); }
-    .main dl div { border-top: 1px solid var(--line-2); padding-top: var(--sp-4); display: grid; gap: var(--sp-2); align-content: start; }
-    .station { position: absolute; left: -84px; top: var(--sp-20); transform: translateX(-50%); }
+    .split, .pipe, article { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+    .dev { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); align-items: center; }
+    .devices { font-size: clamp(10px, .95vw, 13.5px); }
+    .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    article { padding-block: var(--sp-20); }
+    article + article { border-top: 0; padding-top: 0; }
+    .station { position: absolute; left: 28px; top: 0; margin: 0; transform: translateX(-50%); }
+    article .station { left: -84px; top: var(--sp-20); }
+    article + article .station { top: 0; }
   }
 </style>

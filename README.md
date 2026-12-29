@@ -18,7 +18,10 @@ npm run build    # writes dist/
 | `src/i18n/index.ts` | Languages and localised slugs |
 | `src/views/` | One file per page: Home, About, Why |
 | `src/components/Gate.astro` | The X of the wordmark as an opening and closing gate |
-| `src/components/PipelineDemo.astro` | The hero pipeline, driven by `src/scripts/demo.ts` |
+| `src/components/CodeMark.astro` | The same two brackets swapped, as a code tag |
+| `src/components/BuildFlow.astro` | The hero, driven by `src/scripts/flow.ts` |
+| `src/components/AppShot.astro` | The example order app, on a phone or in a browser |
+| `src/components/PipelineDemo.astro` | The pipeline security demo, driven by `src/scripts/demo.ts` |
 | `src/scripts/line.ts` | The line that runs from the hero to the contact form |
 
 ## Pages

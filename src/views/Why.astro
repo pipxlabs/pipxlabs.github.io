@@ -39,8 +39,8 @@ const c = t(lang).why;
       <table>
         <thead><tr>{c.compare.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
         <tbody>
-          {c.compare.rows.map(([a, b, d]) => (
-            <tr><th scope="row">{a}</th><td data-l={c.compare.head[1]}>{b}</td><td class="ours" data-l={c.compare.head[2]}>{d}</td></tr>
+          {c.compare.rows.map(([a, b, x, d]) => (
+            <tr><th scope="row">{a}</th><td data-l={c.compare.head[1]}>{b}</td><td data-l={c.compare.head[2]}>{x}</td><td class="ours" data-l={c.compare.head[3]}>{d}</td></tr>
           ))}
         </tbody>
       </table>
@@ -76,7 +76,10 @@ const c = t(lang).why;
     td::before { content: attr(data-l); display: block; font-weight: 700; font-size: 13px; color: var(--ink-3); }
   }
   @media (min-width: 768px) {
-    thead th:first-child { width: 24%; } thead th:nth-child(2) { width: 36%; }
+    thead th { width: 27%; } thead th:first-child { width: 19%; }
+    /* The first reason leads: it is the one that joins both halves of the company. */
+    .reasons li:first-child { grid-column: 1 / -1; padding-bottom: var(--sp-8); border-bottom: 1px solid var(--line-2); }
+    .reasons li:first-child .lede { max-width: 62ch; }
     .reasons { grid-template-columns: repeat(2, 1fr); gap: var(--sp-16) var(--sp-12); }
   }
   @media (min-width: 1024px) {

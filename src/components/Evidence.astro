@@ -1,26 +1,11 @@
 ---
-/* One fragment per service. Real syntax, real advisory, example names. */
+/* One fragment per service. Real syntax, example names. */
 import { t, type Lang } from '../i18n';
-import Chip from './Chip.astro';
 import Code from './Code.astro';
 interface Props { lang: Lang; index: number }
 const { lang, index } = Astro.props;
 const e = t(lang).home.services.blocks[index].evidence as any;
 const lines = [
-  [
-    ' permissions:',
-    '-  write-all',
-    '+  contents: read',
-    '+  id-token: write',
-    ' steps:',
-    '-  - uses: actions/checkout@v4',
-    '+  - uses: actions/checkout@11bd71901bbe5b16…',
-    '   - uses: aws-actions/configure-aws-credentials@…',
-    '     with:',
-    '-      aws-secret-access-key: ${{ secrets.AWS_KEY }}',
-    '+      role-to-assume: arn:aws:iam::…:role/release',
-  ],
-  [' checkout-web', ' └─ express 4.19.2', '-   └─ path-to-regexp 0.1.7', '+   └─ path-to-regexp 0.1.13'],
   [' GET /v1/orders/1042', ` Authorization: Bearer <${e.who}>`, `-${e.del}`, `+${e.add}`],
 ][index];
 ---
@@ -34,13 +19,6 @@ const lines = [
         {e.steps.map(([k, v]: [string, string]) => <li><span>{k}</span><span class="mono" translate="no">{v}</span></li>)}
       </ol>
     )}
-    {index === 1 && (
-      <p class="adv">
-        <Chip sev="high" />
-        <span class="mono">CVSS 7.5</span>
-        <a class="mono" href="https://github.com/advisories/GHSA-9wv6-86v2-598j">CVE-2024-45296</a>
-      </p>
-    )}
   </div>
   <figcaption>{e.caption}</figcaption>
 </figure>
@@ -51,8 +29,6 @@ const lines = [
   .well { min-width: 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-lg); padding-block: var(--sp-3) var(--sp-4); overflow: hidden; }
   .file { padding: 0 var(--sp-5) var(--sp-3); margin-bottom: var(--sp-3); border-bottom: 1px solid var(--line); color: var(--ink-3); }
   figcaption { max-width: 56ch; }
-  .adv { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); padding: var(--sp-4) var(--sp-5) 0; }
-  .adv a { padding-block: 4px; }
   .trace { padding: var(--sp-1) var(--sp-5); }
   .trace li { position: relative; display: grid; gap: 0 var(--sp-4); padding: 0 0 var(--sp-4) var(--sp-8); }
   .trace li:last-child { padding-bottom: 0; }

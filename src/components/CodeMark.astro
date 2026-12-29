@@ -1,0 +1,15 @@
+---
+/* The gate's two brackets, swapped. The same strokes that close as the X read
+   as a code tag this way round: writing software and guarding it. */
+interface Props { size?: number; class?: string }
+const { size = 48, class: className } = Astro.props;
+---
+
+<svg class:list={['code-mark', className]} height={size} viewBox="-14 0 65.7 41.02" aria-hidden="true">
+  <path fill="var(--logo-accent)" transform="translate(-34.76 0)" d="M37.7 .1H33.24L22.16 16.02C21.24 17.34 20.76 18.91 20.76 20.53C20.76 22.15 21.25 23.71 22.16 25.03L33.24 40.95H37.7L24.36 21.87C23.8 21.06 23.8 19.98 24.36 19.18Z" />
+  <path fill="var(--ink)" transform="translate(34.73 0)" d="M4.46 0H0L13.24 18.92C13.88 19.82 13.88 21.02 13.24 21.92L0 40.85H4.46L15.55 24.92C16.47 23.6 16.97 22.04 16.97 20.42C16.97 18.79 16.47 17.23 15.55 15.91Z" />
+</svg>
+
+<style>
+  .code-mark { overflow: visible; flex: none; }
+</style>

@@ -5,7 +5,7 @@ interface Props { lang: Lang; page: Page }
 const { lang, page } = Astro.props;
 const c = t(lang).nav;
 const links = [
-  { href: `${url(lang, 'home')}#solutions`, label: c.solutions, on: false },
+  ...(['development', 'pipeline', 'app'] as const).map((id) => ({ href: `${url(lang, 'home')}#${id}`, label: c[id], on: false })),
   { href: url(lang, 'why'), label: c.why, on: page === 'why' },
   { href: url(lang, 'about'), label: c.about, on: page === 'about' },
 ];
@@ -45,7 +45,7 @@ const links = [
   .logo :global(svg) { width: 124px; }
   ul { display: flex; gap: var(--sp-1); }
   nav a, .lang {
-    display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--sp-4);
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--sp-3); white-space: nowrap;
     border-radius: var(--r-pill); color: var(--ink-2); text-decoration: none; font-weight: 700;
   }
   nav a:hover, .lang:hover, .theme:hover { background: var(--hover); color: var(--ink); }
@@ -61,15 +61,15 @@ const links = [
   .panel { display: flex; align-items: center; gap: var(--sp-4); }
   @media (min-width: 768px) { .bar { width: min(1200px, 100% - 80px); } }
   @media (min-width: 1024px) { .bar { min-height: 72px; } .logo :global(svg) { width: 150px; } }
-  @media (max-width: 1023.98px) {
+  @media (max-width: 1151.98px) {
     :global(.js) .menu { display: inline-flex; }
     .panel { width: 100%; flex-wrap: wrap; justify-content: space-between; padding-bottom: var(--sp-4); }
     :global(.js) .panel:not(.open) { display: none; }
     nav { width: 100%; }
     ul { flex-direction: column; }
-    nav a { width: 100%; min-height: 48px; font-size: 17px; margin-inline: calc(-1 * var(--sp-4)); width: calc(100% + 32px); }
+    nav a { width: 100%; min-height: 48px; font-size: 17px; margin-inline: calc(-1 * var(--sp-3)); width: calc(100% + 24px); }
     .tools { width: 100%; }
-    .lang { margin-left: calc(-1 * var(--sp-4)); min-height: 44px; }
+    .lang { margin-left: calc(-1 * var(--sp-3)); min-height: 44px; }
     .theme { width: 44px; height: 44px; }
     .contact { margin-left: auto; min-height: 44px; }
   }

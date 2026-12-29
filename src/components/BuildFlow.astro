@@ -1,0 +1,138 @@
+---
+/* Hero. An app is written between two code brackets, then follows the line
+   through the gate and into service. Choosing a need shows which stages
+   PipxLabs takes on. Server-rendered on the first choice; scripts/flow.ts adds
+   the choosing. */
+import { t, type Lang } from '../i18n';
+import AppShot from './AppShot.astro';
+import Gate from './Gate.astro';
+import Cursor from './Cursor.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).home.flow;
+const first = c.runs[0];
+---
+
+<div class="flow" data-flow data-run={first.id} data-at={first.stop} data-device={first.device}>
+  <fieldset>
+    <legend class="h3">{c.legend}</legend>
+    <p class="caption">{c.note}</p>
+    <div class="pills">
+      {c.runs.map((r, i) => (
+        <label>
+          <input type="radio" name="need" value={r.id} checked={i === 0} data-stop={r.stop} data-device={r.device} data-service={r.service} data-ours={r.ours.map(Number).join('')} />
+          <span>{r.label}</span>
+        </label>
+      ))}
+    </div>
+  </fieldset>
+
+  <ol aria-live="polite">
+    {c.stages.map((name, i) => (
+      <li class:list={[`s${i}`, { ours: first.ours[i] }]} data-stage>
+        <div class="art" aria-hidden="true">
+          {i === 0 && (
+            <>
+              <svg class="big" viewBox="0 0 48 230"><path d="M44 3 6 109Q4 115 6 121L44 227" /></svg>
+              <div class="device">
+                <AppShot lang={lang} device="phone" class="on-phone" />
+                <AppShot lang={lang} device="web" class="on-web" />
+              </div>
+              <svg class="big r" viewBox="0 0 48 230"><path d="M4 3 42 109Q44 115 42 121L4 227" /></svg>
+            </>
+          )}
+          {i === 1 && (
+            <>
+              <span class="track"><i class="base"></i><i class="lit"></i><span class="go"><Cursor size={36} class="down" /></span></span>
+              <Gate size={60} />
+            </>
+          )}
+          {i === 2 && <span class="node" data-line="start"></span>}
+        </div>
+        <div class="say">
+          <p class="who"><strong class="h3">{name}</strong> <span class="caption us">{c.us}</span><span class="caption you">{c.you}</span></p>
+          {c.runs.map((r) => <p data-for={r.id} hidden={r.id !== first.id}>{r.text[i]}</p>)}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  .flow { display: grid; gap: var(--sp-6); }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  .pills { display: flex; flex-wrap: wrap; gap: var(--sp-2); margin-top: var(--sp-4); }
+  .pills label { position: relative; cursor: pointer; }
+  .pills input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .pills span {
+    display: flex; align-items: center; min-height: 40px; padding: var(--sp-1) var(--sp-4);
+    border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+    font-weight: 700; font-size: 14px; line-height: 1.3; color: var(--ink-2);
+  }
+  .pills input:hover + span { background: var(--hover); color: var(--ink); }
+  .pills input:checked + span { border-color: var(--acc); background: var(--acc-wash); color: var(--ink); }
+  .pills input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  li { display: grid; align-items: center; }
+  .who { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }
+  .who strong { color: var(--ink-3); }
+  .ours .who strong { color: var(--ink); }
+  .us { display: none; }
+  .ours .us { display: inline; color: var(--acc); font-weight: 700; }
+  .ours .you { display: none; }
+  .say { color: var(--ink-3); }
+  .ours .say { color: var(--ink-2); }
+
+  .s0 .art { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); height: 286px; }
+  .big { height: 230px; width: 48px; flex: none; fill: none; stroke: var(--logo-accent); stroke-width: 5; }
+  .big.r { stroke: var(--ink); }
+  .big { transition: transform var(--m-base) var(--ease); }
+  .flow[data-device='phone'] .big { transform: translateX(22px); }
+  .flow[data-device='phone'] .big.r { transform: translateX(-22px); }
+  .device { position: relative; width: 208px; height: 264px; display: grid; place-items: center; }
+  .device > :global(.shot) { grid-area: 1 / 1; transition: opacity var(--m-base) var(--ease), transform var(--m-base) var(--ease); }
+  .device > :global(.on-phone) { font-size: 9.7px; }
+  .device > :global(.on-web) { font-size: 7.4px; width: 28em; }
+  .flow[data-device='phone'] :global(.on-web), .flow[data-device='web'] :global(.on-phone) { opacity: 0; transform: translateY(8px); }
+  .s0:not(.ours) .art { opacity: .5; }
+
+  .s1 { --h: 164px; min-height: var(--h); }
+  .s2 { --h: 124px; min-height: var(--h); }
+  .s1 .art, .s2 .art { position: relative; display: grid; place-items: center; align-self: stretch; }
+  .track { position: absolute; top: 0; bottom: -55px; left: calc(50% - 1px); width: 2px; }
+  .track i { position: absolute; inset: 0; }
+  .base { background: var(--line-2); }
+  .lit { background: var(--acc); transform-origin: top; transform: scaleY(var(--s)); }
+  .go { position: absolute; top: 0; left: -16px; transform: translateY(var(--y)); }
+  .go :global(.down) { max-width: none; transform: rotate(180deg); }
+  .lit, .go { transition: transform var(--m-slow) var(--ease), opacity var(--m-fast) var(--ease); }
+  .flow { --y: 0px; --s: 0; }
+  .flow[data-at='1'] { --y: 11px; --s: .06; }
+  .flow[data-at='2'] { --y: 176px; --s: .84; }
+  .flow[data-reset] .lit, .flow[data-reset] .go { transition: none; opacity: 0; }
+  .node { width: 14px; height: 14px; border: 2px solid var(--acc); border-radius: 50%; background: var(--bg); }
+
+  @media (min-width: 640px) {
+    li { grid-template-columns: 328px minmax(0, 1fr); gap: var(--sp-6); }
+  }
+  @media (min-width: 1024px) and (max-width: 1279.98px) {
+    li { grid-template-columns: 256px minmax(0, 1fr); gap: var(--sp-5); }
+    .s0 .art { gap: var(--sp-1); }
+    .big { height: 190px; width: 40px; }
+    .device { width: 160px; }
+    .flow[data-device='phone'] .big, .flow[data-device='phone'] .big.r { transform: none; }
+    .device > :global(.on-web) { font-size: 5.7px; }
+  }
+  @media (max-width: 639.98px) {
+    .s0 { gap: var(--sp-3); margin-bottom: var(--sp-6); }
+    .s1, .s2 { grid-template-columns: 96px minmax(0, 1fr); gap: var(--sp-4); }
+  }
+  @media (max-width: 379.98px) {
+    .s0 .art { gap: var(--sp-1); }
+    .big { width: 36px; height: 172px; }
+    .device { width: 176px; }
+    .device > :global(.on-web) { font-size: 6.2px; }
+    .flow[data-device='phone'] .big, .flow[data-device='phone'] .big.r { transform: none; }
+  }
+</style>

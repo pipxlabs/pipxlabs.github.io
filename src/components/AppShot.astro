@@ -1,0 +1,72 @@
+---
+/* One example product, an order app, on a phone or in a browser. Sized in em,
+   so the caller sets the scale with font-size. Decorative: hidden from readers. */
+import { t, type Lang } from '../i18n';
+interface Props { lang: Lang; device: 'phone' | 'web'; class?: string }
+const { lang, device, class: className } = Astro.props;
+const s = t(lang).shot;
+---
+
+<div class:list={['shot', device, className]} aria-hidden="true">
+  {device === 'phone' ? (
+    <div class="screen">
+      <b class="title">{s.title}</b>
+      <span class="dim">{s.number}</span>
+      <svg class="map" viewBox="0 0 120 74">
+        <path class="street" d="M0 20H120M0 52H120M26 0V74M70 0V74M102 0V74" />
+        <path class="route" d="M12 62V52H70V20H92" />
+        <circle class="from" cx="12" cy="62" r="3.5" />
+        <path class="van" d="M92 13 101 20 92 27 94.5 20Z" />
+      </svg>
+      <ul>
+        {s.steps.map(([k, v], i) => <li class:list={{ now: i === s.steps.length - 1 }}><i></i><span>{k}</span><span class="dim">{v}</span></li>)}
+      </ul>
+      <span class="action">{s.action}</span>
+    </div>
+  ) : (
+    <>
+      <div class="chrome"><i></i><i></i><i></i></div>
+      <div class="page">
+        <ul class="side">{s.nav.map((n, i) => <li class:list={{ now: i === 0 }}>{n}</li>)}</ul>
+        <div class="body">
+          <b class="title">{s.web}</b>
+          <div class="grid head">{s.cols.map((x) => <span>{x}</span>)}</div>
+          {s.rows.map((r) => <div class="grid">{r.map((x) => <span>{x}</span>)}</div>)}
+        </div>
+      </div>
+    </>
+  )}
+</div>
+
+<style>
+  .shot { background: var(--bg); color: var(--ink-2); border: 2px solid var(--line-strong); line-height: 1.35; text-align: left; overflow: hidden; }
+  .title { display: block; color: var(--ink); font-weight: 900; font-size: 1.25em; }
+  .dim { color: var(--ink-3); }
+
+  .phone { width: 15em; height: 27em; border-radius: 1.8em; padding: 1.6em 1.1em 1.1em; }
+  .screen { display: flex; flex-direction: column; height: 100%; }
+  .map { width: 100%; margin: .9em 0; background: var(--raised); border-radius: .7em; }
+  .street { stroke: var(--line-2); stroke-width: 5; fill: none; }
+  .route { stroke: var(--acc); stroke-width: 2; fill: none; }
+  .from { fill: var(--bg); stroke: var(--acc); stroke-width: 2; }
+  .van { fill: var(--ink); }
+  .phone ul { display: grid; gap: .7em; }
+  .phone li { position: relative; display: flex; gap: .7em; align-items: center; }
+  .phone li span:nth-child(2) { flex: 1; }
+  .phone li i { width: .8em; height: .8em; border-radius: 50%; border: .14em solid var(--line-strong); }
+  .phone .now { color: var(--ink); font-weight: 700; }
+  .phone .now i { border-color: var(--acc); background: var(--acc); }
+  .action { margin-top: auto; border: 1px solid var(--line-strong); border-radius: .6em; padding: .6em; text-align: center; color: var(--ink); font-weight: 700; }
+
+  .web { width: 34em; border-radius: 1em; }
+  .chrome { display: flex; gap: .5em; padding: .8em 1em; border-bottom: 1px solid var(--line); background: var(--raised); }
+  .chrome i { width: .7em; height: .7em; border-radius: 50%; border: .12em solid var(--line-strong); }
+  .page { display: grid; grid-template-columns: 8.5em 1fr; }
+  .side { border-right: 1px solid var(--line); padding: 1.2em .8em; display: grid; gap: .3em; align-content: start; }
+  .side li { padding: .4em .6em; border-radius: .5em; }
+  .side .now { background: var(--raised); color: var(--ink); font-weight: 700; }
+  .body { padding: 1.2em 1.4em 1.4em; }
+  .grid { display: grid; grid-template-columns: 4.5em 1fr 6.4em; padding: .55em 0; border-top: 1px solid var(--line); font-variant-numeric: tabular-nums; }
+  .head { border: 0; color: var(--ink-3); margin-top: .5em; }
+  .grid:not(.head) span:last-child { color: var(--ink); }
+</style>

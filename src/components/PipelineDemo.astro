@@ -1,5 +1,5 @@
 ---
-/* Hero centrepiece. Each run is a change that travels the line until a gate
+/* Lives in the pipeline security section. Each run is a change that travels the line until a gate
    closes on it. The server renders the second run already stopped, so it reads
    without JavaScript; scripts/demo.ts adds the choosing. */
 import { t, type Lang } from '../i18n';
@@ -42,7 +42,7 @@ type Sev = 'crit' | 'high' | 'ok';
       ))}
       <li class="end" style="--i:4">
         <span class="name">{c.release}</span>
-        <span class="node" data-line="start"></span>
+        <span class="node"></span>
       </li>
     </ol>
     <div class="cards" aria-live="polite">
@@ -52,7 +52,7 @@ type Sev = 'crit' | 'high' | 'ok';
             <Chip sev={r.sev as Sev} label={r.sev === 'ok' ? c.passed : undefined} />
             {r.sev !== 'ok' && <span class="caption">{c.stopped} {c.stages[r.stop - 1].toLowerCase()}</span>}
           </p>
-          <h2 class="h3">{r.title}</h2>
+          <h3 class="h3">{r.title}</h3>
           <div class="frag">
             <p class="mono file" translate="no">{r.file}</p>
             <Code lines={r.code} />
@@ -80,7 +80,7 @@ type Sev = 'crit' | 'high' | 'ok';
   .pills input:checked + span { border-color: var(--acc); background: var(--acc-wash); color: var(--ink); }
   .pills input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
 
-  .run { position: relative; min-height: calc(var(--head) + var(--g) * 4 + 12px); --x: 148px; }
+  .run { position: relative; min-height: calc(var(--head) + var(--g) * 4 + 12px); --x: 132px; }
   .track { position: absolute; top: 0; left: var(--x); height: calc(var(--head) + var(--g) * 4); }
   .track i { position: absolute; top: 0; left: -1px; width: 2px; height: 100%; }
   .base { background: var(--line-2); }
@@ -112,9 +112,11 @@ type Sev = 'crit' | 'high' | 'ok';
   }
   .name { font-weight: 700; font-size: 14px; color: var(--ink); }
 
-  .end .node { width: 14px; height: 14px; border: 2px solid var(--acc); border-radius: 50%; background: var(--bg); margin-right: 32px; }
+  .end .node { width: 14px; height: 14px; border: 2px solid var(--acc); border-radius: 50%; background: var(--ground); margin-right: 32px; }
 
-  .cards { margin-left: calc(var(--x) + 72px); }
+  .cards { margin-left: calc(var(--x) + 60px); }
+  .demo { --ground: var(--surface); }
+  .commit { --cursor-fill: var(--ground); }
   .card {
     display: grid; gap: var(--sp-3); padding: var(--sp-5); min-width: 0;
     background: var(--raised); border: 1px solid var(--line); border-radius: var(--r-lg);
