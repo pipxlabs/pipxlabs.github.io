@@ -14,16 +14,26 @@ export function flow() {
   let edited = false;
   boxes.forEach((b) => b.addEventListener('change', () => (edited = true)));
 
+  const kinds = el.querySelector<HTMLElement>('[data-kinds]')!;
+  const picked = (name: string) => el.querySelector<HTMLInputElement>(`[name="${name}"]:checked`)!;
+
   el.addEventListener('change', (e) => {
-    const input = e.target as HTMLInputElement;
+    // A new app has a second choice inside it, mobile or web, which holds the details.
+    const need = picked('need');
+    const isNew = need.value === 'new';
+    const input = isNew ? picked('kind') : need;
+    kinds.hidden = !isNew;
     const { stop = '2', device = 'phone', ours = '111', service } = input.dataset;
-    timers.forEach(clearTimeout);
-    timers = [];
 
     el.dataset.device = device;
     stages.forEach((s, i) => s.classList.toggle('ours', ours[i] === '1'));
     el.querySelectorAll<HTMLElement>('[data-for]').forEach((p) => (p.hidden = p.dataset.for !== input.value));
     if (!edited) boxes.forEach((b) => (b.checked = b.value === service));
+
+    // Switching between mobile and web only swaps the app; the line carries on.
+    if ((e.target as HTMLInputElement).name === 'kind') return;
+    timers.forEach(clearTimeout);
+    timers = [];
 
     const land = () => {
       el.dataset.at = stop;

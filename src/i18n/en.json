@@ -52,40 +52,6 @@
       ],
       "runs": [
         {
-          "id": "mobile",
-          "label": "A mobile app",
-          "device": "phone",
-          "service": "development",
-          "stop": 2,
-          "ours": [
-            true,
-            true,
-            true
-          ],
-          "text": [
-            "Native or cross-platform, whichever suits your project.",
-            "Each build is signed and checked before it goes to the stores.",
-            "We test for leaked data and broken access, before and after launch."
-          ]
-        },
-        {
-          "id": "web",
-          "label": "A web app",
-          "device": "web",
-          "service": "development",
-          "stop": 2,
-          "ours": [
-            true,
-            true,
-            true
-          ],
-          "text": [
-            "The interface, the server and the database, built by one team.",
-            "Dependencies and stored keys are checked on each release.",
-            "We test who can reach each API, before and after launch."
-          ]
-        },
-        {
           "id": "automation",
           "label": "An AI automation",
           "device": "auto",
@@ -136,7 +102,47 @@
             "We test the app, then fix what we find alongside your developers."
           ]
         }
-      ]
+      ],
+      "build": {
+        "label": "A new app",
+        "legend": "Mobile or web",
+        "kinds": [
+          {
+            "id": "mobile",
+            "label": "Mobile",
+            "device": "phone",
+            "service": "development",
+            "stop": 2,
+            "ours": [
+              true,
+              true,
+              true
+            ],
+            "text": [
+              "Native or cross-platform, whichever suits your project.",
+              "Each build is signed and checked before it goes to the stores.",
+              "We test for leaked data and broken access, before and after launch."
+            ]
+          },
+          {
+            "id": "web",
+            "label": "Web",
+            "device": "web",
+            "service": "development",
+            "stop": 2,
+            "ours": [
+              true,
+              true,
+              true
+            ],
+            "text": [
+              "The interface, the server and the database, built by one team.",
+              "Dependencies and stored keys are checked on each release.",
+              "We test who can reach each API, before and after launch."
+            ]
+          }
+        ]
+      }
     },
     "trust": [
       "Built for FinTech, Healthcare, GovTech & Enterprise SaaS",
@@ -624,10 +630,6 @@
     "need": "What do you need?",
     "options": [
       [
-        "development",
-        "Software development"
-      ],
-      [
         "automation",
         "AI automation"
       ],
@@ -638,6 +640,10 @@
       [
         "app",
         "Application security"
+      ],
+      [
+        "development",
+        "Software development"
       ]
     ],
     "label": "Work email",

@@ -11,6 +11,10 @@ interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang).home.flow;
 const first = c.runs[0];
+const sets = [...c.runs, ...c.build.kinds];
+const facts = (r: (typeof sets)[number]) => ({
+  'data-stop': r.stop, 'data-device': r.device, 'data-service': r.service, 'data-ours': r.ours.map(Number).join(''),
+});
 ---
 
 <div class="flow" data-flow data-run={first.id} data-at={first.stop} data-device={first.device}>
@@ -20,10 +24,11 @@ const first = c.runs[0];
     <div class="pills">
       {c.runs.map((r, i) => (
         <label>
-          <input type="radio" name="need" value={r.id} checked={i === 0} data-stop={r.stop} data-device={r.device} data-service={r.service} data-ours={r.ours.map(Number).join('')} />
+          <input type="radio" name="need" value={r.id} checked={i === 0} {...facts(r)} />
           <span>{r.label}</span>
         </label>
       ))}
+      <label><input type="radio" name="need" value="new" /><span>{c.build.label}</span></label>
     </div>
   </fieldset>
 
@@ -52,7 +57,20 @@ const first = c.runs[0];
         </div>
         <div class="say">
           <p class="who"><strong class="h3">{name}</strong> <span class="caption us">{c.us}</span><span class="caption you">{c.you}</span></p>
-          {c.runs.map((r) => <p data-for={r.id} hidden={r.id !== first.id}>{r.text[i]}</p>)}
+          {i === 0 && (
+            <fieldset class="kinds" data-kinds hidden>
+              <legend class="sr">{c.build.legend}</legend>
+              <div class="pills">
+                {c.build.kinds.map((r, k) => (
+                  <label>
+                    <input type="radio" name="kind" value={r.id} checked={k === 0} {...facts(r)} />
+                    <span>{r.label}</span>
+                  </label>
+                ))}
+              </div>
+            </fieldset>
+          )}
+          {sets.map((r) => <p data-for={r.id} hidden={r.id !== first.id}>{r.text[i]}</p>)}
         </div>
       </li>
     ))}
@@ -74,6 +92,9 @@ const first = c.runs[0];
   .pills input:hover + span { background: var(--hover); color: var(--ink); }
   .pills input:checked + span { border-color: var(--acc); background: var(--acc-wash); color: var(--ink); }
   .pills input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .kinds[hidden] { display: none; }
+  .kinds .pills { margin: var(--sp-2) 0 var(--sp-3); }
 
   li { display: grid; align-items: center; }
   .who { display: flex; align-items: baseline; gap: var(--sp-3); flex-wrap: wrap; }

@@ -52,40 +52,6 @@
       ],
       "runs": [
         {
-          "id": "mobile",
-          "label": "Una app móvil",
-          "device": "phone",
-          "service": "development",
-          "stop": 2,
-          "ours": [
-            true,
-            true,
-            true
-          ],
-          "text": [
-            "Nativa o multiplataforma, según lo que convenga a tu proyecto.",
-            "Cada build se firma y se revisa antes de llegar a las tiendas.",
-            "Buscamos fugas de datos y accesos indebidos, antes y después de lanzar."
-          ]
-        },
-        {
-          "id": "web",
-          "label": "Una app web",
-          "device": "web",
-          "service": "development",
-          "stop": 2,
-          "ours": [
-            true,
-            true,
-            true
-          ],
-          "text": [
-            "La interfaz, el servidor y la base de datos, hechos por un solo equipo.",
-            "Revisamos dependencias y claves guardadas en cada lanzamiento.",
-            "Probamos quién puede llegar a cada API, antes y después de lanzar."
-          ]
-        },
-        {
           "id": "automation",
           "label": "Una automatización con IA",
           "device": "auto",
@@ -136,7 +102,47 @@
             "Probamos la app y corregimos lo que encontramos junto a tu equipo."
           ]
         }
-      ]
+      ],
+      "build": {
+        "label": "Una app nueva",
+        "legend": "Móvil o web",
+        "kinds": [
+          {
+            "id": "mobile",
+            "label": "Móvil",
+            "device": "phone",
+            "service": "development",
+            "stop": 2,
+            "ours": [
+              true,
+              true,
+              true
+            ],
+            "text": [
+              "Nativa o multiplataforma, según lo que convenga a tu proyecto.",
+              "Cada build se firma y se revisa antes de llegar a las tiendas.",
+              "Buscamos fugas de datos y accesos indebidos, antes y después de lanzar."
+            ]
+          },
+          {
+            "id": "web",
+            "label": "Web",
+            "device": "web",
+            "service": "development",
+            "stop": 2,
+            "ours": [
+              true,
+              true,
+              true
+            ],
+            "text": [
+              "La interfaz, el servidor y la base de datos, hechos por un solo equipo.",
+              "Revisamos dependencias y claves guardadas en cada lanzamiento.",
+              "Probamos quién puede llegar a cada API, antes y después de lanzar."
+            ]
+          }
+        ]
+      }
     },
     "trust": [
       "Diseñado para FinTech, Salud, GovTech y SaaS Empresarial",
@@ -624,10 +630,6 @@
     "need": "¿Qué necesitas?",
     "options": [
       [
-        "development",
-        "Desarrollo de software"
-      ],
-      [
         "automation",
         "Automatización con IA"
       ],
@@ -638,6 +640,10 @@
       [
         "app",
         "Seguridad de aplicaciones"
+      ],
+      [
+        "development",
+        "Desarrollo de software"
       ]
     ],
     "label": "Correo de trabajo",
