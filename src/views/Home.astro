@@ -6,6 +6,8 @@ import AppShot from '../components/AppShot.astro';
 import PipelineDemo from '../components/PipelineDemo.astro';
 import Evidence from '../components/Evidence.astro';
 import CodeMark from '../components/CodeMark.astro';
+import ForwardMark from '../components/ForwardMark.astro';
+import AutomationDemo from '../components/AutomationDemo.astro';
 import Gate from '../components/Gate.astro';
 import ClosingCta from '../components/ClosingCta.astro';
 interface Props { lang: Lang }
@@ -43,16 +45,20 @@ const c = t(lang).home;
         <h2 class="display-l">{c.overview.title}</h2>
         <p class="lede">{c.overview.body}</p>
       </div>
-      <ul class="three">
-        {c.overview.items.map((x, i) => (
+      <ul class="offer">
+        {c.overview.items.map((x) => (
           <li>
-            <span class:list={['glyph', { x: i === 1 }]} aria-hidden="true">
-              {i !== 1 && <CodeMark size={88} />}
-              {i !== 0 && <Gate size={i === 1 ? 88 : 40} closed />}
+            <span class="glyph" aria-hidden="true">
+              {(x.id === 'development' || x.id === 'app') && <CodeMark size={88} />}
+              {x.id === 'automation' && <ForwardMark size={88} />}
+              {x.id === 'pipeline' && <Gate size={88} closed />}
+              {x.id === 'app' && <Gate size={40} closed />}
             </span>
-            <h3 class="display-m">{x.title}</h3>
-            <p>{x.body}</p>
-            <a href={`#${x.id}`}>{x.link}</a>
+            <div>
+              <h3 class="display-m">{x.title}</h3>
+              <p>{x.body}</p>
+              <a href={`#${x.id}`}>{x.link}</a>
+            </div>
           </li>
         ))}
       </ul>
@@ -82,6 +88,22 @@ const c = t(lang).home;
       <dl class="four">
         {c.dev.included.items.map(([term, text]) => <div><dt class="h3">{term}</dt><dd>{text}</dd></div>)}
       </dl>
+    </div>
+  </section>
+
+  <section class="section after" id="automation">
+    <div class="wrap railed">
+      <span class="station" data-line="rail" data-gate><ForwardMark size={64} /></span>
+      <div class="pipe">
+        <div class="what">
+          <h2 class="display-l">{c.automation.title}</h2>
+          <p class="lede sub">{c.automation.subtitle}</p>
+          <dl>
+            {c.automation.items.map(([term, text]) => <div><dt class="h3">{term}</dt><dd>{text}</dd></div>)}
+          </dl>
+        </div>
+        <AutomationDemo lang={lang} />
+      </div>
     </div>
   </section>
 
@@ -144,12 +166,14 @@ const c = t(lang).home;
 
   .split { display: grid; gap: var(--sp-6); }
   .split .lede { max-width: 54ch; }
-  .three { display: grid; gap: var(--sp-12); margin-top: var(--sp-16); }
-  .three li { display: grid; gap: var(--sp-4); align-content: start; justify-items: start; }
+  .offer { display: grid; gap: var(--sp-12); margin-top: var(--sp-16); }
+  .offer li { display: grid; gap: var(--sp-4); align-content: start; }
+  .offer li > div { display: grid; gap: var(--sp-3); justify-items: start; align-content: start; }
+  .offer p { max-width: 40ch; }
+  .after { padding-top: 0; }
   .glyph { display: grid; place-items: center; width: 141px; height: 96px; }
   .glyph > :global(svg) { grid-area: 1 / 1; }
-  .glyph.x { transform: translateX(-30px); }
-  .three a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
+  .offer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
   .dev, .pipe { display: grid; gap: var(--sp-16); }
   .what { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
@@ -177,8 +201,7 @@ const c = t(lang).home;
   @media (max-width: 479.98px) { .actions .btn { width: 100%; margin-left: 0; } }
   @media (min-width: 768px) {
     .trust ul { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-    .three { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 var(--sp-8); }
-    .three li { grid-template-rows: subgrid; grid-row: span 4; row-gap: var(--sp-4); }
+    .offer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-16) var(--sp-12); }
     .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 1024px) {
@@ -199,4 +222,5 @@ const c = t(lang).home;
     article .station { left: -84px; top: var(--sp-20); }
     article + article .station { top: 0; }
   }
+  @media (min-width: 1280px) { .offer li { grid-template-columns: 141px minmax(0, 1fr); gap: var(--sp-8); } }
 </style>

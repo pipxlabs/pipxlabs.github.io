@@ -1,8 +1,8 @@
 {
   "meta": {
     "home": {
-      "title": "PipxLabs | Software development and security",
-      "description": "PipxLabs SRL builds mobile and web applications, secures the pipelines that ship them and protects them once they are live."
+      "title": "PipxLabs | Software, AI automation and security",
+      "description": "PipxLabs SRL builds mobile and web applications, automates repetitive work with AI, and secures the pipelines and products behind them."
     },
     "about": {
       "title": "About us | PipxLabs",
@@ -17,6 +17,7 @@
     "label": "Main",
     "home": "PipxLabs, home",
     "development": "Development",
+    "automation": "AI automation",
     "pipeline": "Pipeline security",
     "app": "App security",
     "why": "Why PipxLabs",
@@ -29,13 +30,13 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Software development & security",
+      "eyebrow": "Software, AI automation & security",
       "title": [
         "We build software.",
         "We secure how it ships."
       ],
-      "lede": "One engineering team writes your app, guards the pipeline that ships it and protects it once it is live.",
-      "body": "Hire us for the whole line, or for the part you need.",
+      "lede": "One engineering team writes your apps, automates your repetitive work and secures how it all runs.",
+      "body": "Hire us for all of it, or for the part you need.",
       "primary": "Start a project",
       "secondary": "See what we do"
     },
@@ -62,7 +63,7 @@
             true
           ],
           "text": [
-            "Native iOS and Android, or one codebase in React Native or Flutter.",
+            "Native or cross-platform, whichever suits your project.",
             "Each build is signed and checked before it goes to the stores.",
             "We test for leaked data and broken access, before and after launch."
           ]
@@ -79,9 +80,26 @@
             true
           ],
           "text": [
-            "React, Vue or Remix in front. .NET, Go or Python behind.",
-            "Dependencies, keys and images are checked on each release.",
+            "The interface, the server and the database, built by one team.",
+            "Dependencies and stored keys are checked on each release.",
             "We test who can reach each API, before and after launch."
+          ]
+        },
+        {
+          "id": "automation",
+          "label": "An AI automation",
+          "device": "auto",
+          "service": "automation",
+          "stop": 2,
+          "ours": [
+            true,
+            true,
+            true
+          ],
+          "text": [
+            "We map the task with your team, then automate the steps that repeat.",
+            "We test it on past cases before it touches live work.",
+            "It keeps a record of each step, and a person approves what matters."
           ]
         },
         {
@@ -126,14 +144,20 @@
       "Cloud & stack agnostic"
     ],
     "overview": {
-      "title": "Three services. One engineering team.",
-      "body": "The people who secure your software also write software. So a finding comes with a fix, and a new app starts with its pipeline already guarded.",
+      "title": "Four services. One engineering team.",
+      "body": "The people who secure your software also write software. So a finding comes with a fix, and each new app or automation starts with its pipeline already guarded.",
       "items": [
         {
           "id": "development",
           "title": "Software development",
           "body": "Mobile and web applications, from the first screen to the running service.",
           "link": "See development"
+        },
+        {
+          "id": "automation",
+          "title": "AI automation",
+          "body": "Give the repetitive work to software, and keep the decisions with your team.",
+          "link": "See AI automation"
         },
         {
           "id": "pipeline",
@@ -155,11 +179,11 @@
       "items": [
         [
           "Mobile apps",
-          "Native iOS and Android, or one codebase for both in React Native or Flutter."
+          "Native or cross-platform, designed around the people who will use them."
         ],
         [
           "Full-stack web",
-          "React, Vue or Remix on the front end. .NET, Go or Python on the back end, with the database behind it."
+          "The interface, the server behind it and the database, built by the same team."
         ],
         [
           "Cloud deployment",
@@ -189,13 +213,65 @@
         ]
       }
     },
+    "automation": {
+      "title": "AI automation",
+      "subtitle": "Give the repetitive work to software, and keep the decisions with your team.",
+      "items": [
+        [
+          "Documents & email",
+          "Read invoices, forms and messages, and move the data to where your team needs it."
+        ],
+        [
+          "Assistants",
+          "Answer questions from your customers or your team, using the information you choose."
+        ],
+        [
+          "Connected processes",
+          "Join the systems you already have, so no one has to copy data between them."
+        ],
+        [
+          "Control & records",
+          "Access limits, a record of each step, and a person who approves what matters."
+        ]
+      ],
+      "demo": {
+        "legend": "See one at work: paying an invoice",
+        "note": "Example data. You decide the last step.",
+        "steps": [
+          [
+            "An invoice arrives by email",
+            "Invoice 0318, from Acme Supplies"
+          ],
+          [
+            "AI reads it",
+            "Supplier, total and due date"
+          ],
+          [
+            "It checks the purchase order",
+            "The total is $120 higher than agreed"
+          ],
+          [
+            "A person decides",
+            "The difference needs your approval."
+          ],
+          [
+            "The payment is scheduled",
+            "Not yet. It waits for the approval."
+          ]
+        ],
+        "approve": "Approve the difference",
+        "approved": "Approved. Your decision is saved with the invoice.",
+        "done": "Scheduled for its due date.",
+        "again": "Run it again"
+      }
+    },
     "pipeline": {
       "title": "CI/CD & build pipeline security",
       "subtitle": "Lock down the infrastructure that builds and deploys your software.",
       "items": [
         [
           "Zero-trust pipeline hardening",
-          "End-to-end security architecture for GitHub Actions, GitLab CI, Jenkins, Azure DevOps, and custom runners."
+          "End-to-end security architecture for the build and deployment platform you already use, including custom runners."
         ],
         [
           "Artifact integrity & provenance",
@@ -216,7 +292,7 @@
         "items": [
           [
             "Transitive dependency remediation",
-            "Deep scanning and safe patching across direct and nested open-source libraries (Java, JS/TS, Python, .NET, Go, and more)."
+            "Deep scanning and safe patching across direct and nested open-source libraries, whatever language your code is in."
           ],
           [
             "Real-time SBOM management",
@@ -252,10 +328,10 @@
           "sev": "high",
           "label": "Hardcoded key",
           "title": "An API key sits in the code in plain text",
-          "file": "config/payments.ts",
+          "file": "payments/config",
           "code": [
-            "-const key = \"sk_live_51Hx…\"",
-            "+const key = await vault.read(\"pay\")"
+            "-key = \"live_51Hx…\"",
+            "+key = secret store, \"payments\""
           ],
           "body": "The pull request can’t merge. The key is revoked, and the service gets a token that expires in minutes."
         },
@@ -265,11 +341,11 @@
           "sev": "crit",
           "label": "Compromised package",
           "title": "A nested package now runs code on install",
-          "file": "package-lock.json",
+          "file": "Dependency list",
           "code": [
             " acme-checkout",
             " └─ acme-http 5.2.0",
-            "-  └─ acme-dates 1.8.3 postinstall",
+            "-  └─ acme-dates 1.8.3 new script",
             "+  └─ acme-dates 1.8.2 pinned"
           ],
           "body": "You never imported it directly. The gate holds the new version and pins the last one your team reviewed."
@@ -280,10 +356,10 @@
           "sev": "high",
           "label": "Unpinned build step",
           "title": "A build step can change without review",
-          "file": ".github/workflows/release.yml",
+          "file": "Release steps",
           "code": [
-            "-uses: acme/deploy@main",
-            "+uses: acme/deploy@3f9c2e1b…"
+            "-run acme/deploy, latest version",
+            "+run acme/deploy, commit 3f9c2e1b"
           ],
           "body": "Anyone who can push to that repository can run code in your release. The gate asks for an exact commit."
         },
@@ -293,10 +369,10 @@
           "sev": "high",
           "label": "Unsigned artifact",
           "title": "The image has no valid signature",
-          "file": "cosign verify",
+          "file": "Signature check",
           "code": [
-            " registry.acme.dev/checkout:2.4.1",
-            "-Error: no matching signatures"
+            " checkout 2.4.1",
+            "-no valid signature found"
           ],
           "body": "It was built outside the pipeline, so nothing records what went into it. It does not deploy."
         },
@@ -338,7 +414,7 @@
             ]
           ],
           "evidence": {
-            "file": "tests/access/orders.http",
+            "file": "Access test, orders",
             "del": "200 OK         returns customer A’s order",
             "add": "404 Not Found",
             "who": "customer B",
@@ -392,8 +468,8 @@
       ]
     },
     "cta": {
-      "title": "Tell us what you are building, or what you need to protect",
-      "body": "A new app, a pipeline to harden before an audit, or a product that is already live. PipxLabs SRL can take on the whole line or one part of it.",
+      "title": "Tell us what you want to build, automate or protect",
+      "body": "A new app, a task to automate, a pipeline to harden before an audit, or a product that is already live. PipxLabs SRL can take on all of it or one part.",
       "button": "Start a project"
     }
   },
@@ -419,7 +495,7 @@
     },
     "today": {
       "title": "Today",
-      "body": "We still build applications. Now we also fortify everything that delivers them, from source code and dependencies to the build pipeline, for our own projects and for yours."
+      "body": "We still build applications, and we automate work with AI. We also fortify everything that delivers them, from source code and dependencies to the build pipeline, for our own projects and for yours."
     },
     "evolve": {
       "title": "Why we added pipeline security",
@@ -466,7 +542,7 @@
         ],
         [
           "high",
-          "Patch path-to-regexp to 0.1.13"
+          "Patch a nested library with a known flaw"
         ],
         [
           "high",
@@ -483,11 +559,11 @@
       "items": [
         [
           "We build, so we can fix",
-          "We develop mobile and web applications ourselves. When we find a problem in yours, we can write the change, not only describe it."
+          "We develop mobile apps, web apps and AI automations ourselves. When we find a problem in yours, we can write the change, not only describe it."
         ],
         [
           "We speak your developers’ language",
-          "As a software development company, we understand sprint pressure, continuous deployment, and technical debt. Our solutions integrate into Git, CI/CD, and daily workflows without unnecessary friction."
+          "As a software development company, we understand sprint pressure, continuous deployment, and technical debt. Our solutions integrate into your repositories, CI/CD, and daily workflows without unnecessary friction."
         ],
         [
           "End-to-end coverage: from code to app",
@@ -499,7 +575,7 @@
         ],
         [
           "Agnostic & no vendor lock-in",
-          "We never force you to switch clouds or tools. We adapt our security architecture to your current stack—AWS, Azure, GCP, or on-premise—using open, auditable standards."
+          "We never force you to switch clouds or tools. We adapt our security architecture to your current stack, in any cloud or on-premise, using open, auditable standards."
         ]
       ]
     },
@@ -516,7 +592,7 @@
           "What you receive",
           "A report of findings.",
           "A finished application.",
-          "An application, a hardened pipeline, or both."
+          "An application, an automation, a hardened pipeline, or all three."
         ],
         [
           "When security happens",
@@ -540,7 +616,7 @@
     },
     "cta": {
       "title": "Let’s build a software lifecycle you can trust",
-      "body": "Bring us an idea, a team that needs more hands, or a pipeline that needs a gate. You will talk to the engineers who do the work.",
+      "body": "Bring us an idea, a task that takes too many hours, or a pipeline that needs a gate. You will talk to the engineers who do the work.",
       "button": "Talk to our engineering team"
     }
   },
@@ -550,6 +626,10 @@
       [
         "development",
         "Software development"
+      ],
+      [
+        "automation",
+        "AI automation"
       ],
       [
         "pipeline",
@@ -569,7 +649,7 @@
     "failed": "The request did not reach us. Check your connection and send it again."
   },
   "footer": {
-    "line": "Software development and security, by one engineering team.",
+    "line": "Software, AI automation and security, by one engineering team.",
     "nav": "Footer",
     "rights": "All rights reserved."
   },
@@ -634,6 +714,17 @@
       "Couriers",
       "Products",
       "Reports"
-    ]
+    ],
+    "auto": {
+      "title": "Invoice 0318",
+      "number": "Acme Supplies",
+      "steps": [
+        "Received",
+        "Read by AI",
+        "Order checked"
+      ],
+      "wait": "Needs approval",
+      "action": "Approve"
+    }
   }
 }

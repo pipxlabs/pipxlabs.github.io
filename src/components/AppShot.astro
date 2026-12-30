@@ -1,14 +1,27 @@
 ---
-/* One example product, an order app, on a phone or in a browser. Sized in em,
+/* Example products: an order app on a phone or in a browser, and an automation
+   waiting for approval. Sized in em,
    so the caller sets the scale with font-size. Decorative: hidden from readers. */
 import { t, type Lang } from '../i18n';
-interface Props { lang: Lang; device: 'phone' | 'web'; class?: string }
+import Gate from './Gate.astro';
+interface Props { lang: Lang; device: 'phone' | 'web' | 'auto'; class?: string }
 const { lang, device, class: className } = Astro.props;
 const s = t(lang).shot;
 ---
 
 <div class:list={['shot', device, className]} aria-hidden="true">
-  {device === 'phone' ? (
+  {device === 'auto' && (
+    <>
+      <b class="title">{s.auto.title}</b>
+      <span class="dim">{s.auto.number}</span>
+      <ul>
+        {s.auto.steps.map((x) => <li><i></i>{x}</li>)}
+        <li class="now"><Gate size={26} closed />{s.auto.wait}</li>
+      </ul>
+      <span class="action">{s.auto.action}</span>
+    </>
+  )}
+  {device === 'phone' && (
     <div class="screen">
       <b class="title">{s.title}</b>
       <span class="dim">{s.number}</span>
@@ -23,7 +36,8 @@ const s = t(lang).shot;
       </ul>
       <span class="action">{s.action}</span>
     </div>
-  ) : (
+  )}
+  {device === 'web' && (
     <>
       <div class="chrome"><i></i><i></i><i></i></div>
       <div class="page">
@@ -57,6 +71,14 @@ const s = t(lang).shot;
   .phone .now { color: var(--ink); font-weight: 700; }
   .phone .now i { border-color: var(--acc); background: var(--acc); }
   .action { margin-top: auto; border: 1px solid var(--line-strong); border-radius: .6em; padding: .6em; text-align: center; color: var(--ink); font-weight: 700; }
+
+  .auto { display: flex; flex-direction: column; width: 19em; height: 23em; border-radius: 1em; padding: 1.4em 1.4em 1.2em; }
+  .auto ul { position: relative; display: grid; gap: .5em; margin-top: 1.2em; }
+  .auto ul::before { content: ''; position: absolute; left: 2.05em; top: 1em; bottom: 1.6em; width: 2px; background: var(--acc); }
+  .auto li { position: relative; display: grid; grid-template-columns: 4.3em 1fr; align-items: center; min-height: 2.5em; }
+  .auto li i { justify-self: center; width: 1em; height: 1em; border-radius: 50%; border: 2px solid var(--acc); background: var(--bg); }
+  .auto li :global(svg) { justify-self: center; }
+  .auto .now { color: var(--ink); font-weight: 700; }
 
   .web { width: 34em; border-radius: 1em; }
   .chrome { display: flex; gap: .5em; padding: .8em 1em; border-bottom: 1px solid var(--line); background: var(--raised); }

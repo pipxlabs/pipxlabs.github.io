@@ -5,7 +5,7 @@ interface Props { lang: Lang; page: Page }
 const { lang, page } = Astro.props;
 const c = t(lang).nav;
 const links = [
-  ...(['development', 'pipeline', 'app'] as const).map((id) => ({ href: `${url(lang, 'home')}#${id}`, label: c[id], on: false })),
+  ...(['development', 'automation', 'pipeline', 'app'] as const).map((id) => ({ href: `${url(lang, 'home')}#${id}`, label: c[id], on: false })),
   { href: url(lang, 'why'), label: c.why, on: page === 'why' },
   { href: url(lang, 'about'), label: c.about, on: page === 'about' },
 ];
@@ -61,7 +61,7 @@ const links = [
   .panel { display: flex; align-items: center; gap: var(--sp-4); }
   @media (min-width: 768px) { .bar { width: min(1200px, 100% - 80px); } }
   @media (min-width: 1024px) { .bar { min-height: 72px; } .logo :global(svg) { width: 150px; } }
-  @media (max-width: 1151.98px) {
+  @media (max-width: 1279.98px) {
     :global(.js) .menu { display: inline-flex; }
     .panel { width: 100%; flex-wrap: wrap; justify-content: space-between; padding-bottom: var(--sp-4); }
     :global(.js) .panel:not(.open) { display: none; }

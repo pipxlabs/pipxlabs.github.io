@@ -37,6 +37,7 @@ const first = c.runs[0];
               <div class="device">
                 <AppShot lang={lang} device="phone" class="on-phone" />
                 <AppShot lang={lang} device="web" class="on-web" />
+                <AppShot lang={lang} device="auto" class="on-auto" />
               </div>
               <svg class="big r" viewBox="0 0 48 230"><path d="M4 3 42 109Q44 115 42 121L4 227" /></svg>
             </>
@@ -44,7 +45,7 @@ const first = c.runs[0];
           {i === 1 && (
             <>
               <span class="track"><i class="base"></i><i class="lit"></i><span class="go"><Cursor size={36} class="down" /></span></span>
-              <Gate size={60} />
+              <span class="main-gate" data-gate-main><Gate size={60} /></span>
             </>
           )}
           {i === 2 && <span class="node" data-line="start"></span>}
@@ -93,8 +94,9 @@ const first = c.runs[0];
   .device { position: relative; width: 208px; height: 264px; display: grid; place-items: center; }
   .device > :global(.shot) { grid-area: 1 / 1; transition: opacity var(--m-base) var(--ease), transform var(--m-base) var(--ease); }
   .device > :global(.on-phone) { font-size: 9.7px; }
+  .device > :global(.on-auto) { font-size: 10.4px; }
   .device > :global(.on-web) { font-size: 7.4px; width: 28em; }
-  .flow[data-device='phone'] :global(.on-web), .flow[data-device='web'] :global(.on-phone) { opacity: 0; transform: translateY(8px); }
+  .flow:not([data-device='phone']) :global(.on-phone), .flow:not([data-device='web']) :global(.on-web), .flow:not([data-device='auto']) :global(.on-auto) { opacity: 0; transform: translateY(8px); }
   .s0:not(.ours) .art { opacity: .5; }
 
   .s1 { --h: 164px; min-height: var(--h); }
@@ -123,6 +125,7 @@ const first = c.runs[0];
     .device { width: 160px; }
     .flow[data-device='phone'] .big, .flow[data-device='phone'] .big.r { transform: none; }
     .device > :global(.on-web) { font-size: 5.7px; }
+    .device > :global(.on-auto) { font-size: 8.4px; }
   }
   @media (max-width: 639.98px) {
     .s0 { gap: var(--sp-3); margin-bottom: var(--sp-6); }
@@ -133,6 +136,7 @@ const first = c.runs[0];
     .big { width: 36px; height: 172px; }
     .device { width: 176px; }
     .device > :global(.on-web) { font-size: 6.2px; }
+    .device > :global(.on-auto) { font-size: 9.2px; }
     .flow[data-device='phone'] .big, .flow[data-device='phone'] .big.r { transform: none; }
   }
 </style>

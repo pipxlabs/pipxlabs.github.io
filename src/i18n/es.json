@@ -1,8 +1,8 @@
 {
   "meta": {
     "home": {
-      "title": "PipxLabs | Desarrollo y seguridad de software",
-      "description": "PipxLabs SRL crea aplicaciones móviles y web, asegura los pipelines que las entregan y las protege cuando ya están en producción."
+      "title": "PipxLabs | Software, automatización con IA y seguridad",
+      "description": "PipxLabs SRL crea aplicaciones móviles y web, automatiza el trabajo repetitivo con IA y protege los pipelines y productos que hay detrás."
     },
     "about": {
       "title": "Nosotros | PipxLabs",
@@ -17,6 +17,7 @@
     "label": "Principal",
     "home": "PipxLabs, inicio",
     "development": "Desarrollo",
+    "automation": "Automatización",
     "pipeline": "Pipelines",
     "app": "Aplicaciones",
     "why": "Por qué PipxLabs",
@@ -29,13 +30,13 @@
   },
   "home": {
     "hero": {
-      "eyebrow": "Desarrollo y seguridad de software",
+      "eyebrow": "Software, automatización con IA y seguridad",
       "title": [
         "Creamos software.",
         "Protegemos cómo se entrega."
       ],
-      "lede": "Un solo equipo de ingeniería escribe tu app, cuida el pipeline que la entrega y la protege cuando ya está en producción.",
-      "body": "Contrátanos para toda la línea o para la parte que necesites.",
+      "lede": "Un solo equipo de ingeniería escribe tus apps, automatiza tu trabajo repetitivo y protege cómo funciona todo.",
+      "body": "Contrátanos para todo o para la parte que necesites.",
       "primary": "Inicia un proyecto",
       "secondary": "Mira lo que hacemos"
     },
@@ -62,7 +63,7 @@
             true
           ],
           "text": [
-            "iOS y Android nativos, o un solo código en React Native o Flutter.",
+            "Nativa o multiplataforma, según lo que convenga a tu proyecto.",
             "Cada build se firma y se revisa antes de llegar a las tiendas.",
             "Buscamos fugas de datos y accesos indebidos, antes y después de lanzar."
           ]
@@ -79,9 +80,26 @@
             true
           ],
           "text": [
-            "React, Vue o Remix al frente. .NET, Go o Python detrás.",
-            "Revisamos dependencias, claves e imágenes en cada lanzamiento.",
+            "La interfaz, el servidor y la base de datos, hechos por un solo equipo.",
+            "Revisamos dependencias y claves guardadas en cada lanzamiento.",
             "Probamos quién puede llegar a cada API, antes y después de lanzar."
+          ]
+        },
+        {
+          "id": "automation",
+          "label": "Una automatización con IA",
+          "device": "auto",
+          "service": "automation",
+          "stop": 2,
+          "ours": [
+            true,
+            true,
+            true
+          ],
+          "text": [
+            "Estudiamos la tarea con tu equipo y automatizamos los pasos que se repiten.",
+            "La probamos con casos pasados antes de usarla en el trabajo real.",
+            "Guarda un registro de cada paso, y una persona aprueba lo importante."
           ]
         },
         {
@@ -126,14 +144,20 @@
       "Agnóstico a la nube y al stack"
     ],
     "overview": {
-      "title": "Tres servicios. Un solo equipo de ingeniería.",
-      "body": "Quienes aseguran tu software también escriben software. Por eso cada hallazgo llega con su corrección, y cada app nueva empieza con el pipeline ya protegido.",
+      "title": "Cuatro servicios. Un solo equipo de ingeniería.",
+      "body": "Quienes aseguran tu software también escriben software. Por eso cada hallazgo llega con su corrección, y cada app o automatización nueva empieza con el pipeline ya protegido.",
       "items": [
         {
           "id": "development",
           "title": "Desarrollo de software",
           "body": "Aplicaciones móviles y web, desde la primera pantalla hasta el servicio en producción.",
           "link": "Ver desarrollo"
+        },
+        {
+          "id": "automation",
+          "title": "Automatización con IA",
+          "body": "Deja el trabajo repetitivo al software y las decisiones a tu equipo.",
+          "link": "Ver automatización con IA"
         },
         {
           "id": "pipeline",
@@ -155,11 +179,11 @@
       "items": [
         [
           "Apps móviles",
-          "iOS y Android nativos, o un solo código para ambos en React Native o Flutter."
+          "Nativas o multiplataforma, pensadas para las personas que las van a usar."
         ],
         [
           "Web full-stack",
-          "React, Vue o Remix en el frontend. .NET, Go o Python en el backend, con su base de datos."
+          "La interfaz, el servidor que la sostiene y la base de datos, hechos por el mismo equipo."
         ],
         [
           "Despliegue en la nube",
@@ -189,13 +213,65 @@
         ]
       }
     },
+    "automation": {
+      "title": "Automatización con IA",
+      "subtitle": "Deja el trabajo repetitivo al software y las decisiones a tu equipo.",
+      "items": [
+        [
+          "Documentos y correo",
+          "Lee facturas, formularios y mensajes, y lleva los datos a donde tu equipo los necesita."
+        ],
+        [
+          "Asistentes",
+          "Responden preguntas de tus clientes o de tu equipo, con la información que tú elijas."
+        ],
+        [
+          "Procesos conectados",
+          "Une los sistemas que ya tienes, para que nadie copie datos de uno a otro."
+        ],
+        [
+          "Control y registros",
+          "Límites de acceso, un registro de cada paso y una persona que aprueba lo importante."
+        ]
+      ],
+      "demo": {
+        "legend": "Mira una en acción: pagar una factura",
+        "note": "Datos de ejemplo. Tú decides el último paso.",
+        "steps": [
+          [
+            "Llega una factura por correo",
+            "Factura 0318, de Suministros Acme"
+          ],
+          [
+            "La IA la lee",
+            "Proveedor, total y fecha de vencimiento"
+          ],
+          [
+            "Revisa la orden de compra",
+            "El total es $120 más de lo acordado"
+          ],
+          [
+            "Una persona decide",
+            "La diferencia necesita tu aprobación."
+          ],
+          [
+            "El pago queda programado",
+            "Todavía no. Espera la aprobación."
+          ]
+        ],
+        "approve": "Aprobar la diferencia",
+        "approved": "Aprobado. Tu decisión queda guardada con la factura.",
+        "done": "Programado para su fecha de vencimiento.",
+        "again": "Ejecutar de nuevo"
+      }
+    },
     "pipeline": {
       "title": "Seguridad de pipelines de CI/CD y compilación",
       "subtitle": "Blinda la infraestructura que construye y despliega tu software.",
       "items": [
         [
           "Endurecimiento de pipelines zero-trust",
-          "Arquitectura de seguridad integral para GitHub Actions, GitLab CI, Jenkins, Azure DevOps y runners personalizados."
+          "Arquitectura de seguridad integral para la plataforma de compilación y despliegue que ya usas, incluidos los runners personalizados."
         ],
         [
           "Integridad y procedencia de artefactos",
@@ -216,7 +292,7 @@
         "items": [
           [
             "Remediación de dependencias transitivas",
-            "Escaneo profundo y parcheo seguro en bibliotecas open-source directas y anidadas (Java, JS/TS, Python, .NET, Go y más)."
+            "Escaneo profundo y parcheo seguro en bibliotecas open-source directas y anidadas, sin importar el lenguaje de tu código."
           ],
           [
             "Gestión de SBOM en tiempo real",
@@ -252,10 +328,10 @@
           "sev": "high",
           "label": "Clave en el código",
           "title": "Hay una clave de API en texto plano",
-          "file": "config/payments.ts",
+          "file": "pagos/configuración",
           "code": [
-            "-const key = \"sk_live_51Hx…\"",
-            "+const key = await vault.read(\"pay\")"
+            "-clave = \"live_51Hx…\"",
+            "+clave = almacén seguro, \"pagos\""
           ],
           "body": "El pull request no se puede fusionar. La clave se revoca y el servicio recibe un token que vence en minutos."
         },
@@ -265,12 +341,12 @@
           "sev": "crit",
           "label": "Paquete comprometido",
           "title": "Un paquete anidado ahora ejecuta código al instalarse",
-          "file": "package-lock.json",
+          "file": "Lista de dependencias",
           "code": [
             " acme-checkout",
             " └─ acme-http 5.2.0",
-            "-  └─ acme-dates 1.8.3 postinstall",
-            "+  └─ acme-dates 1.8.2 pinned"
+            "-  └─ acme-dates 1.8.3 script nuevo",
+            "+  └─ acme-dates 1.8.2 fijada"
           ],
           "body": "Nunca lo importaste directamente. El control retiene la versión nueva y fija la última que revisó tu equipo."
         },
@@ -280,10 +356,10 @@
           "sev": "high",
           "label": "Paso de build sin fijar",
           "title": "Un paso del build puede cambiar sin revisión",
-          "file": ".github/workflows/release.yml",
+          "file": "Pasos del lanzamiento",
           "code": [
-            "-uses: acme/deploy@main",
-            "+uses: acme/deploy@3f9c2e1b…"
+            "-usar acme/deploy, última versión",
+            "+usar acme/deploy, commit 3f9c2e1b"
           ],
           "body": "Cualquiera con acceso a ese repositorio puede ejecutar código en tu lanzamiento. El control exige un commit exacto."
         },
@@ -293,10 +369,10 @@
           "sev": "high",
           "label": "Artefacto sin firma",
           "title": "La imagen no tiene una firma válida",
-          "file": "cosign verify",
+          "file": "Verificación de firma",
           "code": [
-            " registry.acme.dev/checkout:2.4.1",
-            "-Error: no matching signatures"
+            " checkout 2.4.1",
+            "-sin firma válida"
           ],
           "body": "Se construyó fuera del pipeline, así que nada registra qué contiene. No se despliega."
         },
@@ -338,7 +414,7 @@
             ]
           ],
           "evidence": {
-            "file": "tests/access/orders.http",
+            "file": "Prueba de acceso, pedidos",
             "del": "200 OK         devuelve el pedido del cliente A",
             "add": "404 Not Found",
             "who": "cliente B",
@@ -392,8 +468,8 @@
       ]
     },
     "cta": {
-      "title": "Cuéntanos qué estás creando o qué necesitas proteger",
-      "body": "Una app nueva, un pipeline que blindar antes de una auditoría o un producto que ya está en producción. PipxLabs SRL puede asumir toda la línea o una parte.",
+      "title": "Cuéntanos qué quieres crear, automatizar o proteger",
+      "body": "Una app nueva, una tarea que automatizar, un pipeline que blindar antes de una auditoría o un producto que ya está en producción. PipxLabs SRL puede asumir todo o una parte.",
       "button": "Inicia un proyecto"
     }
   },
@@ -419,7 +495,7 @@
     },
     "today": {
       "title": "Hoy",
-      "body": "Seguimos creando aplicaciones. Ahora también blindamos todo lo que las entrega, desde el código fuente y las dependencias hasta el pipeline de compilación, en nuestros proyectos y en los tuyos."
+      "body": "Seguimos creando aplicaciones y automatizamos trabajo con IA. También blindamos todo lo que las entrega, desde el código fuente y las dependencias hasta el pipeline de compilación, en nuestros proyectos y en los tuyos."
     },
     "evolve": {
       "title": "Por qué sumamos la seguridad de pipelines",
@@ -466,7 +542,7 @@
         ],
         [
           "high",
-          "Parchear path-to-regexp a 0.1.13"
+          "Parchear una biblioteca anidada con una falla conocida"
         ],
         [
           "high",
@@ -483,11 +559,11 @@
       "items": [
         [
           "Creamos, por eso podemos corregir",
-          "Desarrollamos nuestras propias aplicaciones móviles y web. Cuando encontramos un problema en la tuya, podemos escribir el cambio, no solo describirlo."
+          "Desarrollamos nuestras propias apps móviles, apps web y automatizaciones con IA. Cuando encontramos un problema en lo tuyo, podemos escribir el cambio, no solo describirlo."
         ],
         [
           "Hablamos el idioma de tus desarrolladores",
-          "Como empresa de desarrollo de software, entendemos la presión de los sprints, los despliegues continuos y la deuda técnica. Nuestras soluciones se integran en Git, CI/CD y los flujos diarios sin generar fricción innecesaria."
+          "Como empresa de desarrollo de software, entendemos la presión de los sprints, los despliegues continuos y la deuda técnica. Nuestras soluciones se integran en tus repositorios, CI/CD y los flujos diarios sin generar fricción innecesaria."
         ],
         [
           "Enfoque integral: de la línea de código a la aplicación",
@@ -499,7 +575,7 @@
         ],
         [
           "Agnósticos y sin ataduras",
-          "No te obligamos a cambiar de nube ni de herramientas. Adaptamos nuestra arquitectura de seguridad a tu stack actual —ya sea AWS, Azure, GCP o on-premise— utilizando estándares abiertos y auditables."
+          "No te obligamos a cambiar de nube ni de herramientas. Adaptamos nuestra arquitectura de seguridad a tu stack actual, en cualquier nube u on-premise, utilizando estándares abiertos y auditables."
         ]
       ]
     },
@@ -516,7 +592,7 @@
           "Qué recibes",
           "Un reporte de hallazgos.",
           "Una aplicación terminada.",
-          "Una aplicación, un pipeline blindado o ambos."
+          "Una aplicación, una automatización, un pipeline blindado o las tres cosas."
         ],
         [
           "Cuándo entra la seguridad",
@@ -540,7 +616,7 @@
     },
     "cta": {
       "title": "Construyamos un ciclo de software en el que puedas confiar",
-      "body": "Tráenos una idea, un equipo que necesita más manos o un pipeline que necesita un control. Hablarás con los ingenieros que hacen el trabajo.",
+      "body": "Tráenos una idea, una tarea que toma demasiadas horas o un pipeline que necesita un control. Hablarás con los ingenieros que hacen el trabajo.",
       "button": "Habla con nuestro equipo de ingeniería"
     }
   },
@@ -550,6 +626,10 @@
       [
         "development",
         "Desarrollo de software"
+      ],
+      [
+        "automation",
+        "Automatización con IA"
       ],
       [
         "pipeline",
@@ -569,7 +649,7 @@
     "failed": "La solicitud no nos llegó. Revisa tu conexión y envíala de nuevo."
   },
   "footer": {
-    "line": "Desarrollo y seguridad de software, en un solo equipo de ingeniería.",
+    "line": "Software, automatización con IA y seguridad, en un solo equipo de ingeniería.",
     "nav": "Pie de página",
     "rights": "Todos los derechos reservados."
   },
@@ -634,6 +714,17 @@
       "Mensajeros",
       "Productos",
       "Reportes"
-    ]
+    ],
+    "auto": {
+      "title": "Factura 0318",
+      "number": "Suministros Acme",
+      "steps": [
+        "Recibida",
+        "Leída por IA",
+        "Orden revisada"
+      ],
+      "wait": "Por aprobar",
+      "action": "Aprobar"
+    }
   }
 }

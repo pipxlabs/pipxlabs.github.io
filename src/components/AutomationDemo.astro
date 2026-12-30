@@ -1,0 +1,45 @@
+---
+/* One automation, stopped where a person has to decide. The gate is the
+   approval: closed until the visitor gives it. scripts/automation.ts. */
+import { t, type Lang } from '../i18n';
+import Gate from './Gate.astro';
+interface Props { lang: Lang }
+const c = t(Astro.props.lang).home.automation.demo;
+---
+
+<div class="auto" data-automation data-approved={c.approved} data-done={c.done} data-approve={c.approve} data-again={c.again}>
+  <h3 class="h3">{c.legend}</h3>
+  <p class="caption">{c.note}</p>
+  <ol>
+    <li class="line" aria-hidden="true" role="presentation"><i class="base"></i><i class="lit"></i></li>
+    {c.steps.map(([name, detail], i) => (
+      <li class:list={['step', `n${i}`]}>
+        <span class="mark" aria-hidden="true">{i === 3 ? <Gate size={48} closed /> : <span class="node" />}</span>
+        <div>
+          <p class="h3">{name}</p>
+          <p data-detail={i} role={i === 3 ? 'status' : undefined}>{detail}</p>
+          {i === 3 && <button class="btn btn-secondary" type="button" data-decide>{c.approve}</button>}
+        </div>
+      </li>
+    ))}
+  </ol>
+</div>
+
+<style>
+  ol { position: relative; display: grid; margin-top: var(--sp-6); }
+  .step { display: grid; grid-template-columns: 77px minmax(0, 1fr); gap: var(--sp-4); min-height: 88px; padding-block: var(--sp-3); }
+  .mark { position: relative; display: grid; justify-items: center; align-content: start; }
+  .node { width: 14px; height: 14px; margin-top: 5px; border: 2px solid var(--acc); border-radius: 50%; background: var(--bg); }
+  .n3 .mark :global(svg) { margin-top: -12px; }
+  .n3 { padding-bottom: var(--sp-8); }
+  .n4 { min-height: 0; padding-bottom: 0; }
+  .n4 .node { border-color: var(--line-strong); }
+  .auto[data-on] .n4 .node { border-color: var(--acc); }
+  .auto:not([data-on]) .n4 .h3 { color: var(--ink-3); }
+  .btn { margin-top: var(--sp-3); }
+  .line { position: absolute; left: 37.5px; top: 24px; bottom: 30px; width: 2px; }
+  .line i { position: absolute; inset: 0; }
+  .base { background: var(--line-2); }
+  .lit { background: var(--acc); transform: scaleY(var(--stop, .6)); transform-origin: top; transition: transform var(--m-slow) var(--ease); }
+  .auto[data-on] .lit { transform: none; }
+</style>

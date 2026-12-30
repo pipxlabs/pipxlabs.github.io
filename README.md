@@ -19,8 +19,10 @@ npm run build    # writes dist/
 | `src/views/` | One file per page: Home, About, Why |
 | `src/components/Gate.astro` | The X of the wordmark as an opening and closing gate |
 | `src/components/CodeMark.astro` | The same two brackets swapped, as a code tag |
+| `src/components/ForwardMark.astro` | Both brackets pointing forward, for AI automation |
+| `src/components/AutomationDemo.astro` | The invoice example, driven by `src/scripts/automation.ts` |
 | `src/components/BuildFlow.astro` | The hero, driven by `src/scripts/flow.ts` |
-| `src/components/AppShot.astro` | The example order app, on a phone or in a browser |
+| `src/components/AppShot.astro` | The example products shown in the hero and development section |
 | `src/components/PipelineDemo.astro` | The pipeline security demo, driven by `src/scripts/demo.ts` |
 | `src/scripts/line.ts` | The line that runs from the hero to the contact form |
 

@@ -6,7 +6,7 @@ const HOP = 320;
 export function flow() {
   const el = document.querySelector<HTMLElement>('[data-flow]');
   if (!el) return;
-  const gate = el.querySelector('.gate')!;
+  const gate = el.querySelector('[data-gate-main] .gate')!;
   const stages = [...el.querySelectorAll<HTMLElement>('[data-stage]')];
   const boxes = [...document.querySelectorAll<HTMLInputElement>('[name="services"]')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
