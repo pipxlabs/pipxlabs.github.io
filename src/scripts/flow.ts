@@ -1,6 +1,5 @@
 /* Hero choice: swaps the device, marks which stages PipxLabs takes on and sends
-   the cursor to where that work lands. The choice also ticks the matching
-   service in the contact form, until the visitor edits it there. */
+   the cursor to where that work lands. */
 const HOP = 320;
 
 export function flow() {
@@ -8,11 +7,8 @@ export function flow() {
   if (!el) return;
   const gate = el.querySelector('[data-gate-main] .gate')!;
   const stages = [...el.querySelectorAll<HTMLElement>('[data-stage]')];
-  const boxes = [...document.querySelectorAll<HTMLInputElement>('[name="services"]')];
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   let timers: number[] = [];
-  let edited = false;
-  boxes.forEach((b) => b.addEventListener('change', () => (edited = true)));
 
   const kinds = el.querySelector<HTMLElement>('[data-kinds]')!;
   const picked = (name: string) => el.querySelector<HTMLInputElement>(`[name="${name}"]:checked`)!;
@@ -23,12 +19,11 @@ export function flow() {
     const isNew = need.value === 'new';
     const input = isNew ? picked('kind') : need;
     kinds.hidden = !isNew;
-    const { stop = '2', device = 'phone', ours = '111', service } = input.dataset;
+    const { stop = '2', device = 'phone', ours = '111' } = input.dataset;
 
     el.dataset.device = device;
     stages.forEach((s, i) => s.classList.toggle('ours', ours[i] === '1'));
     el.querySelectorAll<HTMLElement>('[data-for]').forEach((p) => (p.hidden = p.dataset.for !== input.value));
-    if (!edited) boxes.forEach((b) => (b.checked = b.value === service));
 
     // Switching between mobile and web only swaps the app; the line carries on.
     if ((e.target as HTMLInputElement).name === 'kind') return;

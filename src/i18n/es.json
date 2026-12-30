@@ -55,7 +55,6 @@
           "id": "automation",
           "label": "Una automatización con IA",
           "device": "auto",
-          "service": "automation",
           "stop": 2,
           "ours": [
             true,
@@ -72,7 +71,6 @@
           "id": "pipeline",
           "label": "Un pipeline más seguro",
           "device": "web",
-          "service": "pipeline",
           "stop": 1,
           "ours": [
             false,
@@ -89,7 +87,6 @@
           "id": "app",
           "label": "Una app más segura",
           "device": "phone",
-          "service": "app",
           "stop": 2,
           "ours": [
             false,
@@ -111,7 +108,6 @@
             "id": "mobile",
             "label": "Móvil",
             "device": "phone",
-            "service": "development",
             "stop": 2,
             "ours": [
               true,
@@ -128,7 +124,6 @@
             "id": "web",
             "label": "Web",
             "device": "web",
-            "service": "development",
             "stop": 2,
             "ours": [
               true,
@@ -627,25 +622,8 @@
     }
   },
   "form": {
-    "need": "¿Qué necesitas?",
-    "options": [
-      [
-        "automation",
-        "Automatización con IA"
-      ],
-      [
-        "pipeline",
-        "Seguridad de pipelines"
-      ],
-      [
-        "app",
-        "Seguridad de aplicaciones"
-      ],
-      [
-        "development",
-        "Desarrollo de software"
-      ]
-    ],
+    "message": "¿Qué necesitas? (opcional)",
+    "example": "Registramos 300 facturas al mes a mano y queremos automatizarlo.",
     "label": "Correo de trabajo",
     "placeholder": "nombre@empresa.com",
     "reassure": "Consulta gratuita. Respondemos en menos de 24 horas.",

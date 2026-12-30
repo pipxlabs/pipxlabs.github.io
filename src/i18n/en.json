@@ -55,7 +55,6 @@
           "id": "automation",
           "label": "An AI automation",
           "device": "auto",
-          "service": "automation",
           "stop": 2,
           "ours": [
             true,
@@ -72,7 +71,6 @@
           "id": "pipeline",
           "label": "A safer pipeline",
           "device": "web",
-          "service": "pipeline",
           "stop": 1,
           "ours": [
             false,
@@ -89,7 +87,6 @@
           "id": "app",
           "label": "A safer app",
           "device": "phone",
-          "service": "app",
           "stop": 2,
           "ours": [
             false,
@@ -111,7 +108,6 @@
             "id": "mobile",
             "label": "Mobile",
             "device": "phone",
-            "service": "development",
             "stop": 2,
             "ours": [
               true,
@@ -128,7 +124,6 @@
             "id": "web",
             "label": "Web",
             "device": "web",
-            "service": "development",
             "stop": 2,
             "ours": [
               true,
@@ -627,25 +622,8 @@
     }
   },
   "form": {
-    "need": "What do you need?",
-    "options": [
-      [
-        "automation",
-        "AI automation"
-      ],
-      [
-        "pipeline",
-        "Pipeline security"
-      ],
-      [
-        "app",
-        "Application security"
-      ],
-      [
-        "development",
-        "Software development"
-      ]
-    ],
+    "message": "What do you need? (optional)",
+    "example": "We enter 300 invoices a month by hand and want to automate it.",
     "label": "Work email",
     "placeholder": "name@company.com",
     "reassure": "Free consultation. We reply within 24 hours.",

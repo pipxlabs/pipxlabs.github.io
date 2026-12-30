@@ -20,14 +20,8 @@ const f = t(lang).form;
       data-invalid={f.invalid}
       data-failed={f.failed}
     >
-      <fieldset>
-        <legend class="h3">{f.need}</legend>
-        <div class="needs">
-          {f.options.map(([id, label]) => (
-            <label><input type="checkbox" name="services" value={id} /><span>{label}</span></label>
-          ))}
-        </div>
-      </fieldset>
+      <label class="h3" for="message">{f.message}</label>
+      <textarea id="message" name="message" rows="4" placeholder={f.example}></textarea>
       <label class="h3" for="email">{f.label}</label>
       <div class="row">
         <span class="tip" data-line="end" aria-hidden="true"><Cursor size={34} /></span>
@@ -48,26 +42,22 @@ const f = t(lang).form;
   h2 { max-width: 24ch; }
   .body { max-width: 62ch; }
   form { display: grid; gap: var(--sp-2); max-width: 720px; margin-top: var(--sp-4); }
-  fieldset { border: 0; padding: 0; min-width: 0; margin-bottom: var(--sp-4); }
-  legend { padding: 0; margin-bottom: var(--sp-2); }
-  .needs { display: grid; gap: 0 var(--sp-6); }
-  .needs label { display: flex; align-items: center; gap: var(--sp-3); min-height: 44px; color: var(--ink); cursor: pointer; }
-  .needs input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--acc); }
   .row { position: relative; display: grid; gap: var(--sp-3); }
-  input[type='email'] {
+  input[type='email'], textarea {
     min-height: 48px; width: 100%; min-width: 0; padding: 0 var(--sp-4); font-size: 16px;
     background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-md);
   }
-  input::placeholder { color: var(--ink-3); opacity: 1; }
+  textarea { display: block; min-height: 120px; padding-block: var(--sp-3); margin-bottom: var(--sp-4); font-family: inherit; line-height: 1.5; color: var(--ink); resize: vertical; }
+  input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1; }
   input[aria-invalid='true'] { border-color: var(--sev-crit); }
-  input:focus-visible { border-radius: var(--r-md); }
+  input:focus-visible, textarea:focus-visible { border-radius: var(--r-md); }
   .btn { width: 100%; }
   .status:empty { display: none; }
   .status[data-kind='error'] { color: var(--sev-crit); font-weight: 700; }
   .status[data-kind='ok'] { color: var(--ink); font-weight: 700; }
   .caption { margin-top: calc(-1 * var(--sp-3)); }
   .tip, .rail { display: none; }
-  @media (min-width: 640px) { .needs { grid-template-columns: repeat(2, auto); justify-content: start; } .row { grid-template-columns: 1fr auto; } .btn { width: auto; } }
+  @media (min-width: 640px) { .row { grid-template-columns: 1fr auto; } .btn { width: auto; } }
   @media (min-width: 1024px) {
     .cta { padding-block: var(--sp-28); }
     .rail { display: block; position: absolute; left: 28px; top: 0; }

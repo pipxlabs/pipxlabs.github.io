@@ -13,7 +13,7 @@ const c = t(lang).home.flow;
 const first = c.runs[0];
 const sets = [...c.runs, ...c.build.kinds];
 const facts = (r: (typeof sets)[number]) => ({
-  'data-stop': r.stop, 'data-device': r.device, 'data-service': r.service, 'data-ours': r.ours.map(Number).join(''),
+  'data-stop': r.stop, 'data-device': r.device, 'data-ours': r.ours.map(Number).join(''),
 });
 ---
 
