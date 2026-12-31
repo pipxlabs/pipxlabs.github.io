@@ -1,46 +1,30 @@
-# Astro Starter Kit: Basics
+# pipxlabs.com
+
+Astro site for PipxLabs SRL, in English and Spanish. Pushing to `main` deploys to GitHub Pages.
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev      # localhost:4321
+npm run build    # writes dist/
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+## Where things are
 
-## 🚀 Project Structure
+| Path | What it holds |
+| --- | --- |
+| `src/styles/tokens.css` | Design System v1.0 tokens. The only stylesheet where a hex value may appear |
+| `src/styles/global.css` | Fonts, type scale, layout, buttons, chips, code evidence |
+| `src/i18n/en.json`, `es.json` | All copy. Both files must have the same keys |
+| `src/i18n/index.ts` | Languages and localised slugs |
+| `src/views/` | One file per page: Home, About, Why |
+| `src/components/Gate.astro` | The X of the wordmark as an opening and closing gate |
+| `src/components/PipelineDemo.astro` | The hero pipeline, driven by `src/scripts/demo.ts` |
+| `src/scripts/line.ts` | The line that runs from the hero to the contact form |
 
-Inside of your Astro project, you'll see the following folders and files:
+## Pages
 
-```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
-```
+`/en/`, `/en/about/`, `/en/why-pipxlabs/`, `/es/`, `/es/nosotros/`, `/es/por-que-pipxlabs/`
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Adding Kiona
 
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+Display type falls back to Jost until the licensed file is here. Put the WOFF2 in `src/fonts/`, uncomment the `@font-face` block in `src/styles/global.css`, and check the headline line breaks in both languages.

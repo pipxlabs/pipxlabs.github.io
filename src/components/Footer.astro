@@ -1,0 +1,40 @@
+---
+import { t, url, other, type Lang, type Page } from '../i18n';
+import Wordmark from './Wordmark.astro';
+interface Props { lang: Lang; page: Page }
+const { lang, page } = Astro.props;
+const c = t(lang);
+---
+
+<footer>
+  <div class="wrap">
+    <div class="who">
+      <a href={url(lang, 'home')} aria-label={c.nav.home}><Wordmark width={150} /></a>
+      <p>{c.footer.line}</p>
+    </div>
+    <nav aria-label={c.footer.nav}>
+      <ul>
+        <li><a href={`${url(lang, 'home')}#solutions`}>{c.nav.solutions}</a></li>
+        <li><a href={url(lang, 'why')}>{c.nav.why}</a></li>
+        <li><a href={url(lang, 'about')}>{c.nav.about}</a></li>
+        <li><a href={url(other(lang), page)} lang={other(lang)} hreflang={other(lang)}>{c.nav.otherLang}</a></li>
+      </ul>
+    </nav>
+    <p class="caption">© {new Date().getFullYear()} PipxLabs SRL. {c.footer.rights}</p>
+  </div>
+</footer>
+
+<style>
+  footer { border-top: 1px solid var(--line); padding-block: var(--sp-12); }
+  .wrap { display: grid; gap: var(--sp-8); }
+  .who { display: grid; gap: var(--sp-4); }
+  .who a { color: var(--ink); width: fit-content; }
+  .who p { max-width: 40ch; }
+  ul { display: flex; flex-wrap: wrap; gap: var(--sp-1) var(--sp-6); }
+  li a { display: inline-flex; align-items: center; min-height: 40px; color: var(--ink-2); text-decoration: none; }
+  li a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  @media (min-width: 1024px) {
+    .wrap { grid-template-columns: 1fr auto; align-items: start; }
+    .caption { grid-column: 1 / -1; }
+  }
+</style>

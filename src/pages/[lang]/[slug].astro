@@ -1,0 +1,12 @@
+---
+import { langs, slugs, type Lang } from '../../i18n';
+import About from '../../views/About.astro';
+import Why from '../../views/Why.astro';
+export const getStaticPaths = () =>
+  langs.flatMap((lang) =>
+    Object.entries(slugs[lang]).map(([page, slug]) => ({ params: { lang, slug }, props: { page } })),
+  );
+const lang = Astro.params.lang as Lang;
+---
+
+{Astro.props.page === 'about' ? <About lang={lang} /> : <Why lang={lang} />}

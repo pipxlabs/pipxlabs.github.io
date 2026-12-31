@@ -1,0 +1,47 @@
+---
+/* Monolinear diagrams, one per value pillar, in the logo's own stroke. */
+interface Props { index: number }
+const { index } = Astro.props;
+const L = 'M4.46 0H0L13.24 18.92C13.88 19.82 13.88 21.02 13.24 21.92L0 40.85H4.46L15.55 24.92C16.47 23.6 16.97 22.04 16.97 20.42C16.97 18.79 16.47 17.23 15.55 15.91Z';
+const R = 'M37.7 .1H33.24L22.16 16.02C21.24 17.34 20.76 18.91 20.76 20.53C20.76 22.15 21.25 23.71 22.16 25.03L33.24 40.95H37.7L24.36 21.87C23.8 21.06 23.8 19.98 24.36 19.18Z';
+---
+
+<svg viewBox="0 0 320 96" aria-hidden="true">
+  {index === 0 && (
+    <>
+      <path class="on" d="M6 48H58" />
+      <circle class="on dot" cx="6" cy="48" r="4" />
+      <g transform="translate(69 27.5)"><path class="l" d={L} /><path class="r" d={R} /></g>
+      <path class="off" d="M118 48H296" stroke-dasharray="2 8" />
+      <circle class="off" cx="304" cy="48" r="8" />
+    </>
+  )}
+  {index === 1 && (
+    <>
+      <path class="on" d="M2 48H318" />
+      {[40, 141, 242].map((x) => (
+        <g transform={`translate(${x} 27.5)`}><path class="l" d={L} /></g>
+      ))}
+    </>
+  )}
+  {index === 2 && (
+    <>
+      <circle class="on dot" cx="160" cy="48" r="5" />
+      {[0, 1, 2, 3].map((i) => (
+        <g>
+          <path class="r" d={R} transform={`translate(${108 - i * 30} 27.5)`} />
+          <path class="l" d={L} transform={`translate(${174 + i * 30} 27.5)`} />
+        </g>
+      ))}
+    </>
+  )}
+</svg>
+
+<style>
+  svg { width: 100%; max-width: 320px; overflow: visible; }
+  .on, .off { fill: none; stroke: var(--acc); stroke-width: 2; }
+  .off { stroke: var(--line-strong); }
+  .dot { fill: var(--surface); }
+  .l { fill: var(--ink); }
+  .r { fill: var(--logo-accent); }
+</style>

@@ -1,0 +1,63 @@
+---
+import { t, type Lang, type Page } from '../i18n';
+import Cursor from './Cursor.astro';
+interface Props { lang: Lang; page: Page; title: string; body: string; button: string }
+const { lang, page, title, body, button } = Astro.props;
+const f = t(lang).form;
+---
+
+<section class="cta on-surface" id="contact" data-section>
+  <div class="wrap railed">
+    <span data-line="rail" class="rail" aria-hidden="true"></span>
+    <h2 class="display-l">{title}</h2>
+    <p class="lede body">{body}</p>
+    <form
+      action="https://formspree.io/f/xkjberyy"
+      method="POST"
+      data-contact
+      data-sending={f.sending}
+      data-ok={f.ok}
+      data-invalid={f.invalid}
+      data-failed={f.failed}
+    >
+      <label class="h3" for="email">{f.label}</label>
+      <div class="row">
+        <span class="tip" data-line="end" aria-hidden="true"><Cursor size={34} /></span>
+        <input id="email" name="email" type="email" autocomplete="email" placeholder={f.placeholder} aria-describedby="form-status" required />
+        <input type="hidden" name="request" value={button} />
+        <input type="hidden" name="page" value={`${lang}/${page}`} />
+        <button class="btn btn-primary" type="submit">{button}</button>
+      </div>
+      <p id="form-status" class="status" role="status"></p>
+    </form>
+    <p class="caption">{f.reassure}</p>
+  </div>
+</section>
+
+<style>
+  .cta { padding-block: var(--sp-16); }
+  .cta .wrap { display: grid; gap: var(--sp-6); }
+  h2 { max-width: 24ch; }
+  .body { max-width: 62ch; }
+  form { display: grid; gap: var(--sp-2); max-width: 640px; margin-top: var(--sp-4); }
+  .row { position: relative; display: grid; gap: var(--sp-3); }
+  input[type='email'] {
+    min-height: 48px; width: 100%; min-width: 0; padding: 0 var(--sp-4); font-size: 16px;
+    background: var(--bg); color: var(--ink); border: 1px solid var(--line-strong); border-radius: var(--r-md);
+  }
+  input::placeholder { color: var(--ink-3); opacity: 1; }
+  input[aria-invalid='true'] { border-color: var(--sev-crit); }
+  input:focus-visible { border-radius: var(--r-md); }
+  .btn { width: 100%; }
+  .status:empty { display: none; }
+  .status[data-kind='error'] { color: var(--sev-crit); font-weight: 700; }
+  .status[data-kind='ok'] { color: var(--ink); font-weight: 700; }
+  .caption { margin-top: calc(-1 * var(--sp-3)); }
+  .tip, .rail { display: none; }
+  @media (min-width: 640px) { .row { grid-template-columns: 1fr auto; } .btn { width: auto; } }
+  @media (min-width: 1024px) {
+    .cta { padding-block: var(--sp-28); }
+    .rail { display: block; position: absolute; left: 28px; top: 0; }
+    .tip { display: block; position: absolute; left: -56px; top: 50%; transform: translateY(-50%) rotate(90deg); --cursor-fill: var(--surface); }
+  }
+</style>

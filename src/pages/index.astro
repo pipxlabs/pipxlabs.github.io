@@ -1,19 +1,19 @@
 ---
 ---
-<!DOCTYPE html>
-<html lang="es">
+
+<!doctype html>
+<html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <title>Redirecting...</title>
-    <script>
-      const lang = navigator.language.startsWith('es') ? 'es' : 'en';
-      window.location.replace('/' + lang + '/');
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>PipxLabs</title>
+    <link rel="canonical" href="https://pipxlabs.com/en/" />
+    <script is:inline>
+      location.replace((navigator.language || '').startsWith('es') ? '/es/' : '/en/');
     </script>
-    <noscript>
-      <meta http-equiv="refresh" content="0; url=/en/" />
-    </noscript>
+    <noscript><meta http-equiv="refresh" content="0; url=/en/" /></noscript>
   </head>
   <body>
-    <p>If you are not redirected automatically, <a href="/en/">click here</a>.</p>
+    <p><a href="/en/">English</a> <a href="/es/" lang="es">Español</a></p>
   </body>
 </html>

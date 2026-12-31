@@ -1,0 +1,13 @@
+---
+/* The other half of the wordmark's vocabulary: the A, a mouse cursor. */
+interface Props { size?: number; class?: string }
+const { size = 28, class: className } = Astro.props;
+---
+
+<svg class={className} width={(size * 38) / 41} height={size} viewBox="0 0 38 41" aria-hidden="true">
+  <path fill="var(--cursor-fill, var(--bg))" d="M19 2 3 39 17 29.5 19 29 21 29.5 35.5 39Z" />
+  <path
+    fill="var(--logo-accent)"
+    d="M18.93 6.69 31.01 33.37 22.78 27.88A6.4 6.4 0 0 0 15.72 27.83L6.75 33.66 18.94 6.69M18.93 0C18.46 0 17.99.25 17.76.76L.42 39.11C0 40.04.74 40.96 1.6 40.96 1.83 40.96 2.07 40.89 2.3 40.75L17.62 30.81A2.9 2.9 0 0 1 20.82 30.82L35.7 40.75C36.7 41.3 37.9 40.3 37.4 39.11L20.1.76C19.87.25 19.4 0 18.93 0Z"
+  />
+</svg>

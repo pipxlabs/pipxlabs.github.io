@@ -1,0 +1,20 @@
+---
+/* The X of the wordmark, taken apart. Its two brackets are the gate: slid
+   apart, a release passes between them; together, they are the X.
+   Geometry is the master's own, so closed leaves the master's 3.8-unit gap. */
+interface Props { size?: number; class?: string; closed?: boolean }
+const { size = 48, class: className, closed = false } = Astro.props;
+---
+
+<svg class:list={['gate', className, { closed }]} height={size} viewBox="-14 0 65.7 41.02" aria-hidden="true">
+  <path class="l" d="M4.46 0H0L13.24 18.92C13.88 19.82 13.88 21.02 13.24 21.92L0 40.85H4.46L15.55 24.92C16.47 23.6 16.97 22.04 16.97 20.42C16.97 18.79 16.47 17.23 15.55 15.91Z" />
+  <path class="r" d="M37.7 .1H33.24L22.16 16.02C21.24 17.34 20.76 18.91 20.76 20.53C20.76 22.15 21.25 23.71 22.16 25.03L33.24 40.95H37.7L24.36 21.87C23.8 21.06 23.8 19.98 24.36 19.18Z" />
+</svg>
+
+<style>
+  .gate { overflow: visible; flex: none; }
+  path { transition: transform var(--m-base) var(--ease); }
+  .l { fill: var(--ink); transform: translateX(-11px); }
+  .r { fill: var(--logo-accent); transform: translateX(11px); }
+  .closed path { transform: none; }
+</style>
