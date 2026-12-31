@@ -630,7 +630,9 @@
     "sending": "Enviando…",
     "ok": "Solicitud enviada. Respondemos en menos de 24 horas para acordar la hora.",
     "invalid": "La dirección está incompleta. Usa el formato nombre@empresa.com.",
-    "failed": "La solicitud no nos llegó. Revisa tu conexión y envíala de nuevo."
+    "failed": "La solicitud no nos llegó. Tu mensaje sigue aquí. Revisa tu conexión y envíala de nuevo.",
+    "subject": "Nueva solicitud desde pipxlabs.com",
+    "refused": "Nuestro formulario no pudo aceptar la solicitud. Tu mensaje sigue aquí. Espera un minuto y envíala de nuevo."
   },
   "footer": {
     "line": "Software, automatización con IA y seguridad, en un solo equipo de ingeniería.",

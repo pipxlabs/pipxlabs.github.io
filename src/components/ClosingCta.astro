@@ -19,6 +19,7 @@ const f = t(lang).form;
       data-ok={f.ok}
       data-invalid={f.invalid}
       data-failed={f.failed}
+      data-refused={f.refused}
     >
       <label class="h3" for="message">{f.message}</label>
       <textarea id="message" name="message" rows="4" placeholder={f.example}></textarea>
@@ -26,6 +27,9 @@ const f = t(lang).form;
       <div class="row">
         <span class="tip" data-line="end" aria-hidden="true"><Cursor size={34} /></span>
         <input id="email" name="email" type="email" autocomplete="email" placeholder={f.placeholder} aria-describedby="form-status" required />
+        {/* Formspree: subject titles the notification email, _gotcha traps bots. */}
+        <input type="hidden" name="subject" value={f.subject} />
+        <input class="trap" type="text" name="_gotcha" tabindex="-1" autocomplete="off" aria-hidden="true" />
         <input type="hidden" name="request" value={button} />
         <input type="hidden" name="page" value={`${lang}/${page}`} />
         <button class="btn btn-primary" type="submit">{button}</button>
@@ -51,6 +55,7 @@ const f = t(lang).form;
   input::placeholder, textarea::placeholder { color: var(--ink-3); opacity: 1; }
   input[aria-invalid='true'] { border-color: var(--sev-crit); }
   input:focus-visible, textarea:focus-visible { border-radius: var(--r-md); }
+  .trap { display: none; }
   .btn { width: 100%; }
   .status:empty { display: none; }
   .status[data-kind='error'] { color: var(--sev-crit); font-weight: 700; }

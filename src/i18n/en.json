@@ -630,7 +630,9 @@
     "sending": "Sending…",
     "ok": "Request sent. We reply within 24 hours to agree a time.",
     "invalid": "That address is incomplete. Use the format name@company.com.",
-    "failed": "The request did not reach us. Check your connection and send it again."
+    "failed": "The request did not reach us. Your message is still here. Check your connection and send it again.",
+    "subject": "New request from pipxlabs.com",
+    "refused": "Our form could not accept the request. Your message is still here. Wait a minute and send it again."
   },
   "footer": {
     "line": "Software, AI automation and security, by one engineering team.",

@@ -26,7 +26,8 @@ export function contact() {
     button.textContent = form.dataset.sending!;
     try {
       const res = await fetch(form.action, { method: 'POST', body: new FormData(form), headers: { Accept: 'application/json' } });
-      if (!res.ok) throw new Error(String(res.status));
+      // Refused is not the same as unreachable. Either way the message stays in the box.
+      if (!res.ok) return say(form.dataset.refused, 'error');
       form.reset();
       say(form.dataset.ok, 'ok');
     } catch {
