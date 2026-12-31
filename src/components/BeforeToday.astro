@@ -10,7 +10,7 @@ const n = c.diagram.stages.length;
 ---
 
 <div class="cols" role="img" aria-label={c.diagram.label}>
-  {[c.before.title, c.today.title].map((title, k) => (
+  {[c.before, c.today].map((title, k) => (
     <div class:list={['col', { today: k === 1 }]}>
       <p class="display-m">{title}</p>
       <div class="stages">

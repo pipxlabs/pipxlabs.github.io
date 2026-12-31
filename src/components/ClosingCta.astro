@@ -1,8 +1,8 @@
 ---
 import { t, type Lang, type Page } from '../i18n';
 import Cursor from './Cursor.astro';
-interface Props { lang: Lang; page: Page; title: string; body: string; button: string }
-const { lang, page, title, body, button } = Astro.props;
+interface Props { lang: Lang; page: Page; title: string; button: string }
+const { lang, page, title, button } = Astro.props;
 const f = t(lang).form;
 ---
 
@@ -10,7 +10,6 @@ const f = t(lang).form;
   <div class="wrap railed">
     <span data-line="rail" class="rail" aria-hidden="true"></span>
     <h2 class="display-l">{title}</h2>
-    <p class="lede body">{body}</p>
     <form
       action="https://formspree.io/f/xkjberyy"
       method="POST"
@@ -44,7 +43,6 @@ const f = t(lang).form;
   .cta { padding-block: var(--sp-16); }
   .cta .wrap { display: grid; gap: var(--sp-6); }
   h2 { max-width: 24ch; }
-  .body { max-width: 62ch; }
   form { display: grid; gap: var(--sp-2); max-width: 720px; margin-top: var(--sp-4); }
   .row { position: relative; display: grid; gap: var(--sp-3); }
   input[type='email'], textarea {

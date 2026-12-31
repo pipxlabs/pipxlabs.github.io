@@ -13,23 +13,12 @@ const c = t(lang).why;
   <section class="hero">
     <div class="wrap">
       <div class="text">
-        <p class="eyebrow">{c.eyebrow}</p>
         <h1 class="display-xl">{c.title}</h1>
         <p class="lede">{c.intro}</p>
       </div>
       <AlertFilter lang={lang} />
     </div>
     <div class="wrap foot"><span class="turn" data-line="turn" aria-hidden="true"></span></div>
-  </section>
-
-  <section class="section on-surface">
-    <div class="wrap railed">
-      <span class="station" data-line="rail" data-gate><Gate size={64} /></span>
-      <h2 class="display-l">{c.reasons.title}</h2>
-      <ul class="reasons">
-        {c.reasons.items.map(([a, b]) => <li><h3 class="display-m">{a}</h3><p class="lede">{b}</p></li>)}
-      </ul>
-    </div>
   </section>
 
   <section class="section">
@@ -56,8 +45,6 @@ const c = t(lang).why;
   .text { display: grid; gap: var(--sp-6); align-content: start; }
   .text .lede { max-width: 54ch; }
   .station { width: fit-content; display: block; margin-bottom: var(--sp-6); }
-  .reasons { display: grid; gap: var(--sp-12); margin-top: var(--sp-12); }
-  .reasons li { display: grid; gap: var(--sp-4); align-content: start; }
   .turn { display: none; }
 
   table { width: 100%; border-collapse: collapse; margin-top: var(--sp-10); font-size: 17px; text-align: left; }
@@ -77,10 +64,6 @@ const c = t(lang).why;
   }
   @media (min-width: 768px) {
     thead th { width: 27%; } thead th:first-child { width: 19%; }
-    /* The first reason leads: it is the one that joins both halves of the company. */
-    .reasons li:first-child { grid-column: 1 / -1; padding-bottom: var(--sp-8); border-bottom: 1px solid var(--line-2); }
-    .reasons li:first-child .lede { max-width: 62ch; }
-    .reasons { grid-template-columns: repeat(2, 1fr); gap: var(--sp-16) var(--sp-12); }
   }
   @media (min-width: 1024px) {
     .hero { padding-block: var(--sp-20) 0; }

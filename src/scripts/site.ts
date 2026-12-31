@@ -1,6 +1,4 @@
-import { demo } from './demo';
-import { flow } from './flow';
-import { automation } from './automation';
+import { needs } from './needs';
 import { line } from './line';
 import { contact } from './contact';
 
@@ -32,9 +30,7 @@ function menu() {
 export function init() {
   theme();
   menu();
-  flow();
-  automation();
-  demo();
+  needs();
   line();
   contact();
 }

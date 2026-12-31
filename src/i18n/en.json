@@ -16,10 +16,6 @@
   "nav": {
     "label": "Main",
     "home": "PipxLabs, home",
-    "development": "Development",
-    "automation": "AI automation",
-    "pipeline": "Pipeline security",
-    "app": "App security",
     "why": "Why PipxLabs",
     "about": "About us",
     "contact": "Contact us",
@@ -35,106 +31,110 @@
         "We secure how it ships."
       ],
       "lede": "One engineering team writes your apps, automates your repetitive work and secures how it all runs.",
-      "primary": "Start a project",
-      "secondary": "See what we do"
+      "primary": "Start a project"
     },
-    "flow": {
+    "needs": {
       "legend": "What do you need?",
-      "note": "Choose one to see which part we take on.",
-      "us": "PipxLabs",
-      "you": "Your team",
-      "stages": [
-        "Build",
-        "Ship",
-        "Run"
-      ],
-      "runs": [
+      "note": "The examples use made-up data.",
+      "items": [
         {
           "id": "automation",
           "label": "An AI automation",
-          "device": "auto",
-          "stop": 2,
-          "ours": [
-            true,
-            true,
-            true
-          ],
-          "text": [
-            "We map the task with your team, then automate the steps that repeat.",
-            "We test it on past cases before it touches live work.",
-            "It keeps a record of each step, and a person approves what matters."
-          ]
+          "text": "Give the repetitive work to software. Your team keeps the decisions."
         },
         {
           "id": "pipeline",
           "label": "A safer pipeline",
-          "device": "web",
-          "stop": 1,
-          "ours": [
-            false,
-            true,
-            false
-          ],
-          "text": [
-            "Your developers keep writing the code.",
-            "We harden your CI/CD, remove stored keys and put a gate before each release.",
-            "Your app keeps running where it runs today."
-          ]
+          "text": "We put a gate at each stage, so a bad change stops before it reaches your customers."
         },
         {
           "id": "app",
           "label": "A safer app",
-          "device": "phone",
-          "stop": 2,
-          "ours": [
-            false,
-            false,
-            true
-          ],
-          "text": [
-            "Your developers keep writing the code.",
-            "Your releases go out the way they do now.",
-            "We test the app, then fix what we find alongside your developers."
-          ]
+          "text": "We test your app the way an attacker would, then fix what we find."
+        },
+        {
+          "id": "new",
+          "label": "A new app",
+          "text": "Mobile or web, native or cross-platform, from the first screen to production."
         }
       ],
-      "build": {
-        "label": "A new app",
-        "legend": "Mobile or web",
-        "kinds": [
-          {
-            "id": "mobile",
-            "label": "Mobile",
-            "device": "phone",
-            "stop": 2,
-            "ours": [
-              true,
-              true,
-              true
-            ],
-            "text": [
-              "Native or cross-platform, whichever suits your project.",
-              "Each build is signed and checked before it goes to the stores.",
-              "We test for leaked data and broken access, before and after launch."
-            ]
-          },
-          {
-            "id": "web",
-            "label": "Web",
-            "device": "web",
-            "stop": 2,
-            "ours": [
-              true,
-              true,
-              true
-            ],
-            "text": [
-              "The interface, the server and the database, built by one team.",
-              "Dependencies and stored keys are checked on each release.",
-              "We test who can reach each API, before and after launch."
-            ]
-          }
+      "automation": {
+        "steps": [
+          [
+            "Email",
+            "An invoice arrives"
+          ],
+          [
+            "AI",
+            "Reads the supplier, total and due date"
+          ],
+          [
+            "AI",
+            "Finds the total is $120 over the order"
+          ],
+          [
+            "You",
+            "Decide what happens next"
+          ],
+          [
+            "Bank",
+            "The payment waits for you"
+          ]
+        ],
+        "approve": "Approve the payment",
+        "approved": "Approved, and saved with the invoice",
+        "done": "Payment scheduled",
+        "again": "Run it again"
+      },
+      "pipeline": {
+        "steps": [
+          [
+            "Source",
+            "No passwords in the code"
+          ],
+          [
+            "Dependencies",
+            "A nested package now runs code on install"
+          ],
+          [
+            "Build",
+            ""
+          ],
+          [
+            "Artifact",
+            ""
+          ],
+          [
+            "Release",
+            "Nothing ships until it is fixed"
+          ]
         ]
+      },
+      "app": {
+        "legend": "Before or after the fix",
+        "before": "Before",
+        "after": "After the fix",
+        "steps": [
+          [
+            "Customer B",
+            "Asks for customer A’s order"
+          ],
+          [
+            "Access check",
+            "Missing. Changing one number is enough",
+            "Not theirs, so the app refuses"
+          ],
+          [
+            "Order 1042",
+            "Exposed: name, address and total",
+            "Stays private"
+          ]
+        ]
+      },
+      "new": {
+        "legend": "Mobile or web",
+        "mobile": "Mobile",
+        "web": "Web"
       }
     },
     "trust": [
@@ -142,303 +142,12 @@
       "SOC 2, ISO 27001, DORA & NIST SSDF aligned",
       "Cloud & stack agnostic"
     ],
-    "dev": {
-      "title": "Software development",
-      "subtitle": "Mobile and web applications, from the first screen to the running service.",
-      "items": [
-        [
-          "Mobile apps",
-          "Native or cross-platform, designed around the people who will use them."
-        ],
-        [
-          "Full-stack web",
-          "The interface, the server behind it and the database, built by the same team."
-        ],
-        [
-          "Cloud deployment",
-          "We set up the environments and the release process, and you keep full control of both."
-        ]
-      ],
-      "note": "Example app. The names and orders are made up.",
-      "included": {
-        "title": "What comes with every app we build",
-        "items": [
-          [
-            "Signed releases",
-            "You can check that what runs is what was built."
-          ],
-          [
-            "A list of what’s inside",
-            "A record of the libraries in each release (SBOM)."
-          ],
-          [
-            "No stored keys",
-            "Builds use tokens that expire, not passwords in a file."
-          ],
-          [
-            "Access tests",
-            "Each build checks that one customer can’t open another’s order."
-          ]
-        ]
-      }
-    },
-    "automation": {
-      "title": "AI automation",
-      "subtitle": "Give the repetitive work to software, and keep the decisions with your team.",
-      "items": [
-        [
-          "Documents & email",
-          "Read invoices, forms and messages, and move the data to where your team needs it."
-        ],
-        [
-          "Assistants",
-          "Answer questions from your customers or your team, using the information you choose."
-        ],
-        [
-          "Connected processes",
-          "Join the systems you already have, so no one has to copy data between them."
-        ],
-        [
-          "Control & records",
-          "Access limits, a record of each step, and a person who approves what matters."
-        ]
-      ],
-      "demo": {
-        "legend": "See one at work: paying an invoice",
-        "note": "Example data. You decide the last step.",
-        "steps": [
-          [
-            "An invoice arrives by email",
-            "Invoice 0318, from Acme Supplies"
-          ],
-          [
-            "AI reads it",
-            "Supplier, total and due date"
-          ],
-          [
-            "It checks the purchase order",
-            "The total is $120 higher than agreed"
-          ],
-          [
-            "A person decides",
-            "The difference needs your approval."
-          ],
-          [
-            "The payment is scheduled",
-            "Not yet. It waits for the approval."
-          ]
-        ],
-        "approve": "Approve the difference",
-        "approved": "Approved. Your decision is saved with the invoice.",
-        "done": "Scheduled for its due date.",
-        "again": "Run it again"
-      }
-    },
-    "pipeline": {
-      "title": "CI/CD & build pipeline security",
-      "subtitle": "Lock down the infrastructure that builds and deploys your software.",
-      "items": [
-        [
-          "Zero-trust pipeline hardening",
-          "End-to-end security architecture for the build and deployment platform you already use, including custom runners."
-        ],
-        [
-          "Artifact integrity & provenance",
-          "Cryptographic build signing, tamper-proof verification, and SLSA-aligned supply chain controls."
-        ],
-        [
-          "Secrets & identity governance",
-          "Automated elimination of hardcoded credentials using ephemeral tokens and least-privilege runner design."
-        ],
-        [
-          "Automated DevSecOps gates",
-          "Policy-as-code checks that block critical threats automatically while keeping routine deployments moving."
-        ]
-      ],
-      "supply": {
-        "title": "Source code & supply chain security",
-        "subtitle": "Control every line of code—both what you write and what you import.",
-        "items": [
-          [
-            "Transitive dependency remediation",
-            "Deep scanning and safe patching across direct and nested open-source libraries, whatever language your code is in."
-          ],
-          [
-            "Real-time SBOM management",
-            "Automated Software Bill of Materials generation and tracking for every build and release."
-          ],
-          [
-            "PR-level SAST & IaC scanning",
-            "Catch logic flaws and Infrastructure-as-Code misconfigurations directly inside pull requests."
-          ],
-          [
-            "Registry & package defense",
-            "Active guardrails against dependency confusion, typosquatting, and compromised upstream packages."
-          ]
-        ]
-      }
-    },
-    "demo": {
-      "legend": "Send a change through the pipeline",
-      "note": "Example data. Choose a change and see where it stops.",
-      "stages": [
-        "Source",
-        "Dependencies",
-        "Build",
-        "Artifact"
-      ],
-      "release": "Release",
-      "stopped": "Stopped at",
-      "passed": "Released",
-      "runs": [
-        {
-          "id": "secret",
-          "stop": 1,
-          "sev": "high",
-          "label": "Hardcoded key",
-          "title": "An API key sits in the code in plain text",
-          "file": "payments/config",
-          "code": [
-            "-key = \"live_51Hx…\"",
-            "+key = secret store, \"payments\""
-          ],
-          "body": "The pull request can’t merge. The key is revoked, and the service gets a token that expires in minutes."
-        },
-        {
-          "id": "package",
-          "stop": 2,
-          "sev": "crit",
-          "label": "Compromised package",
-          "title": "A nested package now runs code on install",
-          "file": "Dependency list",
-          "code": [
-            " acme-checkout",
-            " └─ acme-http 5.2.0",
-            "-  └─ acme-dates 1.8.3 new script",
-            "+  └─ acme-dates 1.8.2 pinned"
-          ],
-          "body": "You never imported it directly. The gate holds the new version and pins the last one your team reviewed."
-        },
-        {
-          "id": "action",
-          "stop": 3,
-          "sev": "high",
-          "label": "Unpinned build step",
-          "title": "A build step can change without review",
-          "file": "Release steps",
-          "code": [
-            "-run acme/deploy, latest version",
-            "+run acme/deploy, commit 3f9c2e1b"
-          ],
-          "body": "Anyone who can push to that repository can run code in your release. The gate asks for an exact commit."
-        },
-        {
-          "id": "artifact",
-          "stop": 4,
-          "sev": "high",
-          "label": "Unsigned artifact",
-          "title": "The image has no valid signature",
-          "file": "Signature check",
-          "code": [
-            " checkout 2.4.1",
-            "-no valid signature found"
-          ],
-          "body": "It was built outside the pipeline, so nothing records what went into it. It does not deploy."
-        },
-        {
-          "id": "routine",
-          "stop": 5,
-          "sev": "ok",
-          "label": "Routine change",
-          "title": "Four gates passed, no waiting",
-          "file": "release 2.4.1",
-          "code": [
-            "+source        no secrets found",
-            "+dependencies  no new advisories",
-            "+build         runner token expired",
-            "+artifact      signature verified"
-          ],
-          "body": "Nothing to fix, so nothing slows down. The change ships with its signature and SBOM attached."
-        }
-      ]
-    },
-    "services": {
-      "note": "The code beside each service is example material, not customer data.",
-      "blocks": [
-        {
-          "title": "Application security & engineering",
-          "subtitle": "Ensure the finished product holds up against real-world threats.",
-          "items": [
-            [
-              "AppSec architecture & threat modeling",
-              "Proactive design reviews, API security hardening, and secure coding standards."
-            ],
-            [
-              "Pre-production & runtime verification",
-              "Automated dynamic testing (DAST) and container posture checks before and after go-live."
-            ],
-            [
-              "Hands-on remediation engineering",
-              "Our developers work directly with yours to resolve vulnerabilities cleanly—no more lingering security backlogs."
-            ]
-          ],
-          "evidence": {
-            "file": "Access test, orders",
-            "del": "200 OK         returns customer A’s order",
-            "add": "404 Not Found",
-            "who": "customer B",
-            "caption": "Customer B could read customer A’s order by changing a number in the address. After the fix, the same test runs on every build."
-          }
-        },
-        {
-          "title": "Visibility & compliance intelligence",
-          "subtitle": "Turn security data into clear, audit-ready proof.",
-          "items": [
-            [
-              "Noise-free risk prioritization",
-              "Context-aware vulnerability scoring that filters out false positives so engineers focus only on exploitable risks."
-            ],
-            [
-              "Code-to-cloud traceability",
-              "Link any production alert directly back to the exact commit, library, and pipeline run that introduced it."
-            ],
-            [
-              "Audit-ready reporting",
-              "Exportable compliance evidence tailored for enterprise clients, internal governance, and external auditors."
-            ]
-          ],
-          "evidence": {
-            "file": "Trace",
-            "steps": [
-              [
-                "Production alert",
-                "outbound call to an unknown host"
-              ],
-              [
-                "Image",
-                "sha256:9f2ac1…"
-              ],
-              [
-                "Pipeline run",
-                "4172"
-              ],
-              [
-                "Commit",
-                "b7e41d0"
-              ],
-              [
-                "Library",
-                "acme-dates 1.8.3"
-              ]
-            ],
-            "caption": "One alert, followed back to the commit and the library that brought it in. The same trail is what an auditor asks to see."
-          }
-        }
-      ]
+    "promise": {
+      "text": "The people who secure your software also write software. So a finding comes with a fix.",
+      "link": "Why PipxLabs"
     },
     "cta": {
       "title": "Tell us what you want to build, automate or protect",
-      "body": "A new app, a task to automate, a pipeline to harden before an audit, or a product that is already live. PipxLabs SRL can take on all of it or one part.",
       "button": "Start a project"
     }
   },
@@ -458,26 +167,12 @@
         "Application"
       ]
     },
-    "before": {
-      "title": "Before",
-      "body": "We built applications and secured them at the end, as the last line of defense."
-    },
-    "today": {
-      "title": "Today",
-      "body": "We still build applications, and we automate work with AI. We also fortify everything that delivers them, from source code and dependencies to the build pipeline, for our own projects and for yours."
-    },
-    "evolve": {
-      "title": "Why we added pipeline security",
-      "body": [
-        "Modern software development has changed. Today, most of an application is assembled from third-party code, nested dependencies, and automated build-and-deploy processes. We watched entire teams spend months hardening their final product while leaving the “factory floor” exposed—their repositories, dependencies, and CI/CD pipelines.",
-        "So we widened what we do. Development is still where we start, and security now begins there too:"
-      ]
-    },
+    "before": "Before",
+    "today": "Today",
     "mission": {
       "title": "Our mission",
       "body": "To build software people can rely on, and to make security an automated, built-in part of every engineering team’s daily workflow."
     },
-    "eyebrow": "Our story & evolution",
     "principles": {
       "title": "Our principles",
       "items": [
@@ -497,9 +192,8 @@
     }
   },
   "why": {
-    "eyebrow": "The PipxLabs difference",
     "title": "More than auditors. More than a software agency.",
-    "intro": "Security consultancies scan your systems, hand you a PDF with hundreds of alerts, and walk away. Software agencies deliver the app and leave its security for later. At PipxLabs SRL, one team does both jobs: we design and write the software, automate its defense, and fix what we find without slowing down the business.",
+    "intro": "Security consultancies hand you a list of problems. Software agencies leave security for later. We write the software, guard it and fix what we find.",
     "filter": {
       "in": "A scan report: 192 alerts",
       "out": "What your team receives: 4 pull requests",
@@ -520,31 +214,6 @@
         [
           "med",
           "Limit the build runner to read-only access"
-        ]
-      ]
-    },
-    "reasons": {
-      "title": "5 reasons to choose PipxLabs SRL",
-      "items": [
-        [
-          "We build, so we can fix",
-          "We develop mobile apps, web apps and AI automations ourselves. When we find a problem in yours, we can write the change, not only describe it."
-        ],
-        [
-          "We speak your developers’ language",
-          "As a software development company, we understand sprint pressure, continuous deployment, and technical debt. Our solutions integrate into your repositories, CI/CD, and daily workflows without unnecessary friction."
-        ],
-        [
-          "End-to-end coverage: from code to app",
-          "Instead of patching isolated symptoms, we protect the entire software supply chain: source code, direct and transitive dependencies, build artifacts, and the running application."
-        ],
-        [
-          "Less noise, more action",
-          "We filter out false positives and prioritize vulnerabilities that represent real, exploitable risk—giving your engineers valuable development hours back."
-        ],
-        [
-          "Agnostic & no vendor lock-in",
-          "We never force you to switch clouds or tools. We adapt our security architecture to your current stack, in any cloud or on-premise, using open, auditable standards."
         ]
       ]
     },
@@ -585,12 +254,11 @@
     },
     "cta": {
       "title": "Let’s build a software lifecycle you can trust",
-      "body": "Bring us an idea, a task that takes too many hours, or a pipeline that needs a gate. You will talk to the engineers who do the work.",
       "button": "Talk to our engineering team"
     }
   },
   "form": {
-    "message": "What do you need? (optional)",
+    "message": "Your project (optional)",
     "example": "We enter 300 invoices a month by hand and want to automate it.",
     "label": "Work email",
     "placeholder": "name@company.com",
@@ -668,17 +336,6 @@
       "Couriers",
       "Products",
       "Reports"
-    ],
-    "auto": {
-      "title": "Invoice 0318",
-      "number": "Acme Supplies",
-      "steps": [
-        "Received",
-        "Read by AI",
-        "Order checked"
-      ],
-      "wait": "Needs approval",
-      "action": "Approve"
-    }
+    ]
   }
 }

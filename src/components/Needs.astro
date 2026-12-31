@@ -1,0 +1,174 @@
+---
+/* The one place that explains the services. Each need shows one sentence and
+   one example on the same line, so the line can carry on down the page.
+   Rendered on the first need; scripts/needs.ts does the rest. */
+import { t, type Lang } from '../i18n';
+import AppShot from './AppShot.astro';
+import Gate from './Gate.astro';
+import Cursor from './Cursor.astro';
+import Chip from './Chip.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).home.needs;
+
+/* Which steps are gates, and where the line stops. */
+const lines = {
+  automation: { steps: c.automation.steps, gates: [3], stop: 3 },
+  pipeline: { steps: c.pipeline.steps, gates: [0, 1, 2, 3], stop: 1 },
+  app: { steps: c.app.steps, gates: [1], stop: 2 },
+} as Record<string, { steps: string[][]; gates: number[]; stop: number }>;
+---
+
+<div class="needs" data-needs>
+  <fieldset>
+    <legend class="h3">{c.legend}</legend>
+    <p class="caption">{c.note}</p>
+    <div class="pills">
+      {c.items.map((x, i) => (
+        <label><input type="radio" name="need" value={x.id} checked={i === 0} /><span>{x.label}</span></label>
+      ))}
+    </div>
+  </fieldset>
+
+  <div class="panels" aria-live="polite">
+    {c.items.map((x, k) => {
+      const line = lines[x.id];
+      return (
+        <div class:list={['panel', { on: k === 0 }]} data-panel={x.id}>
+          <p class="lede">{x.text}</p>
+          {x.id === 'app' && (
+            <fieldset class="switch" data-fix>
+              <legend class="sr">{c.app.legend}</legend>
+              <div class="pills">
+                <label><input type="radio" name="fix" value="before" checked /><span>{c.app.before}</span></label>
+                <label><input type="radio" name="fix" value="after" /><span>{c.app.after}</span></label>
+              </div>
+            </fieldset>
+          )}
+          {x.id === 'new' && (
+            <fieldset class="switch" data-kind>
+              <legend class="sr">{c.new.legend}</legend>
+              <div class="pills">
+                <label><input type="radio" name="kind" value="phone" checked /><span>{c.new.mobile}</span></label>
+                <label><input type="radio" name="kind" value="web" /><span>{c.new.web}</span></label>
+              </div>
+            </fieldset>
+          )}
+
+          {line ? (
+            <div class="line" data-line-stop={line.stop} style={`--n:${line.steps.length};--at:${line.stop}`}>
+              <div class="track" aria-hidden="true"><i></i></div>
+              <span class="go" aria-hidden="true"><Cursor size={34} class="down" /></span>
+              <ol>
+                {line.steps.map(([who, what, fixed], i) => (
+                  <li class:list={{ later: i > line.stop }}>
+                    <strong>{who}</strong>
+                    <span class="mark" aria-hidden="true">
+                      {line.gates.includes(i) ? <Gate size={46} closed={x.id !== 'app' && i === line.stop} /> : <span class="node" />}
+                    </span>
+                    <div class="what">
+                      {x.id === 'pipeline' && i === line.stop && <Chip sev="crit" />}
+                      {what && <p data-before={what} data-after={fixed}>{what}</p>}
+                      {x.id === 'automation' && i === 3 && (
+                        <button class="btn btn-secondary" type="button" data-approve data-idle={c.automation.approve} data-again={c.automation.again} data-approved={c.automation.approved} data-done={c.automation.done}>{c.automation.approve}</button>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ) : (
+            <div class="line app" data-device="phone">
+              <div class="between" aria-hidden="true">
+                <svg class="big" viewBox="0 0 48 230"><path d="M44 3 6 109Q4 115 6 121L44 227" /></svg>
+                <div class="device">
+                  <AppShot lang={lang} device="phone" class="on-phone" />
+                  <AppShot lang={lang} device="web" class="on-web" />
+                </div>
+                <svg class="big r" viewBox="0 0 48 230"><path d="M4 3 42 109Q44 115 42 121L4 227" /></svg>
+              </div>
+            </div>
+          )}
+        </div>
+      );
+    })}
+  </div>
+  <span class="start" data-line="start" aria-hidden="true"></span>
+</div>
+
+<style>
+  .needs { position: relative; display: grid; gap: var(--sp-5); --x: 164px; --h: 452px; }
+  fieldset { border: 0; padding: 0; min-width: 0; }
+  legend { padding: 0; }
+  .caption { margin-bottom: var(--sp-4); }
+  .pills { display: flex; flex-wrap: wrap; gap: var(--sp-2); }
+  .pills label { position: relative; cursor: pointer; }
+  .pills input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .pills span {
+    display: flex; align-items: center; min-height: 40px; padding: var(--sp-1) var(--sp-4);
+    border: 1px solid var(--line-strong); border-radius: var(--r-pill);
+    font-weight: 700; font-size: 14px; line-height: 1.3; color: var(--ink-2);
+  }
+  .pills input:hover + span { background: var(--hover); color: var(--ink); }
+  .pills input:checked + span { border-color: var(--acc); background: var(--acc-wash); color: var(--ink); }
+  .pills input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  .panels { display: grid; }
+  .panel { display: none; flex-direction: column; gap: var(--sp-3); }
+  .panel.on { display: flex; }
+  .lede { max-width: 50ch; }
+
+  .line { position: relative; margin-top: auto; }
+  .track { position: absolute; top: 0; bottom: 0; left: calc(var(--x) - 1px); width: 2px; background: var(--line-2); overflow: hidden; }
+  .track i { position: absolute; inset: 0; background: var(--acc); }
+  .go { position: absolute; top: 0; left: calc(var(--x) - 16px); height: 100%; pointer-events: none; }
+  .go :global(.down) { max-width: none; transform: rotate(180deg); }
+  /* Rows share one height, so a step's middle is a plain fraction of the line. */
+  .line { --y: calc((var(--at) + .5) / var(--n) * 100%); }
+  .go { transform: translateY(calc(var(--y) - 64px)); }
+  .track i { transform: translateY(calc(var(--y) - 100% - 36px)); }
+  .go, .track i { transition: transform var(--m-slow) var(--ease), opacity var(--m-fast) var(--ease); }
+  .line[data-reset] .go, .line[data-reset] .track i { transition: none; opacity: 0; }
+
+  ol { position: relative; display: grid; grid-auto-rows: 1fr; min-height: var(--h); }
+  li { display: grid; grid-template-columns: calc(var(--x) - 52px) 104px minmax(0, 1fr); align-items: center; }
+  strong { font-size: 14px; }
+  .mark { display: grid; place-items: center; }
+  .node { width: 14px; height: 14px; border: 2px solid var(--acc); border-radius: 50%; background: var(--bg); }
+  .what { display: grid; gap: var(--sp-2); justify-items: start; color: var(--ink); line-height: 1.45; }
+  .later strong, .later .what { color: var(--ink-3); }
+  .later .node { border-color: var(--line-strong); }
+  .btn { min-height: 40px; padding: var(--sp-1) var(--sp-4); font-size: 14px; }
+
+  .app { min-height: var(--h); }
+  .app::after { content: ''; position: absolute; left: calc(var(--x) - 1px); top: 348px; bottom: 0; width: 2px; background: var(--acc); }
+  .between { display: flex; align-items: center; justify-content: center; gap: var(--sp-3); width: calc(var(--x) * 2); height: 336px; }
+  .big { height: 260px; width: 48px; flex: none; fill: none; stroke: var(--logo-accent); stroke-width: 5; transition: transform var(--m-base) var(--ease); }
+  .big.r { stroke: var(--ink); }
+  .device { width: 208px; height: 310px; display: grid; place-items: center; }
+  .device > :global(.shot) { grid-area: 1 / 1; transition: opacity var(--m-base) var(--ease), transform var(--m-base) var(--ease); }
+  .device > :global(.on-phone) { font-size: 11.4px; }
+  .device > :global(.on-web) { font-size: 7.4px; width: 28em; }
+  .app[data-device='phone'] :global(.on-web), .app[data-device='web'] :global(.on-phone) { opacity: 0; transform: translateY(8px); }
+  .app[data-device='phone'] .big { transform: translateX(12px); }
+  .app[data-device='phone'] .big.r { transform: translateX(-12px); }
+
+  .start { position: absolute; left: var(--x); bottom: 0; }
+
+  /* From here up every panel takes the same space, so choosing never moves the page. */
+  @media (min-width: 640px) {
+    .panel { display: flex; visibility: hidden; grid-area: 1 / 1; }
+    .panel.on { visibility: visible; }
+  }
+  @media (max-width: 639.98px) {
+    .needs { --x: 38px; --h: 400px; }
+    li { grid-template-columns: 77px minmax(0, 1fr); column-gap: var(--sp-3); align-content: center; }
+    li strong { grid-column: 2; }
+    li .mark { grid-column: 1; grid-row: 1 / 3; }
+    li .what { grid-column: 2; }
+    .app { min-height: 0; }
+    .app::after { display: none; }
+    .between { width: 100%; }
+  }
+  @media (max-width: 379.98px) { .between { gap: 0; } .big { width: 36px; } }
+</style>

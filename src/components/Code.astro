@@ -1,8 +1,0 @@
----
-/* Lines carry a one-character prefix, as in a diff: "-", "+" or a space. */
-interface Props { lines: string[] }
-const { lines } = Astro.props;
-const kind = { '-': 'del', '+': 'add' } as Record<string, string>;
----
-
-<div class="code" translate="no" tabindex="0">{lines.map((l) => <span class={kind[l[0]]}>{l.slice(1)}</span>)}</div>

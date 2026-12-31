@@ -14,7 +14,6 @@ const c = t(lang);
     </div>
     <nav aria-label={c.footer.nav}>
       <ul>
-        {(['development', 'automation', 'pipeline', 'app'] as const).map((id) => <li><a href={`${url(lang, 'home')}#${id}`}>{c.nav[id]}</a></li>)}
         <li><a href={url(lang, 'why')}>{c.nav.why}</a></li>
         <li><a href={url(lang, 'about')}>{c.nav.about}</a></li>
         <li><a href={url(other(lang), page)} lang={other(lang)} hreflang={other(lang)}>{c.nav.otherLang}</a></li>
