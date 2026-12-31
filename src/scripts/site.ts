@@ -8,8 +8,7 @@ const root = document.documentElement;
 
 function theme() {
   document.querySelector('[data-theme-toggle]')?.addEventListener('click', () => {
-    const now = root.dataset.theme ?? (matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark');
-    const next = now === 'light' ? 'dark' : 'light';
+    const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
     root.dataset.theme = next;
     try { localStorage.setItem('pipx-theme', next); } catch {}
   });

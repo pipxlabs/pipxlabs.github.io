@@ -1,22 +1,18 @@
 /* PipxLabs Design System v1.0, section 12. The only file where a hex may appear.
-   Dark is the bare :root; light is the override. */
+   Light is the default for everyone, whatever the device prefers. Dark applies
+   when the visitor chooses it, and site.ts remembers that choice. */
 :root {
-  color-scheme: dark;
-
-  --bg: #131327; --surface: #1B1B38; --raised: #232342; --hover: #2C2C52;
-  --line: #2E2E55; --line-2: #3C3B5E; --line-strong: #6E6E92;
-
-  --ink: #F7F7FC; --ink-2: #CFCFE4; --ink-3: #9A9AB8; --ink-4: #6E6E92;
-
-  --acc: #9185D3; --acc-hi: #B29EDD; --acc-soft: #B29EDD;
-  --acc-wash: rgba(145, 133, 211, .13); --on-acc: #131327; --focus: #B29EDD;
-
-  --sev-crit: #FF6472; --sev-high: #FFA05C; --sev-med: #F2C94C;
-  --sev-low: #5AC8E8; --sev-info: #9A9AB8; --ok: #4FD6A4;
-  --chip-crit: #3A2230; --chip-high: #3A2C22; --chip-med: #38321F;
-  --chip-low: #1E3340; --chip-info: #262640; --chip-ok: #1C3630;
-
-  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px -12px rgba(0, 0, 0, .7);
+  color-scheme: light;
+  --bg: #FFFFFF; --surface: #F5F5FA; --raised: #EBEBF5; --hover: #E0E0F0;
+  --line: #E0E0F0; --line-2: #CCCCE6; --line-strong: #7C7C92;
+  --ink: #232342; --ink-2: #3C3B5E; --ink-3: #5C5C7D; --ink-4: #8A8A9E;
+  --acc: #5F51A6; --acc-hi: #4B3F8C; --acc-soft: #726CA8;
+  --acc-wash: #EFEDFB; --on-acc: #FFFFFF; --focus: #5F51A6;
+  --sev-crit: #B3243A; --sev-high: #8A4A0C; --sev-med: #6E5300;
+  --sev-low: #0D6280; --sev-info: #5C5C7D; --ok: #0A6E4E;
+  --chip-crit: #FBE9EC; --chip-high: #FBEFE3; --chip-med: #F8F1DC;
+  --chip-low: #E3F1F6; --chip-info: #EDEDF5; --chip-ok: #E2F3EC;
+  --shadow: 0 1px 2px rgba(35, 35, 66, .08), 0 10px 28px -14px rgba(35, 35, 66, .22);
   --logo-accent: #9185D3;
 
   --font-display: "Kiona", "Jost Variable", "Jost", system-ui, sans-serif;
@@ -35,32 +31,21 @@
   --ease: cubic-bezier(.2, 0, 0, 1); --ease-exit: cubic-bezier(.4, 0, 1, 1);
 }
 
-/* The two light blocks are duplicated on purpose: see section 12. */
-@media (prefers-color-scheme: light) {
-  :root:not([data-theme="dark"]) {
-    color-scheme: light;
-    --bg: #FFFFFF; --surface: #F5F5FA; --raised: #EBEBF5; --hover: #E0E0F0;
-    --line: #E0E0F0; --line-2: #CCCCE6; --line-strong: #7C7C92;
-    --ink: #232342; --ink-2: #3C3B5E; --ink-3: #5C5C7D; --ink-4: #8A8A9E;
-    --acc: #5F51A6; --acc-hi: #4B3F8C; --acc-soft: #726CA8;
-    --acc-wash: #EFEDFB; --on-acc: #FFFFFF; --focus: #5F51A6;
-    --sev-crit: #B3243A; --sev-high: #8A4A0C; --sev-med: #6E5300;
-    --sev-low: #0D6280; --sev-info: #5C5C7D; --ok: #0A6E4E;
-    --chip-crit: #FBE9EC; --chip-high: #FBEFE3; --chip-med: #F8F1DC;
-    --chip-low: #E3F1F6; --chip-info: #EDEDF5; --chip-ok: #E2F3EC;
-    --shadow: 0 1px 2px rgba(35, 35, 66, .08), 0 10px 28px -14px rgba(35, 35, 66, .22);
-  }
-}
-:root[data-theme="light"] {
-  color-scheme: light;
-  --bg: #FFFFFF; --surface: #F5F5FA; --raised: #EBEBF5; --hover: #E0E0F0;
-  --line: #E0E0F0; --line-2: #CCCCE6; --line-strong: #7C7C92;
-  --ink: #232342; --ink-2: #3C3B5E; --ink-3: #5C5C7D; --ink-4: #8A8A9E;
-  --acc: #5F51A6; --acc-hi: #4B3F8C; --acc-soft: #726CA8;
-  --acc-wash: #EFEDFB; --on-acc: #FFFFFF; --focus: #5F51A6;
-  --sev-crit: #B3243A; --sev-high: #8A4A0C; --sev-med: #6E5300;
-  --sev-low: #0D6280; --sev-info: #5C5C7D; --ok: #0A6E4E;
-  --chip-crit: #FBE9EC; --chip-high: #FBEFE3; --chip-med: #F8F1DC;
-  --chip-low: #E3F1F6; --chip-info: #EDEDF5; --chip-ok: #E2F3EC;
-  --shadow: 0 1px 2px rgba(35, 35, 66, .08), 0 10px 28px -14px rgba(35, 35, 66, .22);
+:root[data-theme="dark"] {
+  color-scheme: dark;
+
+  --bg: #131327; --surface: #1B1B38; --raised: #232342; --hover: #2C2C52;
+  --line: #2E2E55; --line-2: #3C3B5E; --line-strong: #6E6E92;
+
+  --ink: #F7F7FC; --ink-2: #CFCFE4; --ink-3: #9A9AB8; --ink-4: #6E6E92;
+
+  --acc: #9185D3; --acc-hi: #B29EDD; --acc-soft: #B29EDD;
+  --acc-wash: rgba(145, 133, 211, .13); --on-acc: #131327; --focus: #B29EDD;
+
+  --sev-crit: #FF6472; --sev-high: #FFA05C; --sev-med: #F2C94C;
+  --sev-low: #5AC8E8; --sev-info: #9A9AB8; --ok: #4FD6A4;
+  --chip-crit: #3A2230; --chip-high: #3A2C22; --chip-med: #38321F;
+  --chip-low: #1E3340; --chip-info: #262640; --chip-ok: #1C3630;
+
+  --shadow: 0 1px 2px rgba(0, 0, 0, .5), 0 8px 24px -12px rgba(0, 0, 0, .7);
 }
