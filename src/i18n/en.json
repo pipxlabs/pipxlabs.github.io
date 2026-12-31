@@ -2,11 +2,11 @@
   "meta": {
     "home": {
       "title": "PipxLabs | Software, AI automation and security",
-      "description": "PipxLabs SRL builds mobile and web applications, automates repetitive work with AI, and secures the pipelines and products behind them."
+      "description": "PipxLabs builds mobile and web applications, automates repetitive work with AI, and secures the pipelines and products behind them."
     },
     "about": {
       "title": "About us | PipxLabs",
-      "description": "We build software, and that is how we learned to secure it. The story, mission and principles of PipxLabs SRL."
+      "description": "We build software, and that is how we learned to secure it. The story, mission and principles of PipxLabs."
     },
     "why": {
       "title": "Why PipxLabs | PipxLabs",
@@ -154,7 +154,7 @@
   "about": {
     "title": "We build software. That is how we learned to secure it.",
     "intro": [
-      "At PipxLabs SRL, we are software engineers first. For years, we have helped organizations build robust applications and defend them against external threats. Working from inside engineering teams revealed an uncomfortable truth: ",
+      "At PipxLabs, we are software engineers first. For years, we have helped organizations build robust applications and defend them against external threats. Working from inside engineering teams revealed an uncomfortable truth: ",
       "securing an application after it is built is no longer enough."
     ],
     "diagram": {
@@ -223,7 +223,7 @@
         "Aspect",
         "Security consultancy",
         "Software agency",
-        "PipxLabs SRL"
+        "PipxLabs"
       ],
       "rows": [
         [

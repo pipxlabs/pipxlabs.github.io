@@ -1,6 +1,6 @@
 # pipxlabs.com
 
-Astro site for PipxLabs SRL, in English and Spanish. Pushing to `main` deploys to GitHub Pages.
+Astro site for PipxLabs, in English and Spanish. Pushing to `main` deploys to GitHub Pages.
 
 ```sh
 npm install

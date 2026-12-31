@@ -2,11 +2,11 @@
   "meta": {
     "home": {
       "title": "PipxLabs | Software, automatización con IA y seguridad",
-      "description": "PipxLabs SRL crea aplicaciones móviles y web, automatiza el trabajo repetitivo con IA y protege los pipelines y productos que hay detrás."
+      "description": "PipxLabs crea aplicaciones móviles y web, automatiza el trabajo repetitivo con IA y protege los pipelines y productos que hay detrás."
     },
     "about": {
       "title": "Nosotros | PipxLabs",
-      "description": "Creamos software, y así aprendimos a protegerlo. La historia, la misión y los principios de PipxLabs SRL."
+      "description": "Creamos software, y así aprendimos a protegerlo. La historia, la misión y los principios de PipxLabs."
     },
     "why": {
       "title": "Por qué PipxLabs | PipxLabs",
@@ -154,7 +154,7 @@
   "about": {
     "title": "Creamos software. Así aprendimos a protegerlo.",
     "intro": [
-      "En PipxLabs SRL, somos ingenieros de software antes que cualquier otra cosa. Durante años, hemos ayudado a empresas a desarrollar aplicaciones robustas y a protegerlas frente a amenazas externas. Al trabajar desde adentro de los equipos de ingeniería, descubrimos una verdad incómoda: ",
+      "En PipxLabs, somos ingenieros de software antes que cualquier otra cosa. Durante años, hemos ayudado a empresas a desarrollar aplicaciones robustas y a protegerlas frente a amenazas externas. Al trabajar desde adentro de los equipos de ingeniería, descubrimos una verdad incómoda: ",
       "proteger una aplicación una vez terminada ya no es suficiente."
     ],
     "diagram": {
@@ -223,7 +223,7 @@
         "Aspecto",
         "Consultora de seguridad",
         "Agencia de software",
-        "PipxLabs SRL"
+        "PipxLabs"
       ],
       "rows": [
         [
