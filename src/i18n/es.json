@@ -142,36 +142,6 @@
       "Alineado con SOC 2, ISO 27001, DORA y NIST SSDF",
       "Agnóstico a la nube y al stack"
     ],
-    "overview": {
-      "title": "Cuatro servicios. Un solo equipo de ingeniería.",
-      "body": "Quienes aseguran tu software también escriben software. Por eso cada hallazgo llega con su corrección, y cada app o automatización nueva empieza con el pipeline ya protegido.",
-      "items": [
-        {
-          "id": "development",
-          "title": "Desarrollo de software",
-          "body": "Aplicaciones móviles y web, desde la primera pantalla hasta el servicio en producción.",
-          "link": "Ver desarrollo"
-        },
-        {
-          "id": "automation",
-          "title": "Automatización con IA",
-          "body": "Deja el trabajo repetitivo al software y las decisiones a tu equipo.",
-          "link": "Ver automatización con IA"
-        },
-        {
-          "id": "pipeline",
-          "title": "Seguridad de pipelines",
-          "body": "Blinda la infraestructura que construye y despliega tu software, y el código que importas.",
-          "link": "Ver seguridad de pipelines"
-        },
-        {
-          "id": "app",
-          "title": "Seguridad de aplicaciones",
-          "body": "Asegura que el producto final resista amenazas reales.",
-          "link": "Ver seguridad de aplicaciones"
-        }
-      ]
-    },
     "dev": {
       "title": "Desarrollo de software",
       "subtitle": "Aplicaciones móviles y web, desde la primera pantalla hasta el servicio en producción.",

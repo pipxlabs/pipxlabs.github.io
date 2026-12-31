@@ -23,7 +23,7 @@ const c = t(lang).home;
         <p class="lede lead">{c.hero.lede}</p>
         <p class="actions">
           <a class="btn btn-primary" href="#contact">{c.hero.primary}</a>
-          <a class="btn btn-ghost" href="#services">{c.hero.secondary}</a>
+          <a class="btn btn-ghost" href="#development">{c.hero.secondary}</a>
         </p>
       </div>
       <BuildFlow lang={lang} />
@@ -34,34 +34,7 @@ const c = t(lang).home;
     </div>
   </section>
 
-  <section class="section on-surface" id="services">
-    <div class="wrap railed">
-      <span class="rail" data-line="rail" aria-hidden="true"></span>
-      <div class="split">
-        <h2 class="display-l">{c.overview.title}</h2>
-        <p class="lede">{c.overview.body}</p>
-      </div>
-      <ul class="offer">
-        {c.overview.items.map((x) => (
-          <li>
-            <span class="glyph" aria-hidden="true">
-              {(x.id === 'development' || x.id === 'app') && <CodeMark size={88} />}
-              {x.id === 'automation' && <ForwardMark size={88} />}
-              {x.id === 'pipeline' && <Gate size={88} closed />}
-              {x.id === 'app' && <Gate size={40} closed />}
-            </span>
-            <div>
-              <h3 class="display-m">{x.title}</h3>
-              <p>{x.body}</p>
-              <a href={`#${x.id}`}>{x.link}</a>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </div>
-  </section>
-
-  <section class="section" id="development">
+  <section class="section on-surface" id="development">
     <div class="wrap railed">
       <span class="station" data-line="rail" data-gate><CodeMark size={64} /></span>
       <div class="dev">
@@ -87,7 +60,7 @@ const c = t(lang).home;
     </div>
   </section>
 
-  <section class="section after" id="automation">
+  <section class="section" id="automation">
     <div class="wrap railed">
       <span class="station" data-line="rail" data-gate><ForwardMark size={64} /></span>
       <div class="pipe">
@@ -159,16 +132,6 @@ const c = t(lang).home;
   .trust ul { display: grid; gap: var(--sp-3) var(--sp-10); }
   .trust li { color: var(--ink); font-weight: 700; }
 
-  .split { display: grid; gap: var(--sp-6); }
-  .split .lede { max-width: 54ch; }
-  .offer { display: grid; gap: var(--sp-12); margin-top: var(--sp-16); }
-  .offer li { display: grid; gap: var(--sp-4); align-content: start; }
-  .offer li > div { display: grid; gap: var(--sp-3); justify-items: start; align-content: start; }
-  .offer p { max-width: 40ch; }
-  .after { padding-top: 0; }
-  .glyph { display: grid; place-items: center; width: 141px; height: 96px; }
-  .glyph > :global(svg) { grid-area: 1 / 1; }
-  .offer a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; }
 
   .dev, .pipe { display: grid; gap: var(--sp-16); }
   .what { display: grid; gap: var(--sp-4); align-content: start; min-width: 0; }
@@ -191,12 +154,11 @@ const c = t(lang).home;
   article + article { border-top: 1px solid var(--line); }
   .station { display: block; width: fit-content; margin-bottom: var(--sp-6); }
   article .station { margin-bottom: 0; }
-  .turn, .rail { display: none; }
+  .turn { display: none; }
 
   @media (max-width: 479.98px) { .actions .btn { width: 100%; margin-left: 0; } }
   @media (min-width: 768px) {
     .trust ul { grid-template-columns: repeat(3, auto); justify-content: space-between; }
-    .offer { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-16) var(--sp-12); }
     .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
   @media (min-width: 1024px) {
@@ -205,8 +167,7 @@ const c = t(lang).home;
     .trust { margin-top: var(--sp-10); }
     .trust ul { padding-left: 112px; }
     .turn { display: block; position: absolute; top: 0; left: 0; }
-    .rail { display: block; position: absolute; top: 0; left: 28px; }
-    .split, .pipe, article { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+    .pipe, article { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
     .dev { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); align-items: center; }
     .devices { font-size: clamp(10px, .95vw, 13.5px); }
     .four { grid-template-columns: repeat(4, minmax(0, 1fr)); }
@@ -216,5 +177,4 @@ const c = t(lang).home;
     article .station { left: -84px; top: var(--sp-20); }
     article + article .station { top: 0; }
   }
-  @media (min-width: 1280px) { .offer li { grid-template-columns: 141px minmax(0, 1fr); gap: var(--sp-8); } }
 </style>
