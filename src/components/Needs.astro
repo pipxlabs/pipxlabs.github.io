@@ -39,7 +39,7 @@ const lines = {
           {x.id === 'app' && (
             <fieldset class="switch" data-fix>
               <legend class="sr">{c.app.legend}</legend>
-              <div class="pills">
+              <div class="tabs">
                 <label><input type="radio" name="fix" value="before" checked /><span>{c.app.before}</span></label>
                 <label><input type="radio" name="fix" value="after" /><span>{c.app.after}</span></label>
               </div>
@@ -48,7 +48,7 @@ const lines = {
           {x.id === 'new' && (
             <fieldset class="switch" data-kind>
               <legend class="sr">{c.new.legend}</legend>
-              <div class="pills">
+              <div class="tabs">
                 <label><input type="radio" name="kind" value="phone" checked /><span>{c.new.mobile}</span></label>
                 <label><input type="radio" name="kind" value="web" /><span>{c.new.web}</span></label>
               </div>
@@ -112,6 +112,21 @@ const lines = {
   .pills input:hover + span { background: var(--hover); color: var(--ink); }
   .pills input:checked + span { border-color: var(--acc); background: var(--acc-wash); color: var(--ink); }
   .pills input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; }
+
+  /* A view switch inside one example: underlined tabs, so it never reads as
+     another choice of service. */
+  .tabs { display: inline-flex; gap: var(--sp-6); border-bottom: 1px solid var(--line-2); }
+  .tabs label { position: relative; cursor: pointer; }
+  .tabs input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+  .tabs span { position: relative; display: flex; align-items: center; min-height: 40px; font-size: 15px; font-weight: 700; color: var(--ink-3); }
+  .tabs span::after {
+    content: ''; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px; background: var(--acc);
+    transform: scaleX(0); transition: transform var(--m-fast) var(--ease);
+  }
+  .tabs input:hover + span { color: var(--ink); }
+  .tabs input:checked + span { color: var(--ink); }
+  .tabs input:checked + span::after { transform: none; }
+  .tabs input:focus-visible + span { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-xs); }
 
   .panels { display: grid; }
   .panel { display: none; flex-direction: column; gap: var(--sp-3); }
