@@ -19,7 +19,6 @@ const c = t(lang).home;
   <section class="hero">
     <div class="wrap">
       <div class="text">
-        <p class="eyebrow">{c.hero.eyebrow}</p>
         <h1 class="display-xl"><span>{c.hero.title[0]}</span> <span>{c.hero.title[1]}</span></h1>
         <div class="intro">
           <p class="lede lead">{c.hero.lede}</p>
@@ -207,7 +206,6 @@ const c = t(lang).home;
   @media (min-width: 1024px) {
     .hero { padding-top: var(--sp-16); }
     .hero > .wrap:first-child { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
-    .text { padding-top: var(--sp-6); }
     .trust { margin-top: var(--sp-10); }
     .trust ul { padding-left: 112px; }
     .turn { display: block; position: absolute; top: 0; left: 0; }
