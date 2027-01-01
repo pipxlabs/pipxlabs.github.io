@@ -1,97 +1,341 @@
 {
-    "siteTitle": "PipxLabs",
-    "siteDescription": "PipxLabs specializes in secure mobile development, robust security solutions, and full-stack web applications. Transform your ideas into secure, scalable digital experiences.",
-    "header": {
-        "services": "Services",
-        "about": "About",
-        "contact": "Contact",
-        "getStarted": "Get Started"
+  "meta": {
+    "home": {
+      "title": "PipxLabs | Software, AI automation and security",
+      "description": "PipxLabs builds mobile and web applications, automates repetitive work with AI, and secures the pipelines and products behind them."
     },
-    "hero": {
-        "titlePart1": "Secure Mobile",
-        "titlePart2": "Development",
-        "titlePart3": "That Scales",
-        "description": "We specialize in cutting-edge mobile development, robust security solutions, and full-stack web applications. Transform your ideas into secure, scalable digital experiences.",
-        "startProject": "Start Your Project",
-        "securityFocus": "Security Focus",
-        "support": "Support"
+    "about": {
+      "title": "About us | PipxLabs",
+      "description": "We build software, and that is how we learned to secure it. The story, mission and principles of PipxLabs."
     },
-    "servicesSection": {
-        "expertise": "Our Expertise",
-        "title": "Comprehensive Digital Solutions",
-        "description": "From mobile apps to full-stack web applications, we deliver secure, scalable solutions that drive your business forward.",
-        "card1": {
-            "title": "Mobile Development",
-            "description": "Native iOS & Android apps built with cutting-edge technologies and best practices.",
-            "features": [
-                "React Native & Flutter",
-                "Native iOS & Android",
-                "Cross-platform Solutions"
-            ]
-        },
-        "card2": {
-            "title": "Mobile Security",
-            "description": "Advanced security implementations to protect your mobile applications and user data.",
-            "features": [
-                "End-to-end Encryption",
-                "Security Audits"
-            ]
-        },
-        "card3": {
-            "title": "Full-Stack Web",
-            "description": "Complete web applications from frontend to backend, database, and deployment.",
-            "features": [
-                "React, Vue, Remix",
-                ".NET, Go Python",
-                "Cloud Deployment"
-            ]
-        }
-    },
-    "featuresSection": {
-        "whyChooseUs": "Why Choose Us",
-        "title": "Built for the Future of Digital",
-        "description": "As a fresh company with cutting-edge expertise, we bring innovative solutions without the legacy constraints of traditional agencies.",
-        "feature1": {
-            "title": "Lightning Fast Development",
-            "description": "Modern tools and agile methodologies for rapid delivery without compromising quality."
-        },
-        "feature2": {
-            "title": "Security First Approach",
-            "description": "Every line of code is written with security in mind, protecting your users and data."
-        },
-        "feature3": {
-            "title": "Dedicated Support",
-            "description": "Personal attention and ongoing support to ensure your project's success."
-        }
-    },
-    "aboutSection": {
-        "ourStory": "Our Story",
-        "title": "Fresh Perspective, Proven Expertise",
-        "description": "Founded by a team of seasoned developers and security experts, we bring together years of industry experience with a fresh, innovative approach. Our mission is to deliver secure, scalable digital solutions that help businesses thrive in the mobile-first world.",
-        "globalReach": "Global Reach",
-        "globalReachDescription": "Serving clients worldwide with 24/7 support",
-        "qualityFirst": "Quality First",
-        "qualityFirstDescription": "Rigorous testing and quality assurance",
-        "innovation": "Innovation",
-        "innovationDescription": "Cutting-edge technologies and methodologies"
-    },
-    "ctaSection": {
-        "title": "Ready to Build Something Amazing?",
-        "description": "Let's discuss your project and create a secure, scalable solution that exceeds your expectations.",
-        "placeholder": "Enter your email",
-        "button": "Get Started Today",
-        "disclaimer": "Free consultation • No commitment required • Response within 24 hours"
-    },
-    "footer": {
-        "description": "Secure mobile development and full-stack solutions for the modern world.",
-        "services": "Services",
-        "mobileDev": "Mobile Development",
-        "mobileSecurity": "Mobile Security",
-        "fullStackWeb": "Full-Stack Web",
-        "consulting": "Consulting",
-        "company": "Company",
-        "aboutUs": "About Us",
-        "contact": "Contact",
-        "copyright": "All rights reserved."
+    "why": {
+      "title": "Why PipxLabs | PipxLabs",
+      "description": "One engineering team that builds software, hardens the pipeline and fixes what it finds."
     }
+  },
+  "nav": {
+    "label": "Main",
+    "home": "PipxLabs, home",
+    "why": "Why PipxLabs",
+    "about": "About us",
+    "contact": "Contact us",
+    "menu": "Menu",
+    "skip": "Skip to content",
+    "theme": "Switch between light and dark",
+    "otherLang": "Español"
+  },
+  "home": {
+    "hero": {
+      "title": [
+        "We build software.",
+        "We secure how it ships."
+      ],
+      "lede": "One engineering team writes your apps, automates your repetitive work and secures how it all runs.",
+      "primary": "Start a project"
+    },
+    "needs": {
+      "legend": "What do you need?",
+      "note": "The examples use made-up data.",
+      "items": [
+        {
+          "id": "automation",
+          "label": "An AI automation",
+          "text": "Give the repetitive work to software. Your team keeps the decisions."
+        },
+        {
+          "id": "pipeline",
+          "label": "A safer pipeline",
+          "text": "We put a gate at each stage, so a bad change stops before it reaches your customers."
+        },
+        {
+          "id": "app",
+          "label": "A safer app",
+          "text": "We test your app the way an attacker would, then fix what we find."
+        },
+        {
+          "id": "new",
+          "label": "A new app",
+          "text": "Mobile or web, native or cross-platform, from the first screen to production."
+        }
+      ],
+      "automation": {
+        "steps": [
+          [
+            "Email",
+            "An invoice arrives"
+          ],
+          [
+            "AI",
+            "Reads the supplier, total and due date"
+          ],
+          [
+            "AI",
+            "Finds the total is $120 over the order"
+          ],
+          [
+            "You",
+            "Decide what happens next"
+          ],
+          [
+            "Bank",
+            "The payment waits for you"
+          ]
+        ],
+        "approve": "Approve the payment",
+        "approved": "Approved, and saved with the invoice",
+        "done": "Payment scheduled",
+        "again": "Run it again"
+      },
+      "pipeline": {
+        "steps": [
+          [
+            "Source",
+            "No passwords in the code"
+          ],
+          [
+            "Dependencies",
+            "A nested package now runs code on install"
+          ],
+          [
+            "Build",
+            ""
+          ],
+          [
+            "Artifact",
+            ""
+          ],
+          [
+            "Release",
+            "Nothing ships until it is fixed"
+          ]
+        ]
+      },
+      "app": {
+        "legend": "Before or after the fix",
+        "before": "Before",
+        "after": "After the fix",
+        "steps": [
+          [
+            "Customer B",
+            "Asks for customer A’s order"
+          ],
+          [
+            "Access check",
+            "Missing. Changing one number is enough",
+            "Not theirs, so the app refuses"
+          ],
+          [
+            "Order 1042",
+            "Exposed: name, address and total",
+            "Stays private"
+          ]
+        ]
+      },
+      "new": {
+        "legend": "Mobile or web",
+        "mobile": "Mobile",
+        "web": "Web"
+      }
+    },
+    "trust": [
+      "Built for FinTech, Healthcare, GovTech & Enterprise SaaS",
+      "SOC 2, ISO 27001, DORA & NIST SSDF aligned",
+      "Cloud & stack agnostic"
+    ],
+    "promise": {
+      "text": "The people who secure your software also write software. So a finding comes with a fix.",
+      "link": "Why PipxLabs"
+    },
+    "cta": {
+      "title": "Tell us what you want to build, automate or protect",
+      "button": "Start a project"
+    }
+  },
+  "about": {
+    "title": "We build software. That is how we learned to secure it.",
+    "intro": [
+      "At PipxLabs, we are software engineers first. For years, we have helped organizations build robust applications and defend them against external threats. Working from inside engineering teams revealed an uncomfortable truth: ",
+      "securing an application after it is built is no longer enough."
+    ],
+    "diagram": {
+      "label": "We build software before and today. Before, the only gate was at the finished application. Today there is a gate at every stage.",
+      "build": "Development",
+      "stages": [
+        "Dependencies",
+        "Build",
+        "Artifact",
+        "Application"
+      ]
+    },
+    "before": "Before",
+    "today": "Today",
+    "mission": {
+      "title": "Our mission",
+      "body": "To build software people can rely on, and to make security an automated, built-in part of every engineering team’s daily workflow."
+    },
+    "principles": {
+      "title": "Our principles",
+      "items": [
+        [
+          "Engineering over bureaucracy",
+          "We believe in automated controls and clean code, not endless PDF reports nobody reads."
+        ],
+        [
+          "Prevention at the source",
+          "Fixing a vulnerability in the pipeline costs a fraction of the time and risk compared to fixing it in production."
+        ],
+        [
+          "Transparency & autonomy",
+          "We build on open standards and agnostic architectures so your organization always retains full control of its infrastructure."
+        ]
+      ]
+    }
+  },
+  "why": {
+    "title": "More than auditors. More than a software agency.",
+    "intro": "Security consultancies hand you a list of problems. Software agencies leave security for later. We write the software, guard it and fix what we find.",
+    "filter": {
+      "in": "A scan report: 192 alerts",
+      "out": "What your team receives: 4 pull requests",
+      "note": "Example data",
+      "prs": [
+        [
+          "crit",
+          "Replace the deploy key with a short-lived token"
+        ],
+        [
+          "high",
+          "Patch a nested library with a known flaw"
+        ],
+        [
+          "high",
+          "Pin release steps to exact commits"
+        ],
+        [
+          "med",
+          "Limit the build runner to read-only access"
+        ]
+      ]
+    },
+    "compare": {
+      "title": "How we compare",
+      "head": [
+        "Aspect",
+        "Security consultancy",
+        "Software agency",
+        "PipxLabs"
+      ],
+      "rows": [
+        [
+          "What you receive",
+          "A report of findings.",
+          "A finished application.",
+          "An application, an automation, a hardened pipeline, or all three."
+        ],
+        [
+          "When security happens",
+          "At the end of the cycle, once the app is already built.",
+          "Often after launch, as a separate project.",
+          "From the first commit and at every stage of the pipeline."
+        ],
+        [
+          "Who fixes a finding",
+          "Your developers.",
+          "The agency, while the contract lasts.",
+          "Our engineers, alongside yours."
+        ],
+        [
+          "Protection scope",
+          "The application surface.",
+          "The features in the brief.",
+          "Code, dependencies, CI/CD and the application."
+        ]
+      ]
+    },
+    "cta": {
+      "title": "Let’s build a software lifecycle you can trust",
+      "button": "Talk to our engineering team"
+    }
+  },
+  "form": {
+    "message": "Your project (optional)",
+    "example": "We enter 300 invoices a month by hand and want to automate it.",
+    "label": "Work email",
+    "placeholder": "name@company.com",
+    "reassure": "Free consultation. We reply within 24 hours.",
+    "sending": "Sending…",
+    "ok": "Request sent. We reply within 24 hours to agree a time.",
+    "invalid": "That address is incomplete. Use the format name@company.com.",
+    "failed": "The request did not reach us. Your message is still here. Check your connection and send it again.",
+    "subject": "New request from pipxlabs.com",
+    "refused": "Our form could not accept the request. Your message is still here. Wait a minute and send it again."
+  },
+  "footer": {
+    "line": "Software, AI automation and security, by one engineering team.",
+    "nav": "Footer",
+    "rights": "All rights reserved."
+  },
+  "notFound": {
+    "title": "This page does not exist",
+    "body": "The address may have changed with the new site. Start again from the home page.",
+    "button": "Go to the home page"
+  },
+  "shot": {
+    "title": "Your order",
+    "number": "Order 1042",
+    "steps": [
+      [
+        "Received",
+        "14:02"
+      ],
+      [
+        "Packed",
+        "14:20"
+      ],
+      [
+        "On its way",
+        "14:31"
+      ]
+    ],
+    "action": "Call the courier",
+    "web": "Orders today",
+    "cols": [
+      "Order",
+      "Customer",
+      "Status"
+    ],
+    "rows": [
+      [
+        "1042",
+        "Sara L.",
+        "On its way"
+      ],
+      [
+        "1041",
+        "Daniel K.",
+        "Delivered"
+      ],
+      [
+        "1040",
+        "Nina R.",
+        "Delivered"
+      ],
+      [
+        "1039",
+        "Leo M.",
+        "Packed"
+      ],
+      [
+        "1038",
+        "Emma T.",
+        "Delivered"
+      ]
+    ],
+    "nav": [
+      "Orders",
+      "Couriers",
+      "Products",
+      "Reports"
+    ]
+  }
 }

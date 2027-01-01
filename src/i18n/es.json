@@ -1,97 +1,341 @@
 {
-    "siteTitle": "PipxLabs",
-    "siteDescription": "PipxLabs se especializa en desarrollo móvil seguro, soluciones de seguridad robustas y aplicaciones web full-stack. Transformamos sus ideas en experiencias digitales seguras y escalables.",
-    "header": {
-        "services": "Servicios",
-        "about": "Acerca de",
-        "contact": "Contacto",
-        "getStarted": "Empezar"
+  "meta": {
+    "home": {
+      "title": "PipxLabs | Software, automatización con IA y seguridad",
+      "description": "PipxLabs crea aplicaciones móviles y web, automatiza el trabajo repetitivo con IA y protege los pipelines y productos que hay detrás."
     },
-    "hero": {
-        "titlePart1": "Desarrollo Móvil",
-        "titlePart2": "Seguro",
-        "titlePart3": "Que Escala",
-        "description": "Nos especializamos en desarrollo móvil de vanguardia, soluciones de seguridad robustas y aplicaciones web full-stack. Transformamos sus ideas en experiencias digitales seguras y escalables.",
-        "startProject": "Iniciar Tu Proyecto",
-        "securityFocus": "Enfoque en Seguridad",
-        "support": "Soporte"
+    "about": {
+      "title": "Nosotros | PipxLabs",
+      "description": "Creamos software, y así aprendimos a protegerlo. La historia, la misión y los principios de PipxLabs."
     },
-    "servicesSection": {
-        "expertise": "Nuestra Experiencia",
-        "title": "Soluciones Digitales Integrales",
-        "description": "Desde aplicaciones móviles hasta aplicaciones web full-stack, ofrecemos soluciones seguras y escalables que impulsan su negocio.",
-        "card1": {
-            "title": "Desarrollo Móvil",
-            "description": "Aplicaciones nativas iOS y Android creadas con tecnologías de vanguardia y mejores prácticas.",
-            "features": [
-                "React Native y Flutter",
-                "iOS y Android Nativos",
-                "Soluciones Multiplataforma"
-            ]
-        },
-        "card2": {
-            "title": "Seguridad Móvil",
-            "description": "Implementaciones de seguridad avanzadas para proteger sus aplicaciones móviles y datos de usuario.",
-            "features": [
-                "Cifrado de Extremo a Extremo",
-                "Auditorías de Seguridad"
-            ]
-        },
-        "card3": {
-            "title": "Web Full-Stack",
-            "description": "Aplicaciones web completas desde el frontend hasta el backend, base de datos e implementación.",
-            "features": [
-                "React, Vue, Remix",
-                ".NET, Go Python",
-                "Despliegue en la Nube"
-            ]
-        }
-    },
-    "featuresSection": {
-        "whyChooseUs": "Por Qué Elegirnos",
-        "title": "Construido para el Futuro Digital",
-        "description": "Como una empresa fresca con experiencia de vanguardia, ofrecemos soluciones innovadoras sin las restricciones de las agencias tradicionales.",
-        "feature1": {
-            "title": "Desarrollo Rápido",
-            "description": "Herramientas modernas y metodologías ágiles para una entrega rápida sin comprometer la calidad."
-        },
-        "feature2": {
-            "title": "Enfoque Primero en Seguridad",
-            "description": "Cada línea de código se escribe pensando en la seguridad, protegiendo a sus usuarios y datos."
-        },
-        "feature3": {
-            "title": "Soporte Dedicado",
-            "description": "Atención personalizada y soporte continuo para asegurar el éxito de su proyecto."
-        }
-    },
-    "aboutSection": {
-        "ourStory": "Nuestra Historia",
-        "title": "Perspectiva Fresca, Experiencia Comprobada",
-        "description": "Fundada por un equipo de desarrolladores y expertos en seguridad experimentados, unimos años de experiencia en la industria con un enfoque fresco e innovador. Nuestra misión es ofrecer soluciones digitales seguras y escalables que ayuden a las empresas a prosperar en el mundo móvil.",
-        "globalReach": "Alcance Global",
-        "globalReachDescription": "Sirviendo a clientes en todo el mundo con soporte 24/7",
-        "qualityFirst": "Calidad Primero",
-        "qualityFirstDescription": "Pruebas rigurosas y garantía de calidad",
-        "innovation": "Innovación",
-        "innovationDescription": "Tecnologías y metodologías de vanguardia"
-    },
-    "ctaSection": {
-        "title": "¿Listo para Construir Algo Asombroso?",
-        "description": "Hablemos de su proyecto y creemos una solución segura y escalable que supere sus expectativas.",
-        "placeholder": "Ingrese su correo electrónico",
-        "button": "Comenzar Hoy",
-        "disclaimer": "Consulta gratuita • Sin compromiso • Respuesta en 24 horas"
-    },
-    "footer": {
-        "description": "Desarrollo móvil seguro y soluciones full-stack para el mundo moderno.",
-        "services": "Servicios",
-        "mobileDev": "Desarrollo Móvil",
-        "mobileSecurity": "Seguridad Móvil",
-        "fullStackWeb": "Web Full-Stack",
-        "consulting": "Consultoría",
-        "company": "Empresa",
-        "aboutUs": "Acerca de Nosotros",
-        "contact": "Contacto",
-        "copyright": "Todos los derechos reservados."
+    "why": {
+      "title": "Por qué PipxLabs | PipxLabs",
+      "description": "Un solo equipo de ingeniería que crea software, blinda el pipeline y corrige lo que encuentra."
     }
+  },
+  "nav": {
+    "label": "Principal",
+    "home": "PipxLabs, inicio",
+    "why": "Por qué PipxLabs",
+    "about": "Nosotros",
+    "contact": "Contáctanos",
+    "menu": "Menú",
+    "skip": "Saltar al contenido",
+    "theme": "Cambiar entre claro y oscuro",
+    "otherLang": "English"
+  },
+  "home": {
+    "hero": {
+      "title": [
+        "Creamos software.",
+        "Protegemos cómo se entrega."
+      ],
+      "lede": "Un solo equipo de ingeniería escribe tus apps, automatiza tu trabajo repetitivo y protege cómo funciona todo.",
+      "primary": "Inicia un proyecto"
+    },
+    "needs": {
+      "legend": "¿Qué necesitas?",
+      "note": "Los ejemplos usan datos inventados.",
+      "items": [
+        {
+          "id": "automation",
+          "label": "Una automatización con IA",
+          "text": "Deja el trabajo repetitivo al software. Tu equipo conserva las decisiones."
+        },
+        {
+          "id": "pipeline",
+          "label": "Un pipeline más seguro",
+          "text": "Ponemos un control en cada etapa, para que un cambio malo se detenga antes de llegar a tus clientes."
+        },
+        {
+          "id": "app",
+          "label": "Una app más segura",
+          "text": "Probamos tu app como lo haría un atacante y corregimos lo que encontramos."
+        },
+        {
+          "id": "new",
+          "label": "Una app nueva",
+          "text": "Móvil o web, nativa o multiplataforma, desde la primera pantalla hasta producción."
+        }
+      ],
+      "automation": {
+        "steps": [
+          [
+            "Correo",
+            "Llega una factura"
+          ],
+          [
+            "IA",
+            "Lee el proveedor, el total y la fecha"
+          ],
+          [
+            "IA",
+            "Ve que el total supera la orden por $120"
+          ],
+          [
+            "Tú",
+            "Decides qué pasa después"
+          ],
+          [
+            "Banco",
+            "El pago espera por ti"
+          ]
+        ],
+        "approve": "Aprobar el pago",
+        "approved": "Aprobado y guardado con la factura",
+        "done": "Pago programado",
+        "again": "Ejecutar de nuevo"
+      },
+      "pipeline": {
+        "steps": [
+          [
+            "Código",
+            "Sin contraseñas en el código"
+          ],
+          [
+            "Dependencias",
+            "Un paquete anidado ahora ejecuta código al instalarse"
+          ],
+          [
+            "Build",
+            ""
+          ],
+          [
+            "Artefacto",
+            ""
+          ],
+          [
+            "Lanzamiento",
+            "Nada sale hasta corregirlo"
+          ]
+        ]
+      },
+      "app": {
+        "legend": "Antes o después de la corrección",
+        "before": "Antes",
+        "after": "Después",
+        "steps": [
+          [
+            "Cliente B",
+            "Pide ver el pedido del cliente A"
+          ],
+          [
+            "Control",
+            "No existe. Basta con cambiar un número",
+            "No es suyo, así que la app lo rechaza"
+          ],
+          [
+            "Pedido 1042",
+            "Expuesto: nombre, dirección y total",
+            "Sigue siendo privado"
+          ]
+        ]
+      },
+      "new": {
+        "legend": "Móvil o web",
+        "mobile": "Móvil",
+        "web": "Web"
+      }
+    },
+    "trust": [
+      "Diseñado para FinTech, Salud, GovTech y SaaS Empresarial",
+      "Alineado con SOC 2, ISO 27001, DORA y NIST SSDF",
+      "Agnóstico a la nube y al stack"
+    ],
+    "promise": {
+      "text": "Quienes aseguran tu software también escriben software. Por eso cada hallazgo llega con su corrección.",
+      "link": "Por qué PipxLabs"
+    },
+    "cta": {
+      "title": "Cuéntanos qué quieres crear, automatizar o proteger",
+      "button": "Inicia un proyecto"
+    }
+  },
+  "about": {
+    "title": "Creamos software. Así aprendimos a protegerlo.",
+    "intro": [
+      "En PipxLabs, somos ingenieros de software antes que cualquier otra cosa. Durante años, hemos ayudado a empresas a desarrollar aplicaciones robustas y a protegerlas frente a amenazas externas. Al trabajar desde adentro de los equipos de ingeniería, descubrimos una verdad incómoda: ",
+      "proteger una aplicación una vez terminada ya no es suficiente."
+    ],
+    "diagram": {
+      "label": "Creábamos software antes y lo creamos hoy. Antes, el único control estaba en la aplicación terminada. Hoy hay un control en cada etapa.",
+      "build": "Desarrollo",
+      "stages": [
+        "Dependencias",
+        "Build",
+        "Artefacto",
+        "Aplicación"
+      ]
+    },
+    "before": "Antes",
+    "today": "Hoy",
+    "mission": {
+      "title": "Nuestra misión",
+      "body": "Crear software en el que la gente pueda confiar, y hacer de la seguridad una parte integrada y automatizada del trabajo diario de cada equipo de ingeniería."
+    },
+    "principles": {
+      "title": "Nuestros principios",
+      "items": [
+        [
+          "Ingeniería sobre burocracia",
+          "Creemos en controles automatizados y código limpio, no en reportes interminables que nadie lee."
+        ],
+        [
+          "Prevención en origen",
+          "Resolver una vulnerabilidad en el pipeline cuesta una fracción del tiempo y el riesgo que resolverla en producción."
+        ],
+        [
+          "Transparencia y autonomía",
+          "Trabajamos con estándares abiertos y arquitecturas agnósticas para que tu empresa siempre mantenga el control total de su infraestructura."
+        ]
+      ]
+    }
+  },
+  "why": {
+    "title": "Más que auditores. Más que una agencia de software.",
+    "intro": "Las consultoras de seguridad te entregan una lista de problemas. Las agencias de software dejan la seguridad para después. Nosotros escribimos el software, lo protegemos y corregimos lo que encontramos.",
+    "filter": {
+      "in": "Un reporte de escaneo: 192 alertas",
+      "out": "Lo que recibe tu equipo: 4 pull requests",
+      "note": "Datos de ejemplo",
+      "prs": [
+        [
+          "crit",
+          "Reemplazar la clave de despliegue por un token efímero"
+        ],
+        [
+          "high",
+          "Parchear una biblioteca anidada con una falla conocida"
+        ],
+        [
+          "high",
+          "Fijar los pasos del release a commits exactos"
+        ],
+        [
+          "med",
+          "Limitar el runner de build a solo lectura"
+        ]
+      ]
+    },
+    "compare": {
+      "title": "Cómo nos comparamos",
+      "head": [
+        "Aspecto",
+        "Consultora de seguridad",
+        "Agencia de software",
+        "PipxLabs"
+      ],
+      "rows": [
+        [
+          "Qué recibes",
+          "Un reporte de hallazgos.",
+          "Una aplicación terminada.",
+          "Una aplicación, una automatización, un pipeline blindado o las tres cosas."
+        ],
+        [
+          "Cuándo entra la seguridad",
+          "Al final del ciclo, cuando la app ya está construida.",
+          "Muchas veces después del lanzamiento, como otro proyecto.",
+          "Desde el primer commit y en cada etapa del pipeline."
+        ],
+        [
+          "Quién corrige un hallazgo",
+          "Tus desarrolladores.",
+          "La agencia, mientras dure el contrato.",
+          "Nuestros ingenieros, junto a los tuyos."
+        ],
+        [
+          "Alcance de protección",
+          "La superficie de la aplicación.",
+          "Las funciones del encargo.",
+          "Código, dependencias, CI/CD y la aplicación."
+        ]
+      ]
+    },
+    "cta": {
+      "title": "Construyamos un ciclo de software en el que puedas confiar",
+      "button": "Habla con nuestro equipo de ingeniería"
+    }
+  },
+  "form": {
+    "message": "Tu proyecto (opcional)",
+    "example": "Registramos 300 facturas al mes a mano y queremos automatizarlo.",
+    "label": "Correo de trabajo",
+    "placeholder": "nombre@empresa.com",
+    "reassure": "Consulta gratuita. Respondemos en menos de 24 horas.",
+    "sending": "Enviando…",
+    "ok": "Solicitud enviada. Respondemos en menos de 24 horas para acordar la hora.",
+    "invalid": "La dirección está incompleta. Usa el formato nombre@empresa.com.",
+    "failed": "La solicitud no nos llegó. Tu mensaje sigue aquí. Revisa tu conexión y envíala de nuevo.",
+    "subject": "Nueva solicitud desde pipxlabs.com",
+    "refused": "Nuestro formulario no pudo aceptar la solicitud. Tu mensaje sigue aquí. Espera un minuto y envíala de nuevo."
+  },
+  "footer": {
+    "line": "Software, automatización con IA y seguridad, en un solo equipo de ingeniería.",
+    "nav": "Pie de página",
+    "rights": "Todos los derechos reservados."
+  },
+  "notFound": {
+    "title": "Esta página no existe",
+    "body": "La dirección pudo cambiar con el nuevo sitio. Empieza de nuevo desde el inicio.",
+    "button": "Ir al inicio"
+  },
+  "shot": {
+    "title": "Tu pedido",
+    "number": "Pedido 1042",
+    "steps": [
+      [
+        "Recibido",
+        "14:02"
+      ],
+      [
+        "Empacado",
+        "14:20"
+      ],
+      [
+        "En camino",
+        "14:31"
+      ]
+    ],
+    "action": "Llamar al mensajero",
+    "web": "Pedidos de hoy",
+    "cols": [
+      "Pedido",
+      "Cliente",
+      "Estado"
+    ],
+    "rows": [
+      [
+        "1042",
+        "Sara L.",
+        "En camino"
+      ],
+      [
+        "1041",
+        "Daniel K.",
+        "Entregado"
+      ],
+      [
+        "1040",
+        "Nina R.",
+        "Entregado"
+      ],
+      [
+        "1039",
+        "Leo M.",
+        "Empacado"
+      ],
+      [
+        "1038",
+        "Emma T.",
+        "Entregado"
+      ]
+    ],
+    "nav": [
+      "Pedidos",
+      "Mensajeros",
+      "Productos",
+      "Reportes"
+    ]
+  }
 }

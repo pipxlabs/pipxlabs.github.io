@@ -9,8 +9,8 @@
     "astro": "astro"
   },
   "dependencies": {
-    "@tailwindcss/vite": "^4.1.11",
-    "astro": "^5.12.3",
-    "tailwindcss": "^4.1.11"
+    "@fontsource-variable/jost": "^6.0.0",
+    "@fontsource/lato": "^6.0.1",
+    "astro": "^5.12.3"
   }
 }

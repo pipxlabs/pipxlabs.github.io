@@ -1,1 +1,112 @@
-@import 'tailwindcss';
+@import '@fontsource-variable/jost/wght.css';
+@import '@fontsource/lato/latin-300.css';
+@import '@fontsource/lato/latin-400.css';
+@import '@fontsource/lato/latin-700.css';
+@import '@fontsource/lato/latin-900.css';
+@import './tokens.css';
+
+/* Kiona: when the licensed WOFF2 lands, put it at src/fonts/ and uncomment.
+   Every display size already asks for "Kiona" first; Jost is the fallback.
+@font-face {
+  font-family: "Kiona";
+  src: url("../fonts/Kiona-Regular.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+} */
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body {
+  background: var(--bg);
+  color: var(--ink-2);
+  font: 400 15px/1.6 var(--font-text);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+svg, img { display: block; max-width: 100%; }
+ul, ol { list-style: none; padding: 0; }
+a { color: var(--acc); }
+a:hover { color: var(--acc-hi); }
+h1, h2, h3, h4 { color: var(--ink); font-weight: inherit; text-wrap: balance; }
+p { text-wrap: pretty; }
+strong { color: var(--ink); font-weight: 700; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; border-radius: var(--r-xs); }
+
+/* ── type ─────────────────────────────────────── */
+.display-xl, .display-l, .display-m { font-family: var(--font-display); text-transform: uppercase; }
+.display-xl { font-size: clamp(30px, 9vw, 58px); line-height: 1.02; letter-spacing: .04em; font-weight: 300; }
+.display-l { font-size: clamp(26px, 6.6vw, 42px); line-height: 1.08; letter-spacing: .045em; font-weight: 300; }
+.display-m { font-size: clamp(22px, 5.4vw, 30px); line-height: 1.12; letter-spacing: .05em; font-weight: 400; }
+.h3 { font: 700 17px/1.35 var(--font-text); color: var(--ink); }
+.lede { font-size: 17px; line-height: 1.6; }
+.caption { font-size: 13px; line-height: 1.5; color: var(--ink-3); }
+
+/* ── layout ───────────────────────────────────── */
+main { position: relative; isolation: isolate; display: block; }
+.wrap { width: min(1200px, 100% - 48px); margin-inline: auto; position: relative; z-index: 1; }
+.section { padding-block: var(--sp-16); }
+.on-surface { background: var(--surface); }
+@media (min-width: 768px) {
+  .wrap { width: min(1200px, 100% - 80px); }
+  .section { padding-block: var(--sp-20); }
+}
+@media (min-width: 1024px) {
+  .display-xl { font-size: clamp(42px, 4.05vw, 58px); }
+  .display-l { font-size: clamp(34px, 2.95vw, 42px); }
+  /* The left rail is where the pipeline line runs. */
+  .railed { padding-left: 112px; }
+}
+
+/* ── buttons ──────────────────────────────────── */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-height: 48px; padding: var(--sp-2) var(--sp-6);
+  background: none; border: 1px solid transparent; border-radius: var(--r-md);
+  font: 700 15px/1.3 var(--font-text); text-align: center; text-decoration: none; cursor: pointer;
+}
+.btn:focus-visible { border-radius: var(--r-md); }
+.btn-primary { background: var(--acc); color: var(--on-acc); }
+.btn-primary:hover { background: var(--acc-hi); color: var(--on-acc); }
+.btn-secondary { border-color: var(--line-strong); color: var(--ink); }
+.btn-secondary:hover { background: var(--hover); color: var(--ink); }
+.btn-ghost { color: var(--acc); padding-inline: var(--sp-4); }
+.btn-ghost:hover { color: var(--acc-hi); background: var(--acc-wash); }
+
+/* ── severity chip: word + shape, never colour alone ── */
+.chip {
+  display: inline-flex; align-items: center; gap: 6px; width: fit-content; flex: none;
+  padding: 3px 10px 3px 8px; border-radius: var(--r-pill);
+  font: 700 13px/1.4 var(--font-text);
+}
+.chip svg { flex: none; width: 9px; height: 9px; fill: currentColor; }
+.chip-crit { background: var(--chip-crit); color: var(--sev-crit); }
+.chip-high { background: var(--chip-high); color: var(--sev-high); }
+.chip-med { background: var(--chip-med); color: var(--sev-med); }
+.chip-low { background: var(--chip-low); color: var(--sev-low); }
+.chip-ok { background: var(--chip-ok); color: var(--ok); }
+
+
+.sr {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  clip-path: inset(50%); white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  html { scroll-behavior: auto; }
+}
+
+/* ── the pipeline line, drawn by scripts/line.ts ── */
+.pipeline { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.pipeline i, .pipeline svg { position: absolute; }
+.pipeline .h { height: 2px; }
+.pipeline .v { width: 2px; }
+.pipeline i { background: var(--line-2); }
+.pipeline b { position: absolute; inset: 0; background: var(--acc); }
+.pipeline .v b { transform: scaleY(0); transform-origin: top; }
+.pipeline .h b { transform: scaleX(0); transform-origin: left; transition: transform var(--m-slow) var(--ease); }
+.pipeline path { fill: none; stroke-width: 2; stroke: var(--line-2); }
+.pipeline .on { stroke: var(--acc); opacity: 0; transition: opacity var(--m-instant) linear; }
+.pipeline [data-on] .on { opacity: 1; }

@@ -1,0 +1,40 @@
+---
+import '../styles/global.css';
+import { t, langs } from '../i18n';
+import Wordmark from '../components/Wordmark.astro';
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{t('en').notFound.title} | PipxLabs</title>
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <script is:inline>
+      try { const s = localStorage.getItem('pipx-theme'); if (s) document.documentElement.dataset.theme = s; } catch {}
+    </script>
+  </head>
+  <body>
+    <main class="wrap">
+      <Wordmark width={150} />
+      {langs.map((l, i) => {
+        const c = t(l).notFound;
+        const H = i === 0 ? 'h1' : 'h2';
+        return (
+          <section lang={l}>
+            <H class={i === 0 ? 'display-l' : 'display-m'}>{c.title}</H>
+            <p class="lede">{c.body}</p>
+            <a class={`btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}`} href={`/${l}/`}>{c.button}</a>
+          </section>
+        );
+      })}
+    </main>
+  </body>
+</html>
+
+<style>
+  main { padding-block: var(--sp-12); display: grid; gap: var(--sp-16); }
+  section { display: grid; gap: var(--sp-4); justify-items: start; }
+</style>

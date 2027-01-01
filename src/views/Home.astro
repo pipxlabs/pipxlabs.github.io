@@ -1,0 +1,66 @@
+---
+import { t, url, type Lang } from '../i18n';
+import Layout from '../layouts/Layout.astro';
+import Needs from '../components/Needs.astro';
+import ClosingCta from '../components/ClosingCta.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang).home;
+---
+
+<Layout lang={lang} page="home">
+  <section class="hero">
+    <div class="wrap top">
+      <div class="text">
+        <h1 class="display-xl"><span>{c.hero.title[0]}</span> <span>{c.hero.title[1]}</span></h1>
+        <p class="lede lead">{c.hero.lede}</p>
+        <p><a class="btn btn-primary" href="#contact">{c.hero.primary}</a></p>
+      </div>
+      <Needs lang={lang} />
+    </div>
+    <div class="wrap trust">
+      <span class="turn" data-line="turn" aria-hidden="true"></span>
+      <ul>{c.trust.map((x) => <li>{x}</li>)}</ul>
+    </div>
+  </section>
+
+  <section class="section promise">
+    <div class="wrap railed">
+      <h2>{c.promise.text}</h2>
+      <a href={url(lang, 'why')}>{c.promise.link}</a>
+    </div>
+  </section>
+
+  <ClosingCta lang={lang} page="home" {...c.cta} />
+</Layout>
+
+<style>
+  .hero { background: linear-gradient(168deg, var(--raised), var(--bg) 60%); padding-top: var(--sp-12); }
+  .top { display: grid; gap: var(--sp-16); }
+  .text { display: grid; gap: var(--sp-6); align-content: start; }
+  h1 span { display: block; }
+  h1 span + span { margin-top: .16em; }
+  .lead { max-width: 48ch; color: var(--ink); font-weight: 700; }
+
+  .trust { padding-block: var(--sp-10); }
+  .trust ul { display: grid; gap: var(--sp-3) var(--sp-10); }
+  .trust li { color: var(--ink); font-weight: 700; }
+  .turn { display: none; }
+
+  .promise .wrap { display: grid; gap: var(--sp-5); justify-items: start; }
+  .promise h2 { max-width: 24em; font: 300 clamp(24px, 6vw, 42px)/1.3 var(--font-text); }
+  .promise a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 700; font-size: 17px; }
+
+  @media (max-width: 479.98px) { .text .btn { width: 100%; } }
+  @media (min-width: 768px) {
+    .trust ul { grid-template-columns: repeat(3, auto); justify-content: space-between; }
+  }
+  @media (min-width: 1024px) {
+    .hero { padding-top: var(--sp-16); }
+    .top { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-12); }
+    .trust { margin-top: var(--sp-10); }
+    .trust ul { margin-left: 112px; }
+    .turn { display: block; position: absolute; top: 0; left: 0; }
+    .promise { padding-block: var(--sp-28); }
+  }
+</style>

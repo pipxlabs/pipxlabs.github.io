@@ -1,0 +1,75 @@
+---
+import { t, url, other, type Lang, type Page } from '../i18n';
+import Wordmark from './Wordmark.astro';
+interface Props { lang: Lang; page: Page }
+const { lang, page } = Astro.props;
+const c = t(lang).nav;
+const links = [
+  { href: url(lang, 'why'), label: c.why, on: page === 'why' },
+  { href: url(lang, 'about'), label: c.about, on: page === 'about' },
+];
+---
+
+<header>
+  <div class="bar">
+    <a class="logo" href={url(lang, 'home')} aria-label={c.home}><Wordmark width={150} /></a>
+    <button class="menu" type="button" aria-expanded="false" aria-controls="nav" data-menu>
+      <svg viewBox="0 0 20 20" width="20" aria-hidden="true"><path d="M2 6h16M2 14h16" /></svg>
+      <span>{c.menu}</span>
+    </button>
+    <div class="panel" id="nav">
+      <nav aria-label={c.label}>
+        <ul>
+          {links.map((l) => <li><a href={l.href} aria-current={l.on ? 'page' : undefined}>{l.label}</a></li>)}
+        </ul>
+      </nav>
+      <div class="tools">
+        <a class="lang" href={url(other(lang), page)} lang={other(lang)} hreflang={other(lang)}>{c.otherLang}</a>
+        <button class="theme" type="button" aria-label={c.theme} title={c.theme} data-theme-toggle>
+          <svg viewBox="0 0 20 20" width="20" aria-hidden="true"><circle cx="10" cy="10" r="7.25" /><path d="M10 2.75a7.25 7.25 0 0 1 0 14.5Z" /></svg>
+        </button>
+        <a class="btn btn-secondary contact" href="#contact">{c.contact}</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<style>
+  header { position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line); }
+  .bar {
+    width: min(1200px, 100% - 48px); min-height: 64px; margin-inline: auto;
+    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; column-gap: var(--sp-8);
+  }
+  .logo { color: var(--ink); padding-block: var(--sp-3); }
+  .logo :global(svg) { width: 124px; }
+  ul { display: flex; gap: var(--sp-1); }
+  nav a, .lang {
+    display: inline-flex; align-items: center; min-height: 40px; padding: 0 var(--sp-3); white-space: nowrap;
+    border-radius: var(--r-pill); color: var(--ink-2); text-decoration: none; font-weight: 700;
+  }
+  nav a:hover, .lang:hover, .theme:hover { background: var(--hover); color: var(--ink); }
+  nav a[aria-current] { background: var(--raised); color: var(--ink); }
+  .tools { display: flex; align-items: center; gap: var(--sp-1); }
+  .theme, .menu { background: none; border: 0; border-radius: var(--r-pill); cursor: pointer; color: var(--ink-2); }
+  .theme { width: 40px; height: 40px; display: grid; place-items: center; margin-right: var(--sp-3); }
+  .theme circle { fill: none; stroke: currentColor; stroke-width: 1.5; }
+  .theme path { fill: currentColor; }
+  .contact { min-height: 40px; padding-inline: var(--sp-4); }
+  .menu { display: none; align-items: center; gap: var(--sp-2); min-height: 44px; padding-inline: var(--sp-3); margin-right: calc(-1 * var(--sp-3)); font-weight: 700; }
+  .menu path { stroke: currentColor; stroke-width: 1.5; }
+  .panel { display: flex; align-items: center; gap: var(--sp-4); }
+  @media (min-width: 768px) { .bar { width: min(1200px, 100% - 80px); } }
+  @media (min-width: 1024px) { .bar { min-height: 72px; } .logo :global(svg) { width: 150px; } }
+  @media (max-width: 767.98px) {
+    :global(.js) .menu { display: inline-flex; }
+    .panel { width: 100%; flex-wrap: wrap; justify-content: space-between; padding-bottom: var(--sp-4); }
+    :global(.js) .panel:not(.open) { display: none; }
+    nav { width: 100%; }
+    ul { flex-direction: column; }
+    nav a { width: 100%; min-height: 48px; font-size: 17px; margin-inline: calc(-1 * var(--sp-3)); width: calc(100% + 24px); }
+    .tools { width: 100%; }
+    .lang { margin-left: calc(-1 * var(--sp-3)); min-height: 44px; }
+    .theme { width: 44px; height: 44px; }
+    .contact { margin-left: auto; min-height: 44px; }
+  }
+</style>

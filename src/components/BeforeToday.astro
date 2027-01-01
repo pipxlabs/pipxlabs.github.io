@@ -1,0 +1,46 @@
+---
+/* The company's story as two lines. Both begin with software being written;
+   before there was one gate at the end, today there is one at every stage. */
+import { t, type Lang } from '../i18n';
+import Gate from './Gate.astro';
+import Code from './CodeMark.astro';
+interface Props { lang: Lang }
+const c = t(Astro.props.lang).about;
+const n = c.diagram.stages.length;
+---
+
+<div class="cols" role="img" aria-label={c.diagram.label}>
+  {[c.before, c.today].map((title, k) => (
+    <div class:list={['col', { today: k === 1 }]}>
+      <p class="display-m">{title}</p>
+      <div class="stages">
+        <i class="base"></i>
+        <div class="stage first"><Code size={44} /><span class="name">{c.diagram.build}</span></div>
+        {c.diagram.stages.map((s, i) => (
+          <div class="stage">
+            {k === 1 || i === n - 1 ? <Gate size={44} /> : <span class="gap" />}
+            <span class="name">{s}</span>
+          </div>
+        ))}
+        {k === 1 && <span class="start" data-line="start" />}
+      </div>
+    </div>
+  ))}
+</div>
+
+<style>
+  .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--sp-6); }
+  .col { display: grid; gap: var(--sp-6); align-content: start; }
+  .stages { position: relative; display: grid; }
+  .base { position: absolute; left: 34px; top: 44px; bottom: 0; width: 2px; background: var(--line-2); }
+  .today .base { background: var(--acc); }
+  .stage { display: flex; align-items: center; gap: var(--sp-3); height: 88px; }
+  .stage > :global(svg), .gap { width: 70px; flex: none; }
+  .gap { position: relative; height: 10px; }
+  .gap::after { content: ''; position: absolute; left: 30px; width: 10px; height: 10px; border-radius: 50%; background: var(--bg); border: 2px solid var(--line-strong); }
+  .name { font-weight: 700; color: var(--ink); }
+  .col:not(.today) .stage:not(.first) .name { color: var(--ink-3); }
+  .col:not(.today) .stage:nth-last-child(1 of .stage) .name { color: var(--ink); }
+  .start { position: absolute; left: 35px; bottom: 0; }
+  @media (max-width: 480px) { .col :global(.display-m) { font-size: 20px; } .cols { gap: 0; } .stage { gap: var(--sp-1); } .stage > :global(svg), .gap { width: 60px; } .base { left: 29px; } .gap::after { left: 25px; } .name { font-size: 14px; } }
+</style>
